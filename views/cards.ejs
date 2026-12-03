@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="<%= language || 'en' %>" data-theme="journeyways">
+<head>
+  <%- include('partials/head', { title: 'Cards | JOURNEYWAYS' }) %>
+  <link rel="stylesheet" href="/css/lightbox.css?v=<%= typeof cssBust !== 'undefined' ? cssBust : (typeof appVersion !== 'undefined' ? appVersion : '0') %>" />
+  <link rel="stylesheet" href="/css/game-components.css?v=<%= typeof componentsCssBust !== 'undefined' ? componentsCssBust : (typeof appVersion !== 'undefined' ? appVersion : '0') %>" />
+  <style nonce="<%= typeof nonce !== 'undefined' ? nonce : '' %>">
+    /* Card face styles live in the shared /css/game-components.css. Only the
+       gallery chrome (piles, grid, reveal animation, sticky deck row) is here. */
+
+    /* Face-down deck piles: a card back with stacked shadows that simulate the
+       thickness of the cards below it. The row stays pinned below the navbar
+       while the dealt cards scroll, so you can switch decks without scrolling
+       back up. When pinned (.is-stuck, toggled by an IntersectionObserver on the
+       sentinel) the piles shrink with an animation, and grow back at the top.
+       --jw-nav-h is set from the navbar height by cards.js. */
+    .jw-decks-sentinel { height: 1px; }
+    .jw-decks-row {
+      display: flex; flex-wrap: wrap; gap: clamp(1.5rem, 5vw, 3.5rem); justify-content: center;
+      position: sticky; top: var(--jw-nav-h, 4rem); z-index: 9; background: #111827;
+      padding: 1.1rem 0 1.3rem; box-shadow: 0 10px 16px -10px rgba(0, 0, 0, 0.7);
+      transition: padding 0.28s ease, gap 0.28s ease;
+    }
+    .jw-decks-row.is-stuck { padding: 0.45rem 0 0.55rem; gap: clamp(0.6rem, 3vw, 1.6rem); }
+    .jw-decks-row.is-stuck .jw-pile { width: clamp(52px, 12vw, 82px); }
+    .jw-decks-row.is-stuck .jw-deck-col { gap: 0.3rem; }
+    .jw-decks-row.is-stuck .jw-pile-label { font-size: 0.72rem; }
+    @media (max-width: 640px) { .jw-decks-row.is-stuck .jw-pile-label { display: none; } }
+    .jw-deck-col { display: flex; flex-direction: column; align-items: center; gap: 0.85rem; transition: gap 0.28s ease; }
+    .jw-pile {
+      position: relative; width: clamp(120px, 16vw, 150px); aspect-ratio: 5 / 7;
+      border-radius: 0.6rem; cursor: pointer; padding: 0;
+      background-image: var(--back); background-size: cover; background-position: center;
+      border: 1px solid rgba(0, 0, 0, 0.35);
+      box-shadow: 1px 1px 0 #e7e2d6, 3px 3px 0 #dcd7c9, 5px 5px 0 #d1ccbd, 7px 7px 0 #c6c1b1, 9px 11px 22px rgba(0, 0, 0, 0.5);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, width 0.28s ease;
+    }
+    .jw-pile:hover { transform: translateY(-5px) rotate(-1deg); }
+    .jw-pile:focus-visible { outline: 3px solid rgba(251, 191, 36, 0.7); outline-offset: 3px; }
+    .jw-pile.is-active { box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5); transform: translateY(-2px); }
+    .jw-pile.is-active::after {
+      content: ''; position: absolute; inset: 0; border-radius: 0.6rem;
+      box-shadow: inset 0 0 0 2px var(--suit, #fbbf24);
+    }
+    .jw-pile-count {
+      position: absolute; right: -0.4rem; top: -0.4rem; min-width: 1.5rem; height: 1.5rem;
+      display: inline-flex; align-items: center; justify-content: center; padding: 0 0.35rem;
+      border-radius: 9999px; background: var(--suit, #6b7280); color: #fff;
+      font-family: 'Inter', system-ui, sans-serif; font-size: 0.7rem; font-weight: 700;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4); border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    .jw-pile-label { font-family: 'Inter', system-ui, sans-serif; font-size: 0.95rem; font-weight: 600; color: #ffffff; }
+
+    /* Dealt panel: hidden until its pile is clicked. */
+    .jw-panel { display: none; margin-top: 2.5rem; }
+    .jw-panel.is-open { display: block; }
+    .jw-panel-head { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1.1rem; }
+    .jw-deck-dot { width: 0.8rem; height: 0.8rem; border-radius: 9999px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25); }
+    .jw-panel-close { margin-left: auto; }
+    .jw-cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1.4rem; }
+
+    /* Reveal animation. Each card animates from an effect-specific start to its
+       resting grid position, staggered by its index so the deck "deals" out. */
+    .jw-panel.is-open .jw-card { animation: jw-deal 0.5s cubic-bezier(0.2, 0.7, 0.3, 1) both; animation-delay: calc(var(--i, 0) * 0.035s); }
+    @keyframes jw-deal { from { opacity: 0; transform: var(--from, translateY(24px)); } to { opacity: 1; transform: none; } }
+    .jw-panel[data-effect="fan"]     .jw-card { --from: translateY(-60px) rotate(calc((var(--i) - var(--n) / 2) * 4deg)) scale(0.8); }
+    .jw-panel[data-effect="cascade"] .jw-card { animation-delay: calc(var(--i, 0) * 0.06s); --from: translateY(-46px) scale(0.9); }
+    .jw-panel[data-effect="spread"]  .jw-card { --from: scale(0.4) rotate(-6deg); }
+    .jw-panel[data-effect="deal"]    .jw-card { --from: translate(-70px, -90px) rotate(-12deg) scale(0.78); }
+    .jw-panel[data-effect="pop"]     .jw-card { animation-timing-function: cubic-bezier(0.3, 1.5, 0.5, 1); --from: scale(0.15) rotate(10deg); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .jw-pile, .jw-card { transition: none; }
+      .jw-panel.is-open .jw-card { animation: none; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <%- include('partials/navbar') %>
+  <div class="hero items-start flex-1 min-h-[calc(100vh-4rem)]">
+    <div class="w-full max-w-6xl mx-auto px-4 py-12 flex flex-col">
+      <div class="text-center mb-10">
+        <h1 class="jw-page-title mb-3">The Decks</h1>
+        <p class="text-[#ffffff]/60 font-sans text-sm"><%= total %> cards across <%= decks.length %> decks. Pick a deck to deal it out.</p>
+      </div>
+
+      <div class="jw-decks-sentinel" aria-hidden="true"></div>
+      <div class="jw-decks-row">
+        <% decks.forEach(function (deck) { %>
+          <div class="jw-deck-col">
+            <button type="button" class="jw-pile" data-target="panel-<%= deck.slug %>" aria-controls="panel-<%= deck.slug %>" aria-expanded="false"
+                    style="--back: url('<%= deck.back.sm %>'); --suit: <%= deck.color %>;" aria-label="<%= deck.type %> deck, <%= deck.cards.length %> cards">
+              <span class="jw-pile-count"><%= deck.cards.length %></span>
+            </button>
+            <span class="jw-pile-label"><%= deck.type %></span>
+          </div>
+        <% }); %>
+      </div>
+
+      <% decks.forEach(function (deck) { %>
+        <section class="jw-panel" id="panel-<%= deck.slug %>" data-effect="<%= deck.effect %>" aria-hidden="true">
+          <div class="jw-panel-head">
+            <span class="jw-deck-dot" style="background-color: <%= deck.color %>;"></span>
+            <h2 class="font-sans font-bold text-[#ffffff] text-lg"><%= deck.type %></h2>
+            <span class="text-[#ffffff]/40 font-sans text-xs uppercase tracking-wider"><%= deck.letter %> · <%= deck.cards.length %></span>
+            <button type="button" class="jw-panel-close btn btn-ghost btn-sm font-sans text-[#ffffff]/70" data-close>Close</button>
+          </div>
+          <div class="jw-cards-grid">
+            <% deck.cards.forEach(function (card, i) { %>
+              <%- cardFace({
+                    color: deck.color,
+                    deckSlug: deck.slug,
+                    isText: !card.image_path,
+                    title: card.title,
+                    content: card.content,
+                    author: (card.show_author && card.author_name) ? card.author_name : '',
+                    number: card.card_number,
+                    copies: card.copies,
+                    image: card.img || null,
+                    alt: card.alt || ''
+                  }, { interactive: true, index: i, count: deck.cards.length, showCopies: true }) %>
+            <% }); %>
+          </div>
+        </section>
+      <% }); %>
+    </div>
+  </div>
+  <%- include('partials/footer') %>
+  <script src="/js/game-components.js?v=<%= typeof componentsJsBust !== 'undefined' ? componentsJsBust : (typeof appVersion !== 'undefined' ? appVersion : '0') %>" nonce="<%= typeof nonce !== 'undefined' ? nonce : '' %>" defer></script>
+  <script src="/js/lightbox.js?v=<%= typeof cssBust !== 'undefined' ? cssBust : (typeof appVersion !== 'undefined' ? appVersion : '0') %>" nonce="<%= typeof nonce !== 'undefined' ? nonce : '' %>" defer></script>
+  <script src="/js/cards.js?v=<%= typeof cardsJsBust !== 'undefined' ? cardsJsBust : (typeof appVersion !== 'undefined' ? appVersion : '0') %>" nonce="<%= typeof nonce !== 'undefined' ? nonce : '' %>" defer></script>
+</body>
+</html>

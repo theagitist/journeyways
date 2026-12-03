@@ -1,0 +1,112 @@
+<div class="card archival-card">
+  <div class="card-body p-10">
+    <h1 class="jw-page-title mb-6"><%= t('login.title') %></h1>
+
+    <% if (typeof error !== 'undefined' && error === 'invalid_or_expired_token') { %>
+      <div class="alert alert-error mb-4 text-sm"><%= t('login.errorVerified') %></div>
+    <% } else if (typeof verified !== 'undefined' && verified === '1') { %>
+      <div class="alert alert-success alert-success-high-contrast mb-4 text-sm"><%= t('login.verified') %></div>
+    <% } else if (typeof registered !== 'undefined' && registered === '1') { %>
+      <div class="alert alert-success alert-success-high-contrast mb-4 text-sm"><%= t('login.registered') %></div>
+    <% } else if (typeof success !== 'undefined' && success === 'resend') { %>
+      <div class="alert alert-success alert-success-high-contrast mb-4 text-sm"><%= t('login.resendSuccess') %></div>
+    <% } else if (typeof success !== 'undefined' && success === 'forgot') { %>
+      <div class="alert alert-success alert-success-high-contrast mb-4 text-sm"><%= t('auth.forgot_password_sent') %></div>
+    <% } else if (typeof success !== 'undefined' && success === 'password_reset') { %>
+      <div class="alert alert-success alert-success-high-contrast mb-4 text-sm"><%= t('auth.reset_password_success') %></div>
+    <% } else if (typeof error !== 'undefined' && (error === 'invalid' || error === 'required')) { %>
+      <div class="alert alert-error mb-4 text-sm"><%= t('login.errorInvalid') %></div>
+    <% } else if (typeof error !== 'undefined' && error === 'unverified') { %>
+      <div class="alert alert-error mb-4 text-sm"><%= t('login.errorVerified') %></div>
+    <% } %>
+
+    <form action="/auth/login" method="post" id="login-form" class="space-y-4">
+      <%- include('../partials/csrf') %>
+      <div class="form-control">
+        <label class="label" for="email"><span class="label-text archival-label"><%= t('login.email') %></span></label>
+        <input type="email" id="email" name="email" required autocomplete="email" class="input archival-input w-full" placeholder="you@example.com" />
+      </div>
+      <div class="form-control">
+        <label class="label" for="password"><span class="label-text archival-label"><%= t('login.password') %></span></label>
+        <div class="relative">
+          <input type="password" id="password" name="password" required autocomplete="current-password" class="input archival-input w-full pr-10" placeholder='<%= t("login.password_placeholder") %>' />
+          <button type="button" class="absolute inset-y-0 right-0 pr-3 flex items-center justify-center text-base-content/50 hover:opacity-80 transition-opacity toggle-password" aria-label="Show password" title="Show password">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+          </button>
+        </div>
+        <p class="mt-2">
+          <a href="/auth/forgot-password" class="archival-link"><%= t('auth.forgot_password') %></a>
+        </p>
+      </div>
+      <button type="submit" id="login-submit" class="btn archival-btn" data-label=""><%= t('login.submit') %></button>
+    </form>
+
+    <p class="archival-text archival-text-sm mt-4">
+      <%= t('login.noAccount') %> <a href="/auth/register" class="archival-link"><%= t('nav.register') %></a>
+    </p>
+  </div>
+</div>
+<script nonce="<%= typeof nonce !== 'undefined' ? nonce : '' %>">
+(function () {
+  var form = document.getElementById('login-form');
+  var emailInput = document.getElementById('email');
+  var passwordInput = document.getElementById('password');
+  var submitBtn = document.getElementById('login-submit');
+  var hasErrorInUrl = /[?&]error=/.test(window.location.search || '');
+
+  if (emailInput) {
+    emailInput.addEventListener('blur', function () {
+      var raw = (emailInput.value || '').trim().toLowerCase();
+      if (raw !== emailInput.value) emailInput.value = raw;
+    });
+  }
+
+  (function () {
+    var toggles = document.querySelectorAll('#login-form .toggle-password');
+    for (var i = 0; i < toggles.length; i++) {
+      toggles[i].addEventListener('click', function () {
+        var container = this.closest('.relative');
+        var input = container ? container.querySelector('input') : null;
+        if (!input) return;
+        var isPassword = input.type === 'password';
+        input.type = isPassword ? 'text' : 'password';
+        this.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+      });
+    }
+  })();
+
+  function addShake(el) {
+    if (!el || !el.classList) return;
+    el.classList.add('register-input-shake');
+    el.addEventListener('animationend', function once() {
+      el.classList.remove('register-input-shake');
+      el.removeEventListener('animationend', once);
+    }, { once: true });
+  }
+
+  if (form && submitBtn) {
+    submitBtn.setAttribute('data-label', submitBtn.textContent);
+    form.addEventListener('input', function () {
+      if (hasErrorInUrl) {
+        hasErrorInUrl = false;
+        submitBtn.textContent = submitBtn.getAttribute('data-label') || 'Sign in';
+        submitBtn.disabled = false;
+      }
+    });
+  }
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      var bar = document.getElementById('top-progress');
+      if (bar) bar.classList.add('active');
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span class="loading loading-spinner loading-sm"></span> Signing in...';
+      }
+    });
+  }
+
+  if (hasErrorInUrl && passwordInput) {
+    setTimeout(function () { addShake(passwordInput); }, 100);
+  }
+})();
+</script>

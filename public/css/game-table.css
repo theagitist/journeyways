@@ -1,0 +1,549 @@
+/*
+ * © 2026 Adri M. Licensed under the GNU Affero General Public License,
+ * version 3 or later (AGPL-3.0-or-later). See LICENSE.
+ *
+ * Shared game table for the JOURNEY phase: face-down card and tile piles, the
+ * players' pieces, picked-up items shown for inspection, and placed items the
+ * players arrange. The card-face rules are ported from the Components gallery
+ * (cards.ejs) so a picked card renders the same in the lightbox here.
+ */
+
+/* Real-world sizing. A card is a poker card (2.5 x 3.5 in); a tile is a post-it
+   square (3 x 3 in). So a tile is 3 / 2.5 = 1.2x as wide as a card and, being
+   square, shorter than the card is tall. Set a card width below and the matching
+   tile width follows via --jw-tile-scale; never give a tile the same width as a
+   card or the post-it reads too small. */
+:root {
+  --jw-pile-card-w: 108px;  /* face-down card pile width (PILE_CARD_W in game-table.js) */
+  --jw-placed-card-w: 120px; /* held and kept card width */
+  --jw-tile-scale: 1.2;     /* post-it 3 in / poker 2.5 in */
+  --jw-placed-tile-w: 130px; /* placed tile; the grid step (BOARD.cell, server) is this + 6px */
+  --jw-rail-peek: 96px;     /* how much of a kept card shows above the board's bottom edge */
+}
+
+/* The playfield fills the canvas container. Everything on the table is placed in
+   the board inside it, by fractions of the board that the server shares, so all
+   clients agree on positions whatever their window size. */
+#canvas-container { position: relative; }
+.jw-table {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  overflow: clip; /* never scrollable, even by focus or scrollIntoView (kept cards hang below the board) */
+  touch-action: none;
+}
+/* The board: a fixed logical size, centred and scaled to fit by game-table.js
+   (which sets the size and the scale). Positions inside it are fractions of it. */
+.jw-board {
+  position: absolute; left: 50%; top: 50%;
+  width: 1440px; height: 810px;
+  transform: translate(-50%, -50%);
+  transform-origin: center center;
+}
+/* The map (tiles and pieces) is larger than the board; game-table.js sets its
+   size and moves it under the view (the pan). Arrows and the wheel scroll it. */
+.jw-map-view { position: absolute; inset: 0; overflow: hidden; overflow: clip; }
+.jw-map { position: absolute; left: 0; top: 0; transform-origin: 0 0; } /* game-table.js: translate + scale (zoom) */
+.jw-map.is-gliding { transition: transform 0.35s ease; }
+.jw-pan {
+  position: absolute; z-index: 8; padding: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(17, 24, 39, 0.78); color: #fbbf24; border: 0;
+  cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease;
+}
+.jw-pan[hidden] { display: none; }
+.jw-pan svg { width: 100%; height: 100%; }
+.jw-pan:hover { background: rgba(251, 191, 36, 0.22); color: #fcd34d; }
+.jw-pan:focus-visible { outline: 2px solid #fbbf24; outline-offset: 2px; }
+/* Flat tabs on the board's edges, each holding a wide, shallow chevron. The
+   bottom one sits just above the card rail, whose cards are on that edge. */
+.jw-pan--left, .jw-pan--right { top: 50%; width: 22px; height: 132px; transform: translateY(-50%); }
+.jw-pan--up, .jw-pan--down { left: 50%; width: 132px; height: 22px; transform: translateX(-50%); }
+.jw-pan--left { left: 0; border-radius: 0 10px 10px 0; }
+.jw-pan--right { right: 0; border-radius: 10px 0 0 10px; }
+.jw-pan--up { top: 0; border-radius: 0 0 10px 10px; }
+.jw-pan--down { bottom: calc(var(--jw-rail-peek) + 26px); border-radius: 10px; }
+
+.jw-table-felt {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 38%, rgba(80, 96, 74, 0.30), rgba(17, 24, 39, 0) 60%),
+    rgba(17, 24, 39, 0.55);
+}
+
+/* A pile: a back (card art or wood) with a stack of offset edges underneath to
+   suggest thickness. The deeper the stack level, the taller the visible edge,
+   without ever stating a count. Built in JS via --stack layers. */
+.jw-tpile {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 0.5rem;
+  cursor: pointer;
+  border: 1px solid rgba(0, 0, 0, 0.4);
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+  z-index: 2;
+}
+.jw-tpile--card { width: var(--jw-pile-card-w); aspect-ratio: 5 / 7; }
+/* Post-it is 1.2x the card width (real-world 3 in vs 2.5 in); see :root above. */
+.jw-tpile--tile { width: calc(var(--jw-pile-card-w) * var(--jw-tile-scale)); aspect-ratio: 1 / 1; }
+.jw-tpile--blank-source { opacity: 0.9; }
+.jw-tpile--blank-source .jw-tpile-label { bottom: 0.3rem; color: rgba(255,255,255,0.7); }
+.jw-tpile:hover { transform: translate(-50%, -50%) translateY(-4px) rotate(-1deg); filter: brightness(1.06); }
+.jw-tpile:focus-visible { outline: 3px solid rgba(251, 191, 36, 0.75); outline-offset: 3px; }
+.jw-tpile--empty { cursor: default; opacity: 0.25; filter: grayscale(1); }
+.jw-tpile-label {
+  position: absolute; left: 50%; bottom: -1.25rem; transform: translateX(-50%);
+  font-family: 'Inter', system-ui, sans-serif; font-size: 0.6rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: rgba(255, 255, 255, 0.45); white-space: nowrap;
+}
+
+/* The painted tile back (.jw-tile-back-art) lives in the shared /css/game-components.css. */
+
+/* Placed items rest on the felt. */
+.jw-placed {
+  position: absolute;
+  width: max-content; /* at the board's right edge there is no room left, and a tile image would shrink to nothing */
+  transform: translate(-50%, -50%);
+  cursor: grab;
+  z-index: 4;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.5));
+}
+/* Resting the pointer on a placed card or tile for a moment zooms it in where it
+   lies (a click still opens the full lightbox); moving away zooms it back out.
+   The delays keep it on top of its neighbours until it has shrunk again.
+   game-table.js sets the scale and each face's transform-origin, so a piece
+   near an edge of the board grows inward and is not cut off. */
+.jw-placed { transition: z-index 0s linear 0.25s; }
+.jw-placed > .jw-placed-card, .jw-placed > .jw-placed-tile { transition: transform 0.25s ease; }
+.jw-placed:hover { z-index: 46; transition-delay: 0.5s; }
+.jw-placed:hover > .jw-placed-card, .jw-placed:hover > .jw-placed-tile { transform: scale(var(--jw-zoom, 2.6)); transition-delay: 0.5s; }
+.jw-placed.is-dragging > .jw-placed-card, .jw-placed.is-dragging > .jw-placed-tile { transform: none; transition: none; }
+.jw-placed.is-dragging { transition: none; cursor: grabbing; z-index: 30; filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.6)); }
+.jw-placed-tile { width: var(--jw-placed-tile-w); aspect-ratio: 1 / 1; border-radius: 0.4rem; border: 2px solid rgba(255,255,255,0.18); background: #f4f1ea; object-fit: cover; display: block; }
+.jw-placed-tile--blank { display: flex; align-items: center; justify-content: center; color: #6b7280; font-family: 'Inter', sans-serif; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.1em; }
+.jw-placed-card { width: var(--jw-placed-card-w); }
+/* Pile count chip on a stack of tiles, e.g. (2), (5). Top-right of the top tile. */
+.jw-pile-count {
+  position: absolute; top: -7px; right: -7px; z-index: 6; pointer-events: none;
+  font-family: 'Inter', system-ui, sans-serif; font-size: 0.62rem; font-weight: 700;
+  color: #f9fafb; background: #6b7280; border-radius: 9999px;
+  padding: 0.05rem 0.34rem; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+/* Held item: a picked card/tile carried on the holder's cursor, face up for the
+   whole table with the holder's name. The local holder's node tracks their own
+   pointer; remote holders' nodes are nudged by relayed positions. Sized like a
+   placed item. pointer-events:none so it never eats the click that places it. */
+.jw-held {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 40;
+  pointer-events: none;
+  display: flex; flex-direction: column; align-items: center; gap: 0.25rem;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.55));
+}
+.jw-held--mine { z-index: 50; }
+.jw-held-label {
+  font-family: 'Inter', system-ui, sans-serif; font-size: 0.6rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: #fbbf24; white-space: nowrap;
+  background: rgba(17, 24, 39, 0.85); padding: 0.1rem 0.45rem; border-radius: 9999px;
+}
+
+/* The piece in my hand is enlarged like a placed piece under the pointer: when I
+   pick it and whenever the pointer rests (.is-zoomed, set by game-table.js,
+   which also aims the transform-origin so it stays inside the board). */
+.jw-held > .jw-placed-card, .jw-held > .jw-placed-tile { transition: transform 0.25s ease; }
+.jw-held--mine.is-zoomed > .jw-placed-card, .jw-held--mine.is-zoomed > .jw-placed-tile { transform: scale(var(--jw-zoom, 2.6)); }
+@media (prefers-reduced-motion: reduce) { .jw-held > .jw-placed-card, .jw-held > .jw-placed-tile { transition: none; } }
+
+.jw-table.is-placing { cursor: copy; }
+.jw-table.is-placing .jw-table-felt { box-shadow: inset 0 0 0 3px rgba(251, 191, 36, 0.4); }
+/* While holding a pick, placed items are click-through so the drop lands on the
+   spot beneath, which lets a tile be dropped onto another to stack into a pile. */
+.jw-table.is-placing .jw-placed { pointer-events: none; }
+.jw-table.is-placing .jw-piece,
+.jw-table.is-placing .jw-countdown { pointer-events: none; }
+
+/* --- Playing pieces: a player's character sketch (or profile picture) in a
+   circle, standing on a tile. Gold ring = your own piece (the only one you can
+   move). --- */
+.jw-piece {
+  position: absolute; transform: translate(-50%, -50%); z-index: 20;
+  width: 64px; height: 64px; border-radius: 50%; overflow: hidden;
+  background: #f4f1ea; border: 3px solid #f9fafb;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.55);
+}
+.jw-piece img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+.jw-piece--mine { border-color: #fbbf24; cursor: grab; z-index: 21; }
+.jw-piece.is-dragging { cursor: grabbing; z-index: 40; box-shadow: 0 10px 18px rgba(0, 0, 0, 0.65); }
+
+/* --- Countdown: Black cards set apart, stacked down the right edge. --- */
+.jw-countdown {
+  position: absolute; right: 34px; top: 50%; transform: translateY(-50%); z-index: 4; /* clear of the right scroll tab */
+  width: 96px; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  font-family: 'Inter', system-ui, sans-serif; text-align: center;
+}
+.jw-countdown-label { font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); }
+.jw-countdown-count { font-size: 0.95rem; font-weight: 700; color: #fbbf24; font-variant-numeric: tabular-nums; margin-bottom: 4px; }
+.jw-countdown-stack { display: flex; flex-direction: column; align-items: center; }
+.jw-countdown-card { width: 84px; cursor: zoom-in; }
+.jw-countdown-card + .jw-countdown-card { margin-top: -86px; }
+.jw-countdown-ended { margin-top: 6px; font-size: 0.7rem; font-weight: 600; color: #fcd34d; line-height: 1.25; }
+.jw-countdown.is-ended .jw-countdown-count { color: #fca5a5; }
+
+/* --- Discard space: a framed corner, bottom right. Items dropped on it leave
+   the game. It sits under placed items, so nothing is hidden by it. --- */
+.jw-discard {
+  position: absolute; right: 16px; bottom: 16px; z-index: 1;
+  width: 150px; height: 150px; padding: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+  border: 2px dashed rgba(255, 255, 255, 0.6); border-radius: 12px;
+  background: rgba(17, 24, 39, 0.35); color: rgba(255, 255, 255, 0.85);
+  font-family: 'Inter', system-ui, sans-serif; cursor: default;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+.jw-discard-label { font-size: 1rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; }
+.jw-discard-count { font-size: 0.85rem; font-variant-numeric: tabular-nums; color: #fbbf24; }
+.jw-discard-pile { display: block; border-radius: 0.35rem; border: 1px solid rgba(0, 0, 0, 0.4); background-size: cover; background-position: center; }
+.jw-discard-pile--card { width: 56px; aspect-ratio: 5 / 7; }
+.jw-discard-pile--tile { width: 70px; aspect-ratio: 1 / 1; }
+.jw-discard.is-over { border-color: #fbbf24; background: rgba(251, 191, 36, 0.16); color: #fcd34d; }
+.jw-discard:focus-visible { outline: 2px solid #fbbf24; outline-offset: 2px; }
+
+/* --- Card rail: kept cards line up along the bottom edge, between the tile
+   piles and the discard space, oldest first. Only the top of each card shows
+   (title and art); the rest hangs below the board. When there are more cards
+   than room, each slot shrinks and the cards overlap like a fanned hand.
+   Hovering a card lifts it whole and enlarges it; a click opens it; dragging it
+   onto the discard space takes it out of the game. --- */
+.jw-card-rail {
+  position: absolute; left: 172px; right: 190px; bottom: 0; height: var(--jw-rail-peek);
+  display: flex; justify-content: center; align-items: flex-start; z-index: 5;
+  clip-path: inset(-100vh -100vw 0 -100vw); /* clip only below the board's edge */
+}
+/* One group per player, mine first, each labelled with the player's name. A
+   group shrinks with the rest when the rail is full (min-width: 0). */
+.jw-rail-group {
+  position: relative; display: flex; align-items: flex-start; min-width: 0; flex: 0 1 auto;
+  margin: 0 14px;
+}
+.jw-rail-group + .jw-rail-group::before { /* a thin divider between players */
+  content: ''; position: absolute; left: -15px; top: 6px; bottom: 0; border-left: 1px dashed rgba(255, 255, 255, 0.35);
+}
+/* The last card of a group shows whole width, so groups never overlap. */
+.jw-placed.jw-placed--rail:last-child { flex-shrink: 0; }
+.jw-rail-name {
+  position: absolute; left: 0; bottom: calc(100% + 4px); white-space: nowrap; pointer-events: none;
+  font-family: 'Inter', system-ui, sans-serif; font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.75); background: rgba(17, 24, 39, 0.85); padding: 0.1rem 0.45rem; border-radius: 9999px;
+}
+.jw-rail-group--mine .jw-rail-name { color: #fbbf24; }
+.jw-placed.jw-placed--rail {
+  position: relative; left: auto; top: auto; transform: none;
+  flex: 0 1 calc(var(--jw-placed-card-w) + 8px); min-width: 14px; /* the slot shrinks, the card does not */
+}
+.jw-placed--rail > .jw-placed-card {
+  transform: none; transform-origin: 50% 100%;
+  transition: scale 0.2s ease, translate 0.25s ease 0.2s; /* leaving: shrink, then slide down */
+}
+.jw-placed--rail:hover > .jw-placed-card {
+  transform: none;
+  translate: 0 calc(var(--jw-rail-peek) - 100%); /* the whole card above the edge */
+  scale: 1.9;
+  transition: translate 0.25s ease 0.15s, scale 0.25s ease 0.4s; /* arriving: slide up, then zoom in */
+}
+@media (prefers-reduced-motion: reduce) {
+  .jw-placed--rail > .jw-placed-card, .jw-placed--rail:hover > .jw-placed-card { transition: none; }
+}
+.jw-card-rail:hover { z-index: 46; } /* a lifted card rises above tiles and pieces */
+
+/* Shown while the connection to the server is down. */
+.jw-offline {
+  position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 60;
+  padding: 0.4rem 0.9rem; border-radius: 9999px;
+  background: rgba(17, 24, 39, 0.95); border: 1px solid rgba(251, 191, 36, 0.6);
+  font-family: 'Inter', system-ui, sans-serif; font-size: 0.82rem; color: #fcd34d;
+}
+
+/* --- Setup: cards wait until every player has placed a tile. --- */
+.jw-tpile--locked { opacity: 0.4; filter: grayscale(0.6); }
+.jw-setup-banner {
+  position: absolute; left: 50%; bottom: 3.6rem; transform: translateX(-50%); z-index: 45;
+  max-width: min(90%, 44rem); display: flex; align-items: center; gap: 0.75rem;
+  padding: 0.5rem 0.9rem; border-radius: 0.6rem;
+  background: rgba(17, 24, 39, 0.92); border: 1px solid rgba(251, 191, 36, 0.45);
+  font-family: 'Inter', system-ui, sans-serif; font-size: 0.82rem; line-height: 1.35; color: #f3f4f6;
+  pointer-events: none;
+}
+.jw-setup-banner .btn { pointer-events: auto; flex-shrink: 0; }
+
+/* Card and tile FACE styles are in the shared /css/game-components.css (linked
+   by room.ejs). The game table uses the compact card variant (jw-card--compact)
+   via the shared renderer; only table chrome (piles, placed tokens, inspect
+   tray, reshuffle banner) lives in this file. */
+
+/* Reshuffle consent countdown banner (lives on <body>, top-centred). */
+.jw-reshuffle-banner {
+  position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
+  z-index: 70; display: flex; align-items: center; gap: 0.9rem;
+  max-width: min(92vw, 640px);
+  background: rgba(17, 24, 39, 0.96); backdrop-filter: blur(4px);
+  border: 1px solid rgba(251, 191, 36, 0.5); border-radius: 0.7rem;
+  padding: 0.7rem 1rem; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+}
+.jw-reshuffle-msg { font-family: 'Inter', system-ui, sans-serif; font-size: 0.82rem; color: #f3f4f6; line-height: 1.35; }
+.jw-reshuffle-count { font-weight: 700; color: #fbbf24; font-variant-numeric: tabular-nums; }
+.jw-reshuffle-banner:has(.jw-reshuffle-ask) { flex-wrap: wrap; }
+.jw-reshuffle-ask .btn.btn-active { background: #fbbf24; border-color: #fbbf24; color: #111827; }
+/* Asked of a player with kept cards: keep them (default) or shuffle them in. */
+.jw-reshuffle-ask {
+  order: 3; flex-basis: 100%; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+  padding-top: 0.55rem; border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-family: 'Inter', system-ui, sans-serif; font-size: 0.78rem; color: rgba(255, 255, 255, 0.8); line-height: 1.35;
+}
+
+/* Bottom bar (#room-activity-log): a full-width line FIXED across the entire
+   bottom of the window. Positioned here in plain CSS (not Tailwind utilities, which
+   are not all in the prebuilt style.css) so it reliably spans edge to edge. Amber
+   text, right-aligned: localized "who is doing what" with a last-action fallback,
+   then the chat button. A click on the bar opens the chat panel, which holds the
+   history. */
+#room-activity-log {
+  position: fixed; left: 0; right: 0; bottom: 0; width: 100%; z-index: 40;
+}
+/* Reserve the strip the bar occupies so the table, journal, cards, and piles sit
+   ABOVE it (the bar is fixed and would otherwise overlap them). Both columns still
+   fill the viewport (box-sizing: border-box); only their content ends above the
+   bar. The bar grows upward for extra active lines, which is a transient
+   overlap. */
+:root { --jw-activity-h: 2.75rem; }
+/* The table column is a flex layout: padding shrinks its content area. */
+.room-drawer .drawer-content { padding-bottom: var(--jw-activity-h); }
+/* The journal column is a sticky/scroll container: shorten its height so its
+   bottom edge sits above the bar (padding would only add scrollable space). A few
+   px of top margin and a matching bottom gap inset the panel for consistency. */
+.room-drawer .drawer-side {
+  height: calc(100vh - var(--jw-activity-h) - 12px);
+  margin-top: 6px;
+}
+/* Journal panel (wide screens): like the chat, it floats over the table, see-
+   through, instead of taking a column of its own, so the board keeps the whole
+   width. Like the chat it rises out of the bottom bar, on its own (left) side,
+   from the Journal button there, and sinks back behind the bar when closed. In
+   the lobby there is no board to keep clear, so the lobby content moves aside. */
+@media (min-width: 1024px) {
+  .room-drawer .drawer-side {
+    position: fixed; left: 0.75rem; top: 0.5rem; bottom: calc(var(--jw-activity-h) + 0.5rem);
+    display: block; width: auto; height: auto; margin: 0; z-index: 20; overflow: hidden;
+    background: rgba(17, 24, 39, 0.72); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+    border: 1px solid rgba(251, 191, 36, 0.3); border-radius: 0.6rem; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    transition: transform 0.28s ease, opacity 0.28s ease, visibility 0.28s;
+  }
+  .room-drawer #journal-sidebar { height: 100%; min-height: 0; background: transparent; border-right: 0; }
+  .room-drawer #journal-sidebar .archival-card { background: transparent; border: 0; }
+  .room-drawer.journal-drawer-hidden .drawer-side { visibility: hidden; pointer-events: none; transform: translateY(calc(100% + 1rem)); opacity: 0; }
+  .room-drawer:not(.journal-drawer-hidden) main.phase-lobby { padding-left: 23rem; }
+}
+@media (prefers-reduced-motion: reduce) { .room-drawer .drawer-side { transition: none; } }
+.jw-activity {
+  display: flex; align-items: center; gap: 0.6rem; cursor: pointer;
+  min-height: var(--jw-activity-h);
+  background: rgba(17, 24, 39, 0.92); backdrop-filter: blur(4px);
+  border-top: 1px solid rgba(251, 191, 36, 0.5);
+  padding: 0.45rem 1rem;
+}
+.jw-bar-tools { flex-shrink: 0; display: flex; align-items: center; gap: 0.4rem; cursor: default; }
+.jw-activity-main { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 0.1rem; }
+.jw-activity-line {
+  font-family: 'Inter', system-ui, sans-serif; font-size: 0.86rem; line-height: 1.35;
+  color: #fbbf24; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  max-width: 100%; text-align: right;
+}
+.jw-activity-live { color: #fcd34d; font-weight: 500; }
+
+/* Log-entry detail popup, styled like the shared lightbox: a dark box on a dimmed
+   backdrop, a circular amber close, amber prev/next, and a small card/tile preview
+   (much smaller than the lightbox). Title and timestamp at the top. */
+.jw-evpop-backdrop {
+  position: fixed; inset: 0; z-index: 80; padding: 1.5rem;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(0, 0, 0, 0.4);
+}
+.jw-evpop {
+  position: relative; background: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 1rem;
+  padding: 2rem 2.4rem; max-width: min(92vw, 480px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+.jw-evpop-body { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; text-align: center; font-family: 'Inter', system-ui, sans-serif; }
+.jw-evpop-title { color: #fbbf24; font-weight: 700; font-size: 1.6rem; margin: 0 0 0.2rem; }
+.jw-evpop-when { color: rgba(255, 255, 255, 0.6); font-size: 0.95rem; }
+.jw-evpop-who { color: #fcd34d; font-weight: 600; font-size: 1.35rem; }
+.jw-evpop-pred { color: #e5e7eb; font-size: 1.1rem; }
+.jw-evpop-img {
+  margin-top: 0.9rem; width: auto; height: auto; max-width: 260px; max-height: 300px;
+  border-radius: 0.5rem; border: 1px solid rgba(255, 255, 255, 0.14); display: block;
+}
+.jw-evpop-close {
+  position: absolute; top: 0.7rem; right: 0.7rem; width: 2.3rem; height: 2.3rem;
+  display: flex; align-items: center; justify-content: center; border: 0; border-radius: 9999px;
+  background: #fbbf24; color: #111827; font-size: 1.5rem; font-weight: bold; line-height: 1;
+  cursor: pointer; transition: background-color 0.2s; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+.jw-evpop-close:hover { background: #f59e0b; }
+.jw-evpop-nav {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  background: #fbbf24; color: #111827; font-size: 1.7rem; font-weight: bold;
+  padding: 0.3rem 0.7rem; border: 0; border-radius: 6px; cursor: pointer; transition: background-color 0.2s;
+}
+.jw-evpop-nav:hover { background: #f59e0b; }
+.jw-evpop-prev { left: -1.1rem; }
+.jw-evpop-next { right: -1.1rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .jw-tpile { transition: none; }
+}
+
+/* --- Bar buttons and room chat (markup in views/room.ejs) ---
+   The bar's buttons (menu, Journal, Chat) are one kind of pill. The chat button
+   is the last thing in the bottom bar (behaviour in /js/room-chat.js). The panel floats over
+   the right of the table, see-through, above the bar, as tall as the journal
+   panel on the other side: the board keeps its size and stays visible behind it. */
+.jw-bar-btn {
+  flex-shrink: 0; display: flex; align-items: center; gap: 0.3rem; cursor: pointer;
+  padding: 0.3rem 0.8rem; border-radius: 9999px;
+  background: none; border: 1px solid rgba(251, 191, 36, 0.35); color: #fbbf24;
+  font: 600 0.82rem/1.35 'Inter', system-ui, sans-serif; letter-spacing: 0.04em; white-space: nowrap;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.jw-bar-btn svg { width: 1.1rem; height: 1.1rem; }
+#presence-bar.hidden { display: none; }
+/* The room menu: the player's avatar, top right of the window (markup at the
+   end of views/room.ejs). The chat panel starts below it. */
+.jw-room-menu { position: fixed; top: 0.6rem; right: 0.75rem; z-index: 45; }
+.jw-avatar-btn {
+  display: block; width: 2.6rem; height: 2.6rem; border-radius: 50%; overflow: hidden; cursor: pointer;
+  border: 2px solid rgba(251, 191, 36, 0.7); background: #f4f1ea; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.jw-avatar-btn:hover, .jw-avatar-btn:focus-visible { border-color: #fbbf24; transform: scale(1.05); outline: none; }
+.jw-avatar-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.jw-room-menu .dropdown-content { max-height: calc(100vh - 7rem); overflow-y: auto; }
+@media (max-width: 639px) { .jw-bar-label { display: none; } }
+.jw-bar-btn:hover, .jw-bar-btn[aria-expanded="true"] { border-color: rgba(251, 191, 36, 0.8); background: rgba(251, 191, 36, 0.14); }
+.jw-bar-btn:focus-visible, .jw-chat-close:focus-visible, .jw-chat-del:focus-visible { outline: 2px solid #fbbf24; outline-offset: 2px; }
+.jw-chat-unread {
+  min-width: 1.2rem; height: 1.2rem; padding: 0 0.3rem;
+  border-radius: 9999px; background: #fbbf24; color: #111827;
+  font: 700 0.68rem/1.2rem 'Inter', system-ui, sans-serif; text-align: center;
+}
+.jw-chat {
+  position: absolute; top: 3.9rem; /* below the room menu (avatar) */ right: 0.75rem; bottom: 0.5rem; z-index: 25;
+  width: 18rem; max-width: calc(100% - 1.5rem); display: flex; flex-direction: column;
+  background: rgba(17, 24, 39, 0.72); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+  border: 1px solid rgba(251, 191, 36, 0.3); border-radius: 0.6rem; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  font-family: 'Inter', system-ui, sans-serif; color: #f3f4f6;
+}
+.jw-chat-unread[hidden], .jw-chat-empty[hidden] { display: none; }
+/* The panel pans up out of the bottom bar and back down into it. It stays laid
+   out while closed (.is-closed; a display:none element cannot slide), pushed down out of
+   the table area, which clips it (main, below), invisible and unclickable. */
+.jw-chat { transition: transform 0.28s ease, opacity 0.28s ease, visibility 0.28s; }
+.jw-chat.is-closed { visibility: hidden; pointer-events: none; transform: translateY(100%); opacity: 0; }
+.room-drawer main { overflow: clip; }
+@media (prefers-reduced-motion: reduce) { .jw-chat { transition: none; } }
+.jw-chat-head { display: flex; align-items: center; justify-content: space-between; padding: 0.7rem 0.9rem 0.3rem; }
+.jw-chat-title { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #fbbf24; }
+.jw-chat-close { background: none; border: 0; color: rgba(255, 255, 255, 0.7); font-size: 1.4rem; line-height: 1; cursor: pointer; padding: 0 0.3rem; }
+.jw-chat-close:hover { color: #ffffff; }
+.jw-chat-note { padding: 0 0.9rem 0.6rem; font-size: 0.72rem; line-height: 1.35; color: rgba(255, 255, 255, 0.6); border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+.jw-chat-empty { padding: 1rem 0.9rem; font-size: 0.82rem; color: rgba(255, 255, 255, 0.5); }
+.jw-chat-list { flex: 1; min-height: 0; overflow-y: auto; margin: 0; padding: 0.6rem 0.9rem; list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+.jw-chat-msg-head { display: flex; align-items: baseline; gap: 0.45rem; }
+.jw-chat-name { font-size: 0.78rem; font-weight: 600; color: #fcd34d; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.jw-chat-msg.is-mine .jw-chat-name { color: #fbbf24; }
+.jw-chat-time { font-size: 0.68rem; color: rgba(255, 255, 255, 0.45); font-variant-numeric: tabular-nums; flex-shrink: 0; }
+.jw-chat-del { margin-left: auto; background: none; border: 0; padding: 0 0.2rem; font-size: 1rem; line-height: 1; color: rgba(255, 255, 255, 0.35); cursor: pointer; }
+.jw-chat-del:hover { color: #fca5a5; }
+.jw-chat-body { margin: 0.1rem 0 0; font-size: 0.88rem; line-height: 1.4; overflow-wrap: anywhere; }
+.jw-chat-form { display: flex; gap: 0.5rem; padding: 0.7rem 0.9rem; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.jw-chat-input {
+  flex: 1; min-width: 0; padding: 0.4rem 0.6rem; border-radius: 0.4rem;
+  background: rgba(17, 24, 39, 0.85); border: 1px solid rgba(255, 255, 255, 0.18); color: #ffffff; font-size: 0.88rem;
+}
+.jw-chat-input:focus { outline: none; border-color: #fbbf24; }
+
+/* The feed: chat messages and the log of game actions in one list, in time
+   order. A game action is one small dim line; repeats fold into "x3". */
+.jw-chat-filter { display: flex; align-items: center; gap: 0.4rem; padding: 0.45rem 0.9rem; font-size: 0.72rem; color: rgba(255, 255, 255, 0.7); border-bottom: 1px solid rgba(255, 255, 255, 0.08); cursor: pointer; }
+.jw-chat-filter input { accent-color: #fbbf24; }
+.jw-chat-earlier { background: none; border: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); padding: 0.4rem 0.9rem; font: 600 0.72rem 'Inter', system-ui, sans-serif; color: #fbbf24; cursor: pointer; text-align: center; }
+.jw-chat-earlier:hover { background: rgba(251, 191, 36, 0.1); }
+.jw-chat-earlier[hidden] { display: none; }
+.jw-feed-log { margin: -0.3rem 0; }
+.jw-feed-log button {
+  display: block; width: 100%; padding: 0.05rem 0; background: none; border: 0; text-align: left; cursor: pointer;
+  font: 400 0.72rem/1.35 'Inter', system-ui, sans-serif; color: rgba(255, 255, 255, 0.5);
+}
+.jw-feed-log button:hover, .jw-feed-log button:focus-visible { color: #fcd34d; outline: none; }
+.jw-feed-log .jw-feed-who { color: rgba(255, 255, 255, 0.72); }
+.jw-chat-list.is-chat-only .jw-feed-log { display: none; }
+
+/* Toasts sit above the presence chip and the chat panel (they were drawn under both). */
+#journal-toast { z-index: 60; }
+
+/* --- Drawing pad (public/js/draw-pad.js): create a blank tile, draw a sticky
+   note, draw in a journal entry or on the closing character sheet. --- */
+.jw-draw-box { width: auto; max-width: min(92vw, 560px); padding: 1.1rem 1.2rem; font-family: 'Inter', system-ui, sans-serif; }
+.jw-draw-title { font-size: 1rem; font-weight: 700; color: #fbbf24; margin: 0 0 0.25rem; }
+.jw-draw-hint { font-size: 0.82rem; color: rgba(255, 255, 255, 0.7); margin: 0 0 0.6rem; line-height: 1.4; }
+.jw-draw-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-bottom: 0.6rem; }
+.jw-draw-swatches { display: flex; gap: 0.25rem; }
+.jw-draw-swatch { width: 1.25rem; height: 1.25rem; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.25); cursor: pointer; padding: 0; }
+.jw-draw-swatch.is-active { box-shadow: 0 0 0 2px #fbbf24; }
+.jw-draw-size { width: 5rem; }
+.jw-draw-stage { display: flex; justify-content: center; }
+.jw-draw-stage .canvas-container { border-radius: 0.4rem; overflow: hidden; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4); touch-action: none; }
+.jw-draw-note { margin: 0.5rem 0 0; font-size: 0.75rem; color: rgba(251, 191, 36, 0.85); }
+
+/* Sticky notes: a stack to draw on, left of the map; placed ones lie a little askew. */
+.jw-sticky-pad {
+  position: absolute; left: 36px; top: 50%; width: 96px; height: 96px; transform: translateY(-50%) rotate(-3deg);
+  z-index: 3; border: 0; border-radius: 3px; cursor: pointer; padding: 0.4rem;
+  background: #fde68a; color: #78350f; box-shadow: 2px 2px 0 #fcd34d, 4px 4px 0 #fbbf24, 6px 8px 14px rgba(0, 0, 0, 0.45);
+  font: 600 0.62rem/1.25 'Inter', system-ui, sans-serif; letter-spacing: 0.08em; text-transform: uppercase;
+  display: flex; align-items: flex-end; justify-content: center; text-align: center;
+  transition: transform 0.18s ease;
+}
+.jw-sticky-pad:hover { transform: translateY(-50%) rotate(-1deg) scale(1.04); }
+.jw-sticky-pad:focus-visible { outline: 3px solid rgba(251, 191, 36, 0.75); outline-offset: 3px; }
+.jw-sticky-pad.is-locked { opacity: 0.4; filter: grayscale(0.6); }
+.jw-placed-tile.jw-placed-tile--sticky { border-color: #fcd34d; rotate: -2deg; } /* `rotate`, so the hover zoom (transform) still applies */
+/* Journal drawings: a picture in an entry, the one being attached, the closing portrait. */
+.jw-entry-pic { display: block; width: 100%; max-width: 22rem; aspect-ratio: 1; object-fit: cover; border-radius: 0.4rem; margin: 0.25rem 0 0.4rem; background: #f4f1ea; }
+.jw-entry-drawing { position: relative; width: 8rem; }
+.jw-entry-drawing img { width: 8rem; height: 8rem; object-fit: cover; border-radius: 0.4rem; display: block; }
+.jw-entry-drawing .jw-chat-close { position: absolute; top: 0.1rem; right: 0.1rem; background: rgba(17, 24, 39, 0.75); border-radius: 50%; width: 1.6rem; height: 1.6rem; padding: 0; }
+.jw-closing-portrait { display: flex; align-items: flex-end; gap: 0.75rem; }
+.jw-closing-portrait img { width: 9rem; height: 9rem; object-fit: cover; border-radius: 0.4rem; background: #f4f1ea; }
+/* Pictures to review (public/js/room-review.js). */
+.jw-review-dot { position: absolute; top: 0; right: 0; pointer-events: none; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: #f87171; border: 2px solid #111827; }
+.jw-review-box { max-width: min(92vw, 34rem); font-family: 'Inter', system-ui, sans-serif; }
+.jw-review-list { display: flex; flex-direction: column; gap: 0.9rem; max-height: 60vh; overflow-y: auto; }
+.jw-review-item { display: flex; gap: 0.9rem; align-items: flex-start; }
+.jw-review-item img { width: 9rem; height: 9rem; object-fit: cover; border-radius: 0.4rem; background: #f4f1ea; flex-shrink: 0; }
+.jw-review-who { font-weight: 600; color: #f3f4f6; margin: 0; }
+.jw-review-kind { font-size: 0.8rem; color: rgba(255, 255, 255, 0.6); margin: 0.1rem 0 0; }
+
+/* Research room with no researcher in it (room-lock.js): the countdown and the
+   read-only notice, over everything, top centre. */
+.jw-lock-banner {
+  position: fixed; top: 0.75rem; left: 50%; transform: translateX(-50%); z-index: 1000;
+  max-width: min(36rem, calc(100vw - 2rem)); padding: 0.6rem 1rem; border-radius: 0.5rem;
+  background: rgba(17, 24, 39, 0.95); border: 1px solid #fbbf24; color: #ffffff;
+  font-size: 0.9rem; line-height: 1.4; text-align: center; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
+}
+.jw-lock-banner[hidden] { display: none; }

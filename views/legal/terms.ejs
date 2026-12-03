@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="<%= language || 'en' %>" data-theme="journeyways">
+<head>
+  <%- include('../partials/head', { title: 'Terms of Service | JOURNEYWAYS' }) %>
+  <style type="text/css" nonce="<%= locals.nonce || '' %>">
+    .legal { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    .legal main { max-width: 42rem; }
+    .legal h1 { font-size: 1.75rem; font-weight: 700; }
+    .legal h2 { font-size: 1.125rem; font-weight: 600; margin-top: 1.5rem; }
+    .legal p, .legal li { font-size: 0.9375rem; line-height: 1.6; color: rgba(255, 255, 255, 0.9); }
+    .legal ul { list-style: disc; padding-left: 1.25rem; margin-top: 0.5rem; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col legal">
+  <%- include('../partials/navbar') %>
+  <main class="flex-1 container mx-auto px-4 py-10">
+    <div class="archival-card p-10 max-w-3xl mx-auto">
+      <h1 class="jw-page-title mb-2">Terms of Service</h1>
+      <% if (locals.policy) { %>
+        <p class="text-xs uppercase tracking-[0.18em] text-yellow-400/80 mb-6">Version <%= policy.version %>, effective <%= policy.effective %></p>
+      <% } %>
+
+      <section class="mb-8">
+      <h2 class="text-lg font-semibold text-base-content mb-3">1. Nature of the service</h2>
+      <p>JOURNEYWAYS is a <strong>collaborative sandbox</strong> narrative game engine. It is designed for deep, cooperative storytelling where participants build characters, explore a shared world, and document their journey in private journals. The design is <strong>thematically neutral</strong>, so players can bring their own diverse worldviews into the narrative. There are no rigid win or loss conditions; the experience focuses on character evolution and collective narrative.</p>
+    </section>
+
+    <section class="mb-8">
+      <h2 class="text-lg font-semibold text-base-content mb-3">2. Code of conduct</h2>
+      <p>JOURNEYWAYS is a collaborative space welcoming of all participants, regardless of religious or spiritual background, ethnicity, race, national origin, gender identity, gender expression, sexual orientation, age, or physical ability. The game is designed to be a <strong>safe, respectful environment</strong> where people of diverse identities can explore narrative &ldquo;becoming&rdquo; together. Harassment, hate speech, or behaviour that undermines the safety or comfort of others is not permitted.</p>
+    </section>
+
+    <section class="mb-8">
+      <h2 class="text-lg font-semibold text-base-content mb-3">3. Research context</h2>
+      <p>This digital engine is developed as a <strong>research project at the University of British Columbia (UBC)</strong>, in the School of Social Justice (GRSJ). By using the service, you acknowledge its academic context. The project studies how people build and tell stories of identity and becoming, and its research method is the analysis of player narratives. Rooms are either for research or for open play; you choose when you create one, and a research room names its researchers and may ask a few optional demographic questions when you join. How the content you create may be used in that research, always in anonymised form, who can read it, and how demographic answers are kept, are set out in our <a href="/privacy" class="link link-primary">Privacy Policy</a>. Data handling and retention follow that policy and are designed to minimize and protect participant data.</p>
+    </section>
+
+    <section class="mb-8">
+      <h2 class="text-lg font-semibold text-base-content mb-3">4. Who can use JOURNEYWAYS</h2>
+      <p>JOURNEYWAYS is intended for <strong>adult participants</strong>. We keep registration low-friction and do not ask your age when you create an account, so we do not verify it. Where a specific research study requires a minimum age, that requirement is stated when you join the room for that study, not at registration, and you are asked to confirm it. The current study is open to people who are 19 or older.</p>
+    </section>
+
+    <section class="mb-8">
+      <h2 class="text-lg font-semibold text-base-content mb-3">5. Consent and changes to these policies</h2>
+      <p>When you register, we record that you accepted the Terms of Service and Privacy Policy then in effect, including <strong>which version you accepted and when</strong>. If we make a material change to either policy, you will be asked to read and accept the updated version the next time you sign in before you continue. Each page shows its current version and effective date at the top.</p>
+    </section>
+
+    <section class="mb-8">
+      <h2 class="text-lg font-semibold text-base-content mb-3">6. Acceptance</h2>
+      <p>By creating an account and using JOURNEYWAYS, you agree to these Terms of Service and to our Privacy Policy. If you do not agree, please do not use the service.</p>
+    </section>
+
+      <p class="text-base-content/60 text-sm mt-8">
+        <a href="/" class="link underline" style="color: #ffffff;">Back to home</a>
+        &nbsp;·&nbsp;
+        <a href="/privacy" class="link underline" style="color: #ffffff;">Privacy Policy</a>
+      </p>
+    </div>
+  </main>
+  <%- include('../partials/footer') %>
+</body>
+</html>

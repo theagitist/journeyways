@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="<%= language || 'en' %>" data-theme="journeyways">
+<head>
+  <%- include('partials/head', { title: 'Tiles | JOURNEYWAYS' }) %>
+  <link rel="stylesheet" href="/css/lightbox.css?v=<%= typeof cssBust !== 'undefined' ? cssBust : (typeof appVersion !== 'undefined' ? appVersion : '0') %>" />
+  <link rel="stylesheet" href="/css/game-components.css?v=<%= typeof componentsCssBust !== 'undefined' ? componentsCssBust : (typeof appVersion !== 'undefined' ? appVersion : '0') %>" />
+  <style nonce="<%= typeof nonce !== 'undefined' ? nonce : '' %>">
+    /* Tile face styles live in the shared /css/game-components.css. Only the
+       gallery chrome (grid, caption, lightbox blank) is here. */
+    .jw-tiles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 1.6rem; }
+    .jw-tile-fig { margin: 0; display: flex; flex-direction: column; gap: 0.55rem; }
+    .jw-tile-cap { text-align: center; }
+    .jw-tile-name { display: block; font-family: 'Italianno', cursive; font-size: clamp(1.4rem, 3vw, 1.7rem); line-height: 1; color: #ffffff; }
+    .jw-tile-credit { display: block; font-family: 'Inter', system-ui, sans-serif; font-size: 0.62rem; letter-spacing: 0.07em; text-transform: uppercase; color: rgba(255, 255, 255, 0.45); margin-top: 0.2rem; }
+    /* The blank tile, shown larger in the shared lightbox: a warm dashed square. */
+    .jw-lb-blank { width: min(70vw, 360px); aspect-ratio: 1 / 1; border-radius: 0.7rem; background: #fdfbf6; border: 6px dashed rgba(0, 0, 0, 0.3); display: flex; align-items: center; justify-content: center; }
+    .jw-lb-blank span { font-family: 'Italianno', cursive; font-size: clamp(2rem, 6vw, 3rem); color: #6b7280; text-align: center; padding: 1rem; }
+
+    @media (prefers-reduced-motion: reduce) { .jw-tile { transition: none; } }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <%- include('partials/navbar') %>
+  <div class="hero items-start flex-1 min-h-[calc(100vh-4rem)]">
+    <div class="w-full max-w-6xl mx-auto px-4 py-12 flex flex-col">
+      <div class="text-center mb-10">
+        <h1 class="jw-page-title mb-3">The Tiles</h1>
+        <p class="text-[#ffffff]/60 font-sans text-sm"><%= total %> map tiles. The names are not printed on the board; pick a tile to see it up close.</p>
+      </div>
+
+      <div class="jw-tiles-grid">
+        <% tiles.forEach(function (tile) { %>
+          <figure class="jw-tile-fig">
+            <%- tileFace({
+                  name: tile.name,
+                  number: tile.tile_number,
+                  isBlank: !tile.image_path,
+                  copies: tile.copies,
+                  credit: (tile.show_illustrator && tile.illustrator_name) ? tile.illustrator_name : '',
+                  image: tile.img || null,
+                  alt: tile.alt || ''
+                }, { interactive: true, showCopies: true, blankText: 'Make your own' }) %>
+            <figcaption class="jw-tile-cap">
+              <span class="jw-tile-name"><%= tile.name %></span>
+              <% if (tile.show_illustrator && tile.illustrator_name) { %>
+                <span class="jw-tile-credit">Art by <%= tile.illustrator_name %></span>
+              <% } %>
+            </figcaption>
+          </figure>
+        <% }); %>
+      </div>
+    </div>
+  </div>
+
+  <%- include('partials/footer') %>
+  <script src="/js/lightbox.js?v=<%= typeof cssBust !== 'undefined' ? cssBust : (typeof appVersion !== 'undefined' ? appVersion : '0') %>" nonce="<%= typeof nonce !== 'undefined' ? nonce : '' %>" defer></script>
+  <script src="/js/tiles.js?v=<%= typeof tilesJsBust !== 'undefined' ? tilesJsBust : (typeof appVersion !== 'undefined' ? appVersion : '0') %>" nonce="<%= typeof nonce !== 'undefined' ? nonce : '' %>" defer></script>
+</body>
+</html>

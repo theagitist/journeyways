@@ -1,0 +1,24 @@
+<footer class="footer footer-center p-10 bg-base-200 text-base-content border-t border-base-content/10">
+  <aside class="max-w-2xl">
+    <p class="text-base-content/70 mb-1">
+      Privacy by Design: JOURNEYWAYS uses only strictly necessary cookies for security and session management. No third-party tracking.
+    </p>
+    <p class="text-base-content/60">
+      <a href="https://github.com/theagitist/journeyways" class="link underline hover:opacity-80" target="_blank" rel="noopener">Source code (AGPL-3.0)</a>
+      &nbsp;·&nbsp;
+      <a href="https://creativecommons.org/licenses/by-nc/4.0/" class="link underline hover:opacity-80" target="_blank" rel="noopener">Art and text: CC BY-NC 4.0</a>
+      &nbsp;·&nbsp;
+      <a href="https://www.journeyways.ca" class="link underline hover:opacity-80" target="_blank" rel="noopener">JOURNEYWAYS</a>
+      &nbsp;·&nbsp;
+      <a href="/status" class="link underline hover:opacity-80"><%= tt('nav.status', 'Status') %></a>
+      &nbsp;·&nbsp;
+      <a href="/terms" class="link underline hover:opacity-80">Terms of Service</a>
+      &nbsp;·&nbsp;
+      <a href="/privacy" class="link underline hover:opacity-80">Privacy Policy</a>
+    </p>
+    <p class="archival-residency flex items-center justify-center gap-1.5 mt-2 pt-2 text-base-content">
+      Data residency: Toronto, Canada<% if (typeof appVersion !== 'undefined' && appVersion) { %><span class="opacity-60 ml-2 normal-case tracking-normal">· v<%= appVersion %></span><% } %>
+    </p>
+  </aside>
+</footer>
+<%- include('foot') %>

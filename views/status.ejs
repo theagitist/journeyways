@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="<%= language || 'en' %>" data-theme="journeyways">
+<head>
+  <%- include('partials/head', { title: t('status.pageTitle') + ' | JOURNEYWAYS' }) %>
+</head>
+<body class="min-h-screen flex flex-col">
+  <%- include('partials/navbar') %>
+  <div class="flex-1 w-full max-w-3xl mx-auto px-4 py-8">
+    <div class="archival-card rounded-lg mb-6">
+      <div class="hero-content text-center py-6 px-6 w-full">
+        <div class="w-full">
+          <h1 class="font-sans text-2xl font-bold mb-1" style="color: #ffffff;"><%= t('status.pageTitle') %></h1>
+          <p class="text-base-content/70 text-sm mb-4 font-sans"><%= t('status.description') %></p>
+          <p class="text-base-content/60 text-xs flex items-center justify-center gap-2 flex-wrap font-sans">
+            <span><%= t('status.lastChecked') %></span>
+            <span id="last-checked"><%= typeof lastChecked !== 'undefined' ? lastChecked : '' %></span>
+            <span class="text-base-content/50"><%= t('status.localTime') %></span>
+          </p>
+          <a href="/status" class="btn archival-btn btn-sm mt-3 font-sans font-bold"><%= t('status.refresh') %></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+      <% if (typeof checks !== 'undefined' && Array.isArray(checks)) { %>
+        <% checks.forEach(function (c) { %>
+      <div class="stats shadow rounded-lg overflow-hidden archival-card">
+        <div class="stat py-4 px-4">
+          <div class="stat-title text-base-content/70"><%= c.translationKey ? t('status.' + c.translationKey) : c.name %></div>
+          <div class="stat-value text-lg <%= c.statusClass %>"><%= c.badge ? t('status.' + c.badge.toLowerCase()) : c.badge %></div>
+          <div class="stat-desc text-base-content/60 text-sm"><%= c.message || '' %></div>
+          <% if (c.legend) { %><p class="text-base-content/60 text-xs italic mt-2 pt-2 border-t border-base-content/10"><%= c.legend %></p><% } %>
+        </div>
+      </div>
+        <% }); %>
+      <% } %>
+    </div>
+
+    <div class="archival-card p-4 rounded-lg mb-6">
+      <h2 class="text-sm font-semibold text-base-content/80 uppercase tracking-wide mb-2 font-sans"><%= t('status.dependencies') %></h2>
+      <ul class="text-sm text-base-content/70 space-y-1">
+        <li><%= t('status.appVersion') %> <span class="text-base-content/90"><%= typeof version !== 'undefined' ? version : '' %></span></li>
+        <li><%= t('status.environment') %> <span class="text-base-content/90"><%= typeof nodeEnv !== 'undefined' ? nodeEnv : '' %></span></li>
+      </ul>
+    </div>
+
+    <% if (typeof error !== 'undefined' && error) { %>
+    <div class="alert alert-error border-error/40 mb-6">
+      <span><%= t('status.errorMessage') %></span>
+    </div>
+    <% } %>
+
+    <div class="text-center text-base-content/60 text-sm mb-6 font-sans">
+      <a href="/" class="link underline" style="color: #ffffff;"><%= t('status.backToHome') %></a>
+    </div>
+  </div>
+  <%- include('partials/footer') %>
+  <script nonce="<%= typeof nonce !== 'undefined' ? nonce : '' %>">
+    (function () {
+      const el = document.getElementById('last-checked');
+      if (!el || !el.textContent.trim()) return;
+      try {
+        const d = new Date(el.textContent.trim());
+        if (!isNaN(d.getTime())) el.textContent = d.toLocaleString();
+      } catch (_) {}
+    })();
+  </script>
+</body>
+</html>

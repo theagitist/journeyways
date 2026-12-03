@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="<%= language || 'en' %>" data-theme="journeyways">
+<head>
+  <%- include('partials/head', { title: (tt('sessions.title', 'Schedule sessions')) + ' | JOURNEYWAYS' }) %>
+</head>
+<body class="min-h-screen flex flex-col">
+  <%- include('partials/navbar') %>
+  <div class="hero flex-1 min-h-[calc(100vh-4rem)]">
+    <div class="w-full max-w-2xl mx-auto px-4 py-10 flex flex-col gap-6">
+      <div class="flex items-center justify-between gap-3 flex-wrap">
+        <div>
+          <h1 class="jw-page-title text-2xl"><%= tt('sessions.title', 'Schedule sessions') %></h1>
+          <p class="text-[#ffffff]/50 font-sans text-sm mt-1"><%= room.room_name %> · <span class="font-mono uppercase"><%= room.room_code %></span></p>
+        </div>
+        <a href="/play/<%= room.room_code %>" class="btn btn-ghost btn-sm font-sans text-[#ffffff]/70"><%= tt('nav.back_to_room', 'Back to room') %></a>
+      </div>
+
+      <% if (typeof success !== 'undefined' && success === 'scheduled') { %>
+        <div class="alert alert-success text-sm"><%= tt('sessions.scheduled', 'Session scheduled.') %></div>
+      <% } else if (typeof success !== 'undefined' && success === 'removed') { %>
+        <div class="alert alert-success text-sm"><%= tt('sessions.removed', 'Session removed.') %></div>
+      <% } %>
+      <% if (typeof error !== 'undefined' && error === 'session_time_invalid') { %>
+        <div class="alert alert-error text-sm"><%= tt('sessions.time_invalid', 'Please pick a valid date and time.') %></div>
+      <% } else if (typeof error !== 'undefined' && error === 'session_time_past') { %>
+        <div class="alert alert-error text-sm"><%= tt('sessions.time_past', 'Pick a time in the future.') %></div>
+      <% } %>
+
+      <form action="/rooms/<%= room.room_code %>/sessions" method="post" class="archival-card w-full p-6 flex flex-col gap-4">
+        <%- include('partials/csrf') %>
+        <p class="font-sans text-sm text-[#ffffff]/60 leading-relaxed"><%= tt('sessions.intro', 'Plan upcoming play times for this journey. Everyone in the room sees the next one on their dashboard.') %></p>
+        <label class="flex flex-col gap-1">
+          <span class="font-sans text-sm text-[#ffffff]/85"><%= tt('sessions.time_label', 'Date and time') %></span>
+          <input type="datetime-local" name="scheduled_at" required class="input w-full font-sans bg-base-100 border-[#ffffff]/20 text-[#ffffff] rounded-md" />
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-sans text-sm text-[#ffffff]/85"><%= tt('sessions.label_label', 'Label (optional)') %></span>
+          <input type="text" name="title" maxlength="120" class="input w-full font-sans bg-base-100 border-[#ffffff]/20 text-[#ffffff] placeholder:text-[#ffffff]/40 rounded-md" placeholder="<%= tt('sessions.label_placeholder', 'e.g. Chapter two') %>" />
+        </label>
+        <div><button type="submit" class="btn archival-btn"><%= tt('sessions.schedule', 'Schedule session') %></button></div>
+      </form>
+
+      <div class="archival-card w-full p-6">
+        <h2 class="archival-title text-lg text-[#fbbf24] mb-4"><%= tt('sessions.upcoming_title', 'Upcoming sessions') %></h2>
+        <% if (sessions && sessions.length) { %>
+          <ul class="flex flex-col">
+            <% sessions.forEach(function (s, index) { %>
+              <li class="border-b border-[#ffffff]/10 last:border-0 py-3 flex items-center justify-between gap-3 <%= index === 0 ? 'pt-0' : '' %>">
+                <div class="min-w-0">
+                  <p class="font-sans text-[#ffffff]/90"><%= new Date(s.scheduled_at).toLocaleString() %></p>
+                  <% if (s.title) { %>
+                    <p class="font-sans text-[#ffffff]/50 text-sm truncate"><%= s.title %></p>
+                  <% } %>
+                </div>
+                <form action="/rooms/<%= room.room_code %>/sessions/<%= s.id %>/delete" method="post" class="shrink-0">
+                  <%- include('partials/csrf') %>
+                  <button type="submit" class="btn btn-ghost btn-sm font-sans text-[#ffffff]/60 hover:text-[#ef4444]"><%= tt('sessions.remove', 'Remove') %></button>
+                </form>
+              </li>
+            <% }); %>
+          </ul>
+        <% } else { %>
+          <div class="text-center py-6 text-[#ffffff]/30 italic"><%= tt('sessions.none', 'No sessions scheduled yet.') %></div>
+        <% } %>
+      </div>
+    </div>
+  </div>
+  <%- include('partials/footer') %>
+</body>
+</html>

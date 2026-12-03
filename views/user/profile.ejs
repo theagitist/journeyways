@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="<%= typeof language !== 'undefined' ? language : 'en' %>" data-theme="journeyways">
+<head>
+  <%- include('../partials/head', { title: tt('profile.title', 'My Profile') + ' | JOURNEYWAYS' }) %>
+</head>
+<body class="min-h-screen flex flex-col">
+  <%- include('../partials/navbar') %>
+  <main class="flex-1 w-full max-w-2xl mx-auto px-4 py-10 bg-[var(--bg-primary)]">
+    <article class="w-full p-8 rounded-lg border border-[var(--border-color)] bg-[var(--card-bg)]">
+      <h1 class="jw-page-title mb-6"><%= tt('profile.title', 'My Profile') %></h1>
+
+      <% if (typeof flashSuccess !== 'undefined' && flashSuccess) { %>
+        <div class="alert alert-success mb-4 text-sm"><%= flashSuccess %></div>
+      <% } %>
+      <% if (typeof flashError !== 'undefined' && flashError) { %>
+        <div class="alert alert-error mb-4 text-sm"><%= flashError %></div>
+      <% } %>
+
+      <!-- Avatar (calculated from userId; fallback if file missing).
+           Kept as a sibling of the main update form so the two submissions
+           do not nest. Browsers flatten nested <form> tags, which broke the
+           upload's multipart boundary in older builds. -->
+      <section class="space-y-3 mb-8">
+        <h2 class="archival-label text-lg font-semibold text-[var(--text-primary)]"><%= tt('profile.avatar', 'Profile picture') %></h2>
+        <div class="w-20 h-20 rounded-full border-2 border-[var(--border-color)] bg-[var(--bg-primary)] flex items-center justify-center overflow-hidden shrink-0 relative">
+          <img src="<%= typeof user !== 'undefined' && user.pfpUrl ? user.pfpUrl : '/uploads/profiles/0/pfp.png' %>" alt="" class="w-full h-full object-cover" onerror="this.style.display='none'; var s=this.nextElementSibling; if(s) s.classList.remove('hidden');" />
+          <span class="hidden absolute inset-0 flex items-center justify-center text-[var(--text-muted)] text-2xl" aria-hidden="true">?</span>
+        </div>
+        <form action="<%= localUrl('/profile/upload') %>" method="post" enctype="multipart/form-data" class="flex flex-wrap items-center gap-2">
+          <%- include('../partials/csrf') %>
+          <input type="file" name="avatar" accept="image/png,image/jpeg,image/webp" class="file-input file-input-bordered file-input-sm max-w-[12rem] bg-[var(--bg-primary)] border-[var(--border-color)] text-[var(--text-primary)]" required />
+          <button type="submit" class="btn btn-sm archival-btn"><%= tt('profile.upload_btn', 'Subir Imagen') %></button>
+        </form>
+      </section>
+
+      <form action="<%= localUrl('/profile/update') %>" method="post" class="space-y-8">
+        <%- include('../partials/csrf') %>
+        <!-- Identity -->
+        <section class="space-y-4">
+          <h2 class="archival-label text-lg font-semibold text-[var(--text-primary)]"><%= tt('profile.identity', 'Identity') %></h2>
+          <div class="form-control">
+            <label class="label py-0" for="username"><span class="archival-label"><%= tt('profile.username', 'Username') %></span></label>
+            <input type="text" id="username" name="username" value="<%= typeof user !== 'undefined' && user.username ? user.username.replace(/"/g, '&quot;') : '' %>" maxlength="50" class="archival-input input w-full" />
+          </div>
+          <div class="form-control">
+            <label class="label py-0"><span class="archival-label"><%= tt('profile.email', 'Email') %></span></label>
+            <input type="text" value="<%= typeof user !== 'undefined' && user.email ? user.email.replace(/"/g, '&quot;') : '' %>" readonly class="archival-input input w-full opacity-70" tabindex="-1" aria-readonly="true" />
+            <p class="archival-text-sm text-[var(--text-muted)] mt-1"><%= tt('profile.email_readonly', 'Email cannot be changed here. Contact support if needed.') %></p>
+          </div>
+        </section>
+
+        <!-- Preferences -->
+        <section class="space-y-4">
+          <h2 class="archival-label text-lg font-semibold text-[var(--text-primary)]"><%= tt('profile.preferences', 'Preferences') %></h2>
+          <div class="form-control">
+            <label class="label cursor-pointer justify-start gap-3 py-2">
+              <input type="checkbox" name="highContrast" value="on" <%= typeof user !== 'undefined' && user.preferences && user.preferences.highContrast ? 'checked' : '' %> class="checkbox checkbox-sm archival-checkbox" />
+              <span class="archival-label"><%= tt('profile.high_contrast', 'High contrast') %></span>
+            </label>
+          </div>
+          <div class="form-control">
+            <label class="label py-0" for="language"><span class="archival-label"><%= tt('profile.language', 'Language') %></span></label>
+            <select id="language" name="language" class="archival-input select select-bordered w-full max-w-xs bg-[var(--bg-primary)] border-[var(--border-color)] text-[var(--text-primary)]">
+              <% const langLabels = { en: tt('nav.langEn', 'English'), fr: tt('nav.langFr', 'Français'), es: tt('nav.langEs', 'Español') }; %>
+              <% if (typeof supportedLangs !== 'undefined' && supportedLangs) { supportedLangs.forEach(function(lang) { %>
+                <option value="<%= lang %>" <%= (typeof user !== 'undefined' && user.preferences && user.preferences.language === lang) ? 'selected' : '' %>><%= langLabels[lang] || lang %></option>
+              <% }); } %>
+            </select>
+          </div>
+        </section>
+
+        <div class="pt-2">
+          <button type="submit" class="btn archival-btn"><%= tt('profile.save', 'Save changes') %></button>
+        </div>
+      </form>
+
+      <section class="mt-12 pt-8 border-t border-[var(--border-color)]">
+        <h2 class="archival-label text-lg font-semibold text-red-400 mb-3"><%= tt('profile.danger_zone', 'Danger zone') %></h2>
+        <% if (typeof pendingDeleteAt !== 'undefined' && pendingDeleteAt) { %>
+          <div class="alert alert-warning text-sm mb-3">
+            <p><strong><%= tt('profile.danger_zone_pending', 'Your account is scheduled for deletion.') %></strong></p>
+            <p class="mt-1"><%= tt('profile.danger_zone_pending_help', 'Sign out and sign in again to cancel, or click below.') %></p>
+          </div>
+          <a href="/auth/pending-deletion" class="btn btn-sm btn-warning"><%= tt('profile.danger_zone_review', 'Review scheduled deletion') %></a>
+        <% } else { %>
+          <p class="archival-text archival-text-sm mb-3"><%= tt('profile.danger_zone_help', 'Permanently delete your account and all associated journals. A 30-day grace window applies; you can cancel during that window.') %></p>
+          <a href="<%= localUrl('/auth/delete-account') %>" class="btn btn-sm btn-error archival-btn"><%= tt('profile.danger_zone_delete', 'Delete my account') %></a>
+        <% } %>
+      </section>
+    </article>
+  </main>
+  <%- include('../partials/footer') %>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="<%= language || 'en' %>" data-theme="journeyways">
+<head>
+  <%- include('partials/head', { title: (t('room.research_consent_title') || 'Research room') + ' | JOURNEYWAYS' }) %>
+  <style nonce="<%= typeof nonce !== 'undefined' ? nonce : '' %>">
+    .jw-consent h3 { font-size: 1rem; font-weight: 600; color: #fbbf24; margin-top: 0.6rem; }
+    .jw-consent mark { background: rgba(251, 191, 36, 0.25); color: inherit; padding: 0 0.2em; border-radius: 0.2em; }
+    @media print {
+      body { background: #fff !important; color: #000 !important; }
+      .navbar, footer, .btn, .alert { display: none !important; }
+      .archival-card { border: none !important; box-shadow: none !important; background: #fff !important; }
+      .jw-consent, .jw-consent *, .archival-card * { color: #000 !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <%- include('partials/navbar') %>
+  <div class="hero flex-1 min-h-[calc(100vh-4rem)]">
+    <div class="w-full max-w-2xl mx-auto px-4 py-10 flex flex-col gap-8">
+      <div class="archival-card w-full p-8 flex flex-col gap-5">
+        <div class="flex items-center gap-3 flex-wrap">
+          <span class="inline-flex items-center rounded-full border border-[#fbbf24]/50 text-[#fbbf24] text-[11px] uppercase tracking-[0.18em] px-3 py-1 font-sans"><%= t('room.research_badge') %></span>
+          <h1 class="jw-page-title text-2xl"><%= t('room.research_consent_title') %></h1>
+        </div>
+
+        <p class="font-sans text-[#ffffff]/85 leading-relaxed"><%= t('room.research_consent_body') %></p>
+        <% if ((language || 'en') !== 'en') { %>
+          <p class="font-sans text-sm text-[#ffffff]/60"><%= t('room.research_consent_english') %></p>
+        <% } %>
+        <% if (typeof consentError !== 'undefined' && consentError) { %>
+          <div class="alert alert-error font-sans text-sm" role="alert"><%= t('room.research_consent_error') %></div>
+        <% } %>
+
+        <%# Trust warning: name the researchers so the joiner can decide whether
+            they know and trust them before consenting and sharing demographics. %>
+        <div class="rounded-md border border-[#fbbf24]/40 bg-[#fbbf24]/5 p-4 flex flex-col gap-2">
+          <h2 class="font-sans font-semibold text-[#fbbf24] text-sm uppercase tracking-[0.12em]"><%= t('room.research_trust_title') %></h2>
+          <p class="font-sans text-sm text-[#ffffff]/80 leading-relaxed"><%= t('room.research_trust_body') %></p>
+          <% if (typeof researchers !== 'undefined' && researchers && researchers.length) { %>
+            <p class="font-sans text-xs uppercase tracking-wider text-[#ffffff]/50 mt-1"><%= t('room.research_trust_researchers') %></p>
+            <ul class="flex flex-wrap gap-2">
+              <% researchers.forEach(function (r) { %>
+                <li class="inline-flex items-center gap-1 rounded-full border border-[#fbbf24]/40 bg-base-200/60 px-3 py-1 font-sans text-sm text-[#ffffff]/90">
+                  <span><%= r.username %></span>
+                  <% if (r.isCreator) { %><span class="text-[10px] uppercase tracking-[0.15em] text-[#fbbf24]/80">· <%= t('room.tag_creator') %></span><% } %>
+                </li>
+              <% }); %>
+            </ul>
+          <% } %>
+        </div>
+
+        <p class="font-sans text-sm text-[#ffffff]/60">
+          <a href="/privacy" target="_blank" rel="noopener" class="link underline text-[#fbbf24]"><%= t('room.research_consent_learn_more') %></a>
+        </p>
+
+        <form action="/rooms/join" method="post" class="flex flex-col gap-5">
+          <%- include('partials/csrf') %>
+          <input type="hidden" name="roomCode" value="<%= roomCode %>">
+          <input type="hidden" name="research_consent" value="1">
+
+          <div class="border-t border-[#ffffff]/10 pt-5">
+            <%- include('research/consent_form', {
+              version: (typeof consentVersion !== 'undefined' ? consentVersion : ''),
+              signedName: (typeof signedName !== 'undefined' ? signedName : '')
+            }) %>
+          </div>
+
+          <% if (typeof questions !== 'undefined' && questions && questions.length) { %>
+            <fieldset class="flex flex-col gap-4 border-t border-[#ffffff]/10 pt-5">
+              <legend class="font-sans font-semibold text-[#ffffff]/90"><%= t('room.demographics_heading') %></legend>
+              <p class="font-sans text-xs text-[#ffffff]/50 -mt-1"><%= t('room.demographics_intro') %></p>
+              <% questions.forEach(function (q) { %>
+                <label class="flex flex-col gap-1">
+                  <span class="font-sans text-sm text-[#ffffff]/85"><%= q.kind === 'catalog' ? t(q.labelKey) : q.label %></span>
+                  <% if (q.kind === 'catalog' && q.helpKey) { %>
+                    <span class="font-sans text-xs text-[#ffffff]/45"><%= t(q.helpKey) %></span>
+                  <% } else if (q.kind === 'custom' && q.help) { %>
+                    <span class="font-sans text-xs text-[#ffffff]/45"><%= q.help %></span>
+                  <% } %>
+                  <% if (q.type === 'select') { %>
+                    <select name="<%= q.field %>" class="select w-full font-sans bg-base-100 border-[#ffffff]/20 text-[#ffffff] rounded-md">
+                      <option value=""><%= t('room.demographics_choose') %></option>
+                      <% q.options.forEach(function (opt) { %>
+                        <option value="<%= opt.value %>"><%= t(opt.labelKey) %></option>
+                      <% }); %>
+                    </select>
+                  <% } else { %>
+                    <input type="text" name="<%= q.field %>" maxlength="1000" class="input w-full font-sans bg-base-100 border-[#ffffff]/20 text-[#ffffff] placeholder:text-[#ffffff]/40 rounded-md" />
+                  <% } %>
+                </label>
+              <% }); %>
+            </fieldset>
+          <% } %>
+
+          <div class="flex items-center gap-3 flex-wrap mt-1">
+            <button type="submit" class="btn archival-btn"><%= t('room.research_consent_agree') %></button>
+            <button type="button" id="consent-print" class="btn btn-ghost font-sans text-[#ffffff]/70"><%= t('room.research_consent_print') %></button>
+            <a href="/auth/dashboard" class="btn btn-ghost font-sans text-[#ffffff]/70"><%= t('room.research_consent_cancel') %></a>
+          </div>
+        </form>
+        <%# The signature states the participant received a copy of the form:
+            the print dialog lets them save it as a PDF or print it. %>
+        <script nonce="<%= typeof nonce !== 'undefined' ? nonce : '' %>">
+          document.getElementById('consent-print').addEventListener('click', function () { window.print(); });
+        </script>
+      </div>
+    </div>
+  </div>
+  <%- include('partials/footer') %>
+</body>
+</html>

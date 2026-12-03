@@ -1,0 +1,9 @@
+<p class="text-primary" style="color: #ffffff; font-family: 'Inter', system-ui, sans-serif; font-size: 16px; line-height: 1.6; margin: 0 0 16px;">
+  <%= typeof greeting !== 'undefined' ? greeting : (tt('email.verify_greeting', 'Welcome to JOURNEYWAYS. To complete your registration, please verify your account by clicking the link below.')) %>
+</p>
+<p style="margin: 24px 0;">
+  <a href="<%= link %>" class="btn" style="display: inline-block; padding: 12px 24px; background-color: #fbbf24; color: #111827; text-decoration: none; font-weight: 700; border-radius: 6px; font-size: 16px;"><%= tt('email.verify_button', 'Verify account') %></a>
+</p>
+<p class="text-muted" style="color: rgba(255, 255, 255, 0.7); font-size: 14px; line-height: 1.5; margin: 16px 0 0;">
+  <%= tt('email.verify_expiry', 'This link expires in 24 hours. If you did not create an account, you can safely ignore this message.') %>
+</p>

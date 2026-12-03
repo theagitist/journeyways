@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="<%= language || 'en' %>" data-theme="journeyways">
+<head>
+  <%- include('../partials/head', { title: (t('research.demographics_config_title') || 'Demographic questions') + ' | JOURNEYWAYS' }) %>
+</head>
+<body class="min-h-screen flex flex-col">
+  <%- include('../partials/navbar') %>
+  <%
+    var rows = [];
+    var existing = Array.isArray(custom) ? custom : [];
+    for (var i = 0; i < maxCustom; i++) {
+      rows.push(existing[i] || { id: '', label: '', help: '' });
+    }
+  %>
+  <div class="hero flex-1 min-h-[calc(100vh-4rem)]">
+    <div class="w-full max-w-2xl mx-auto px-4 py-10 flex flex-col gap-6">
+      <div class="flex items-center justify-between gap-3 flex-wrap">
+        <div>
+          <h1 class="jw-page-title text-2xl"><%= t('research.demographics_config_title') %></h1>
+          <p class="text-[#ffffff]/50 font-sans text-sm mt-1"><%= room.room_name %> · <span class="font-mono uppercase"><%= room.room_code %></span></p>
+        </div>
+        <a href="/research/<%= room.room_code %>/participants" class="btn btn-ghost btn-sm font-sans text-[#ffffff]/70"><%= t('research.participants_title') %></a>
+      </div>
+
+      <% if (typeof success !== 'undefined' && success) { %>
+        <div class="alert alert-success text-sm"><%= t('research.success_' + success) || success %></div>
+      <% } %>
+
+      <% if (locked) { %>
+        <div class="alert alert-warning text-sm"><%= t('research.demographics_locked') %></div>
+        <%# Read-only view of the frozen question set. %>
+        <div class="archival-card w-full p-6 flex flex-col gap-6">
+          <fieldset class="flex flex-col gap-3">
+            <legend class="font-sans font-semibold text-[#fbbf24]"><%= t('research.catalog_questions') %></legend>
+            <% var anyCatalog = false; %>
+            <% catalog.forEach(function (q) { if (enabledKeys.indexOf(q.key) !== -1) { anyCatalog = true; %>
+              <p class="font-sans text-sm text-[#ffffff]/90">· <%= t(q.labelKey) %></p>
+            <% } }); %>
+            <% if (!anyCatalog) { %><p class="font-sans text-sm text-[#ffffff]/40 italic"><%= t('research.no_demographics') %></p><% } %>
+          </fieldset>
+          <% if (custom && custom.length) { %>
+            <fieldset class="flex flex-col gap-2 border-t border-[#ffffff]/10 pt-5">
+              <legend class="font-sans font-semibold text-[#fbbf24]"><%= t('research.custom_questions') %></legend>
+              <% custom.forEach(function (row) { %>
+                <p class="font-sans text-sm text-[#ffffff]/90">· <%= row.label %><% if (row.help) { %> <span class="text-[#ffffff]/45">(<%= row.help %>)</span><% } %></p>
+              <% }); %>
+            </fieldset>
+          <% } %>
+        </div>
+      <% } else { %>
+      <form action="/research/<%= room.room_code %>/demographics" method="post" class="archival-card w-full p-6 flex flex-col gap-6">
+        <%- include('../partials/csrf') %>
+
+        <p class="font-sans text-sm text-[#ffffff]/60 leading-relaxed"><%= t('research.demographics_config_intro') %></p>
+
+        <fieldset class="flex flex-col gap-3">
+          <legend class="font-sans font-semibold text-[#fbbf24]"><%= t('research.catalog_questions') %></legend>
+          <% catalog.forEach(function (q) { %>
+            <label class="flex items-start gap-3 cursor-pointer">
+              <input type="checkbox" name="catalog" value="<%= q.key %>" class="checkbox checkbox-sm mt-0.5" <%= enabledKeys.indexOf(q.key) !== -1 ? 'checked' : '' %> />
+              <span class="flex flex-col">
+                <span class="font-sans text-sm text-[#ffffff]/90"><%= t(q.labelKey) %></span>
+                <% if (q.helpKey) { %><span class="font-sans text-xs text-[#ffffff]/45"><%= t(q.helpKey) %></span><% } %>
+              </span>
+            </label>
+          <% }); %>
+        </fieldset>
+
+        <fieldset class="flex flex-col gap-4 border-t border-[#ffffff]/10 pt-5">
+          <legend class="font-sans font-semibold text-[#fbbf24]"><%= t('research.custom_questions') %></legend>
+          <p class="font-sans text-xs text-[#ffffff]/45 -mt-1"><%= (t('research.max_custom_reached') || '').replace('{max}', maxCustom) %></p>
+          <% rows.forEach(function (row, idx) { %>
+            <div class="flex flex-col gap-1">
+              <input type="hidden" name="custom[<%= idx %>][id]" value="<%= row.id || '' %>" />
+              <input type="text" name="custom[<%= idx %>][label]" maxlength="<%= labelMax %>" value="<%= row.label || '' %>" placeholder="<%= t('research.custom_label') %>" class="input w-full font-sans bg-base-100 border-[#ffffff]/20 text-[#ffffff] placeholder:text-[#ffffff]/40 rounded-md" />
+              <input type="text" name="custom[<%= idx %>][help]" maxlength="<%= helpMax %>" value="<%= row.help || '' %>" placeholder="<%= t('research.custom_help') %>" class="input input-sm w-full font-sans bg-base-100 border-[#ffffff]/15 text-[#ffffff]/80 placeholder:text-[#ffffff]/30 rounded-md" />
+            </div>
+          <% }); %>
+        </fieldset>
+
+        <div>
+          <button type="submit" class="btn archival-btn"><%= t('research.save') %></button>
+        </div>
+      </form>
+      <% } %>
+    </div>
+  </div>
+  <%- include('../partials/footer') %>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="<%= language || 'en' %>" data-theme="journeyways">
+<head>
+  <%- include('../partials/head', { title: 'Privacy Policy | JOURNEYWAYS' }) %>
+  <style type="text/css" nonce="<%= locals.nonce || '' %>">
+    .legal { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    .legal main { max-width: 42rem; }
+    .legal h1 { font-size: 1.75rem; font-weight: 700; }
+    .legal h2 { font-size: 1.125rem; font-weight: 600; margin-top: 1.5rem; }
+    .legal p, .legal li { font-size: 0.9375rem; line-height: 1.6; color: rgba(255, 255, 255, 0.9); }
+    .legal ul { list-style: disc; padding-left: 1.25rem; margin-top: 0.5rem; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col legal">
+  <%- include('../partials/navbar') %>
+  <main class="flex-1 container mx-auto px-4 py-10">
+    <div class="archival-card p-10 max-w-3xl mx-auto">
+      <h1 class="jw-page-title mb-2">Privacy Policy</h1>
+      <% if (locals.policy) { %>
+        <p class="text-xs uppercase tracking-[0.18em] text-yellow-400/80 mb-6">Version <%= policy.version %>, effective <%= policy.effective %></p>
+      <% } %>
+
+      <section class="mb-8">
+      <h2 class="text-lg font-semibold text-base-content mb-3">1. Data we store</h2>
+      <p>We store only what is necessary to run the service:</p>
+      <ul class="mt-2">
+        <li><strong>Your account:</strong> email, username, hashed password, and a profile picture (one is made for you; you can replace it).</li>
+        <li><strong>Session data</strong>, to keep you signed in.</li>
+        <li><strong>The content you create:</strong> your character's details, a character picture you draw or upload, your journal entries and any drawings in them, your closing character sheet at the end of a game, and the places you draw or upload on blank tiles and sticky notes. Journal entries and their drawings are stored <strong>only in association with your account</strong> and are not shared with other participants or third parties.</li>
+        <li><strong>Pictures you make in a room</strong>, drawn or uploaded, are stored in our database in Canada. Each one is re-encoded on our server, which removes details stored inside the file (such as where a photo was taken, or on which device). They are deleted when the room or your account is deleted.</li>
+        <li><strong>A log of game actions</strong> in each room you play in (see section 4).</li>
+        <li><strong>Chat messages.</strong> What you write in a room's text chat is saved with the room, so that it is still there when you come back (see section 4).</li>
+        <li><strong>In research rooms only:</strong> the consent form you signed and any optional answers you gave (see section 7).</li>
+      </ul>
+    </section>
+
+    <section class="mb-8">
+      <h2 class="text-lg font-semibold text-base-content mb-3">2. Inactivity Reaper</h2>
+      <p>To minimize the retention of personal data, we run an automated <strong>Inactivity Reaper</strong>:</p>
+      <ul class="mt-2">
+        <li><strong>Unverified accounts:</strong> Accounts that have not verified their email within <strong>24 hours</strong> of registration are automatically deleted.</li>
+        <li><strong>Inactive verified accounts:</strong> Verified accounts that have been inactive for <strong>more than 6 months</strong> and have no journal entries are considered abandoned and are purged. This ensures we do not retain your data indefinitely.</li>
+      </ul>
+    </section>
+
+    <section class="mb-8">
+      <h2 class="text-lg font-semibold text-base-content mb-3">3. No third‑party tracking</h2>
+      <p>We do not use third‑party analytics, advertising, or tracking. We use only strictly necessary cookies (session and security). No data is sold or shared with advertisers and it never will.</p>
+    </section>
+
+    <section class="mb-8">
+      <h2 class="text-lg font-semibold text-base-content mb-3">4. Journal privacy and what other players see</h2>
+      <p>Your <strong>journal entries, including any drawings in them, are private</strong>. They are visible only to you (and, in a research room, to that room's researchers, as section 7 explains) and are stored in a way that isolates them from other participants. The engine is designed so that narrative content you write in your journal is not exposed in the shared game space unless you choose to share it through the game mechanics.</p>
+      <p class="mt-2">The people in a room with you do see a few things:</p>
+      <ul class="mt-2">
+        <li><strong>Your username and profile picture</strong>, in the room's list of players.</li>
+        <li><strong>Your character's name and your playing piece</strong>, on the shared table. The picture on the piece is a small copy of your character picture or, if you have not made one, your profile picture. If you upload a picture for your character, the others see it on your piece only once the room's facilitator or one of its researchers has approved it (see below); until then they see your profile picture. Details stored inside the file (such as where it was taken, or on which device) are removed before it is stored.</li>
+        <li><strong>The places you make.</strong> When you create a blank tile or draw on a sticky note, that picture becomes part of the shared map, and everyone in the room sees it.</li>
+        <li><strong>A log of game actions</strong>, for example that a card was picked or a tile was placed. The log names you by your <strong>character's name</strong>, never by your username or email, and it never records what you write. It is deleted when the room or your account is deleted. In a research room, the log is part of the study's data.</li>
+        <li><strong>What you write in the room's chat</strong>, with your character's name (or your username until your character has one). The chat is saved with the room and can be read by the people in that room; it is deleted when the room or your account is deleted. In a research room the chat is also part of the study. You can delete your own messages, and the people who run a room can delete any message in it. A deleted message is removed; in a research room a record that a message was deleted stays, without its text.</li>
+      </ul>
+      <p class="mt-2"><strong>Uploaded pictures are checked by a person, never by a machine.</strong> A picture you upload, for a place, your character, your journal or your closing character sheet, is shown to the others only after the room's facilitator or one of its researchers approves it. Until then only you and they can see it. Pictures you draw with the pen appear straight away. No picture is judged by automatic software, and no picture is sent to any outside service.</p>
+    </section>
+
+    <section class="mb-8">
+      <h2 class="text-lg font-semibold text-base-content mb-3">5. Data residency &amp; jurisdiction</h2>
+      <p>All application servers, participant databases, and narrative logs are <strong>physically located in Toronto, Canada</strong>. This gives participants the protections of Canadian privacy law, including the <em>Personal Information Protection and Electronic Documents Act</em> (PIPEDA) and, where applicable, <em>British Columbia’s Personal Information Protection Act</em> (BC PIPA). No data is stored on foreign soil or subject to foreign surveillance legislation.</p>
+    </section>
+
+    <section class="mb-8">
+      <h2 class="text-lg font-semibold text-base-content mb-3">6. Research ethics: inclusivity and respect</h2>
+      <p>This project is committed to <strong>inclusivity and respect</strong>. We respect the privacy and diverse identities of all participants. Data handling and design choices are intended to create a welcoming environment for people of all faiths and perspectives.</p>
+    </section>
+
+    <section class="mb-8">
+      <h2 class="text-lg font-semibold text-base-content mb-3">7. Use of your content in research</h2>
+      <p>The purpose of this project is to study player narratives, so the content you create (journal entries and their drawings, character details, the closing character sheet, and the places you draw) may be analysed and quoted, or shown, <strong>always in anonymised form</strong>, in academic research outputs such as a thesis, articles, or presentations. The following protections govern that use:</p>
+      <ul class="mt-2">
+        <li><strong>Anonymised before publication.</strong> Any excerpt is stripped of identifying information first: usernames, emails, real names that may appear in your writing, and contextual details that could identify you.</li>
+        <li><strong>No pre-publication review.</strong> Participants do not review their excerpts before publication; the anonymisation step above is the safeguard.</li>
+        <li><strong>Research rooms and open play.</strong> Rooms are designated either for research or for open play. Before you join a room designated for research, the room shows you the study's full consent form, and you join only by ticking its boxes and typing your name as a signature. That consent includes anonymised quotation from the content you create in the room. Open-play rooms are never used for research output, so if you prefer not to contribute, play only in open-play rooms.</li>
+        <li><strong>Who can read research-room content.</strong> The researchers of a research room can read the journals and their drawings, character details, closing character sheets, the room's chat, and any demographic answers of the people in that room, for analysis. A room's researchers are its creator plus anyone the creator or another researcher names as a researcher in that room. Before you join, the room names its researchers and asks you to join only if you know and trust them. Open-play rooms have no researcher reading.</li>
+        <li><strong>Your signed consent form.</strong> We keep the name you typed (it can be the name you use), the date, the version of the form, your answers to its optional questions, and an email address only if you asked to receive a summary of the findings. This record is stored with your participation in that room, and the room's researchers can read it and keep a copy for as long as the consent form says. We do not store your IP address with it.</li>
+        <li><strong>Optional demographic questions.</strong> A research room may ask a short set of optional questions when you join, for example an age range, gender identity in your own words, or a country or region. You can skip any of them. Your answers are tied only to your participation in that specific room and are never added to your account profile. Open-play rooms never ask these. Once anyone in a room has answered, its questions are locked so they cannot change after the fact.</li>
+      </ul>
+      <p class="mt-2">When a room is created, the owner chooses whether it is a research room or an open-play room, and joining a research room records your consent as described above. Outside the researchers of a research room, journal content is read only by the project operator for maintenance and support.</p>
+    </section>
+
+    <section class="mb-8">
+      <h2 class="text-lg font-semibold text-base-content mb-3">8. Adult participants</h2>
+      <p>JOURNEYWAYS is intended for <strong>adults</strong>. We do not ask your age at registration and so do not verify it; sign-up is kept low-friction by design. Where a specific study requires a minimum age, that is stated when you join the room for that study, and you are asked to confirm it. The current study is open to people who are <strong>19 or older</strong>.</p>
+    </section>
+
+    <section class="mb-8">
+      <h2 class="text-lg font-semibold text-base-content mb-3">9. Your choices: consent and withdrawal</h2>
+      <ul class="mt-2">
+        <li><strong>Withdrawing consent.</strong> You can withdraw at any time, without penalty, by deleting your account (Profile, Danger zone). Deletion opens a 30-day reversible grace window and then permanently removes your account and the content tied to it. There is no separate withdraw step in the game: deletion is how you withdraw. A study's consent form may give you further ways to withdraw your data from that study.</li>
+        <li><strong>What you agreed to is recorded.</strong> When you accept these policies, we record which version you accepted and when, so the record reflects what was in effect at the time.</li>
+        <li><strong>Changes.</strong> If we materially change this policy or the Terms, you will be asked to read and accept the updated version the next time you sign in. The version and effective date are shown at the top of each page.</li>
+        <li><strong>Export.</strong> A self-service way to download your own content is not yet available; you can delete it at any time, as above.</li>
+      </ul>
+    </section>
+
+    <section class="mb-8">
+      <h2 class="text-lg font-semibold text-base-content mb-3">10. Contact</h2>
+      <p>For questions about this policy or your data, please refer to the main <a href="https://www.journeyways.ca" class="link link-primary" target="_blank" rel="noopener">JOURNEYWAYS</a> site or the project repository.</p>
+    </section>
+
+      <p class="text-base-content/60 text-sm mt-8">
+        <a href="/" class="link underline" style="color: #ffffff;">Back to home</a>
+        &nbsp;·&nbsp;
+        <a href="/terms" class="link underline" style="color: #ffffff;">Terms of Service</a>
+      </p>
+    </div>
+  </main>
+  <%- include('../partials/footer') %>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="<%= language || 'en' %>" data-theme="journeyways">
+<head>
+  <%- include('../partials/head', { title: (t('research.participant_journal_title') || 'Participant journal') + ' | JOURNEYWAYS' }) %>
+</head>
+<body class="min-h-screen flex flex-col">
+  <%- include('../partials/navbar') %>
+  <%
+    // Local helpers for rendering demographic answers with localized labels.
+    function catalogEntryByKey(key) {
+      return (catalog || []).find(function (q) { return q.key === key; });
+    }
+    function optionLabel(entry, value) {
+      if (!entry || !entry.options) return value;
+      var opt = entry.options.find(function (o) { return o.value === value; });
+      return opt ? t(opt.labelKey) : value;
+    }
+    var charFields = ['where_from', 'where_now', 'what_who', 'why', 'my_name', 'goal'];
+    var cd = journal.characterData || {};
+    var story = Array.isArray(journal.storyEntries) ? journal.storyEntries : [];
+    var reflections = (journal.reflectionData && Array.isArray(journal.reflectionData.answers)) ? journal.reflectionData.answers : [];
+    var demo = (journal.demographicAnswers && Array.isArray(journal.demographicAnswers.answers)) ? journal.demographicAnswers.answers : [];
+  %>
+  <div class="hero flex-1 min-h-[calc(100vh-4rem)]">
+    <div class="w-full max-w-3xl mx-auto px-4 py-10 flex flex-col gap-6">
+      <div class="flex items-center justify-between gap-3 flex-wrap">
+        <div>
+          <h1 class="jw-page-title text-2xl"><%= journal.username %></h1>
+          <p class="text-[#ffffff]/50 font-sans text-sm mt-1"><%= room.room_name %> · <span class="font-mono uppercase"><%= room.room_code %></span></p>
+        </div>
+        <a href="/research/<%= room.room_code %>/participants" class="btn btn-ghost btn-sm font-sans text-[#ffffff]/70"><%= t('research.participants_title') %></a>
+      </div>
+
+      <%# Signed consent form (research rooms; null for people who joined before
+          online signing existed, and for the room's own researcher) %>
+      <div class="archival-card w-full p-6 flex flex-col gap-3">
+        <h2 class="archival-title text-lg text-[#fbbf24]"><%= t('research.consent_heading') %></h2>
+        <% var rc = journal.researchConsent; %>
+        <% if (rc && rc.name) { %>
+          <dl class="flex flex-col gap-3 font-sans">
+            <div>
+              <dt class="text-xs uppercase tracking-wider text-[#ffffff]/50"><%= t('research.consent_signed_as') %></dt>
+              <dd class="text-[#ffffff]/90 mt-0.5"><%= rc.name %></dd>
+            </div>
+            <div>
+              <dt class="text-xs uppercase tracking-wider text-[#ffffff]/50"><%= t('research.consent_signed_on') %></dt>
+              <dd class="text-[#ffffff]/90 mt-0.5"><%= String(rc.at || '').slice(0, 10) %> · <%= t('research.consent_version') %> <%= rc.version %></dd>
+            </div>
+            <div>
+              <dt class="text-xs uppercase tracking-wider text-[#ffffff]/50"><%= t('research.consent_photo') %></dt>
+              <dd class="text-[#ffffff]/90 mt-0.5"><%= rc.photo === true ? t('research.consent_yes') : rc.photo === false ? t('research.consent_no') : t('research.consent_unanswered') %></dd>
+            </div>
+            <div>
+              <dt class="text-xs uppercase tracking-wider text-[#ffffff]/50"><%= t('research.consent_summary') %></dt>
+              <dd class="text-[#ffffff]/90 mt-0.5"><%= rc.summary === true ? (t('research.consent_yes') + (rc.email ? ': ' + rc.email : '')) : rc.summary === false ? t('research.consent_no') : t('research.consent_unanswered') %></dd>
+            </div>
+          </dl>
+        <% } else { %>
+          <p class="font-sans text-sm text-[#ffffff]/40 italic"><%= t('research.consent_none') %></p>
+        <% } %>
+      </div>
+
+      <%# Demographic answers %>
+      <div class="archival-card w-full p-6 flex flex-col gap-3">
+        <h2 class="archival-title text-lg text-[#fbbf24]"><%= t('research.demographic_answers') %></h2>
+        <% if (demo.length) { %>
+          <dl class="flex flex-col gap-3">
+            <% demo.forEach(function (a) {
+                 var entry = a.kind === 'catalog' ? catalogEntryByKey(a.key) : null;
+                 var label = a.kind === 'catalog' ? (entry ? t(entry.labelKey) : a.key) : (a.label || a.key);
+                 var value = (a.kind === 'catalog' && entry && entry.type === 'select') ? optionLabel(entry, a.value) : a.value;
+            %>
+              <div>
+                <dt class="font-sans text-xs uppercase tracking-wider text-[#ffffff]/50"><%= label %></dt>
+                <dd class="font-sans text-[#ffffff]/90 mt-0.5"><%= value %></dd>
+              </div>
+            <% }); %>
+          </dl>
+        <% } else { %>
+          <p class="font-sans text-sm text-[#ffffff]/40 italic"><%= t('research.no_demographics') %></p>
+        <% } %>
+      </div>
+
+      <%# Character origins %>
+      <div class="archival-card w-full p-6 flex flex-col gap-3">
+        <h2 class="archival-title text-lg text-[#fbbf24]"><%= tt('room.character_origins', 'Character Sheet') %></h2>
+        <dl class="flex flex-col gap-3">
+          <% charFields.forEach(function (f) { if (cd[f]) { %>
+            <div>
+              <dt class="font-sans text-xs uppercase tracking-wider text-[#ffffff]/50"><%= tt('room.origins_' + f, f) %></dt>
+              <dd class="font-sans text-[#ffffff]/90 mt-0.5 whitespace-pre-wrap"><%= cd[f] %></dd>
+            </div>
+          <% } }); %>
+          <% if (cd.sketch) { %>
+            <div><dt class="font-sans text-xs uppercase tracking-wider text-[#ffffff]/40 italic"><%= t('research.has_sketch') %></dt></div>
+          <% } %>
+        </dl>
+      </div>
+
+      <%# Story entries %>
+      <div class="archival-card w-full p-6 flex flex-col gap-3">
+        <h2 class="archival-title text-lg text-[#fbbf24]"><%= tt('research.journal', 'Journal') %></h2>
+        <% if (story.length) { %>
+          <ul class="flex flex-col gap-4">
+            <% story.forEach(function (e) { %>
+              <li class="border-l-2 border-[#fbbf24]/30 pl-4">
+                <p class="font-sans text-[10px] uppercase tracking-[0.15em] text-[#fbbf24]/70 mb-1">
+                  <% if (e.turn) { %><%= tt('research.turn', 'Turn') %> <%= e.turn %><% } %><% if (e.timestamp) { %> · <%= new Date(e.timestamp).toLocaleString() %><% } %>
+                </p>
+                <% if (e.drawing && e.drawing.url) { %><img src="<%= e.drawing.url %>" alt="" class="w-48 h-48 object-cover rounded-md mb-2 bg-[#f4f1ea]" /><% } %>
+                <p class="font-sans text-[#ffffff]/90 whitespace-pre-wrap"><%= e.text || '' %></p>
+              </li>
+            <% }); %>
+          </ul>
+        <% } else { %>
+          <p class="font-sans text-sm text-[#ffffff]/40 italic"><%= t('research.no_entries') %></p>
+        <% } %>
+      </div>
+
+      <%# Reflections %>
+      <% if (reflections.length) { %>
+        <div class="archival-card w-full p-6 flex flex-col gap-3">
+          <h2 class="archival-title text-lg text-[#fbbf24]"><%= tt('research.reflections', 'Reflections') %></h2>
+          <% if (journal.reflectionData && journal.reflectionData.sketch && journal.reflectionData.sketch.url) { %>
+            <img src="<%= journal.reflectionData.sketch.url %>" alt="" class="w-48 h-48 object-cover rounded-md bg-[#f4f1ea]" />
+          <% } %>
+          <dl class="flex flex-col gap-3">
+            <% reflections.forEach(function (a) { %>
+              <div>
+                <dt class="font-sans text-xs uppercase tracking-wider text-[#ffffff]/50"><%= a.question || '' %></dt>
+                <dd class="font-sans text-[#ffffff]/90 mt-0.5 whitespace-pre-wrap"><%= a.answer || '' %></dd>
+              </div>
+            <% }); %>
+          </dl>
+        </div>
+      <% } %>
+    </div>
+  </div>
+  <%- include('../partials/footer') %>
+</body>
+</html>

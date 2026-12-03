@@ -1,0 +1,1336 @@
+{
+  "cards": {
+    "encounter_01": {
+      "title": "Viento",
+      "content": "Una ráfaga de viento dispersa tus pensamientos. ¿Los reúnes de nuevo? ¿Cómo? ¿En qué son distintos ahora?"
+    },
+    "encounter_02": {
+      "title": "Espejo",
+      "content": "Al pasar, oyes un espejo resquebrajarse. ¿Qué clase de espejo? ¿Qué reflejo queda? ¿Es siquiera un reflejo?"
+    },
+    "encounter_03": {
+      "title": "Mapa",
+      "content": "Recibes un mapa sin indicaciones. ¿Qué haces?"
+    },
+    "encounter_04": {
+      "title": "Recuerdo",
+      "content": "Olvidas tu nombre, pero recuerdas algo que habías olvidado. ¿Qué es? ¿Recibes un nombre nuevo?"
+    },
+    "encounter_05": {
+      "title": "Destello",
+      "content": "Ves algo que reluce. ¿Dónde está? ¿Lo buscas? ¿Sigues de largo? ¿Qué es?"
+    },
+    "encounter_06": {
+      "title": "Voz",
+      "content": "Tu voz cambia en este lugar. ¿Cómo cambia? ¿Cómo suena? ¿Vuelve a ser la de antes?"
+    },
+    "encounter_07": {
+      "title": "Lo que dejas atrás",
+      "content": "Dejas algo atrás. ¿Qué es? ¿Dónde lo dejas? ¿Por qué?"
+    },
+    "encounter_08": {
+      "title": "Memoria",
+      "content": "Un recuerdo crece silvestre en este lugar. ¿En qué se convierte?"
+    },
+    "encounter_09": {
+      "title": "Contorno",
+      "content": "Este lugar rehace tu contorno. ¿Cómo?"
+    },
+    "encounter_10": {
+      "title": "Ropa",
+      "content": "Encuentras una prenda de ropa. ¿Qué es? ¿La tomas o la dejas? ¿Te la pones?"
+    },
+    "encounter_11": {
+      "title": "Pasos",
+      "content": "El suelo responde a tus pasos. ¿Cómo?"
+    },
+    "encounter_12": {
+      "title": "Explicaciones",
+      "content": "Ya no tienes que dar explicaciones sobre quién eres. ¿Qué cambia?"
+    },
+    "encounter_13": {
+      "title": "Contradicción",
+      "content": "Entras en una contradicción. ¿Cuál es? ¿Cómo reaccionas ante ella?"
+    },
+    "encounter_14": {
+      "title": "Nube",
+      "content": "Te vuelves una nube cambiante. ¿Cómo se siente? ¿Qué cambia? ¿Qué permanece igual?"
+    },
+    "encounter_15": {
+      "title": "Expectativas",
+      "content": "Te vuelves una versión de ti que otras personas esperan. ¿Qué cambia? ¿Qué permanece igual? ¿Te quedas con esa forma?"
+    },
+    "encounter_16": {
+      "title": "Otra persona",
+      "content": "Te confunden con otra persona. ¿Con quién? ¿Cómo reaccionas? ¿Sigues siendo tú, o esa otra persona?"
+    },
+    "encounter_17": {
+      "title": "Actuación",
+      "content": "Tu identidad se vuelve una actuación. ¿Qué cambia? ¿Qué permanece igual? ¿En qué sentido es una actuación? ¿Vuelve a ser lo que era?"
+    },
+    "encounter_18": {
+      "title": "Disfraz",
+      "content": "Encuentras un disfraz. ¿Qué es? ¿Te lo pones? ¿Te lo quedas o lo dejas?"
+    },
+    "encounter_19": {
+      "title": "Invisible",
+      "content": "Te vuelves invisible por un breve instante. ¿Qué haces? ¿Qué ocurre? ¿Cuándo vuelves a ser visible? ¿Por qué?"
+    },
+    "encounter_20": {
+      "title": "Reflejo oculto",
+      "content": "Encuentras un espejo que refleja lo que otras personas no ven. ¿Qué ves en ti?"
+    },
+    "encounter_21": {
+      "title": "Tarareo",
+      "content": "Oyes una voz que tararea una canción. ¿La conoces? ¿Cómo suena? ¿Qué clase de voz? ¿Qué te hace sentir?"
+    },
+    "encounter_22": {
+      "title": "Caja",
+      "content": "Encuentras una caja con la etiqueta «Todavía no». ¿La abres? ¿Qué hay dentro? ¿Te la llevas o la dejas?"
+    },
+    "encounter_23": {
+      "title": "Cambiaformas",
+      "content": "Te encuentras con un ser cambiaformas. ¿Qué te muestra?"
+    },
+    "encounter_24": {
+      "title": "Sombra",
+      "content": "Te encuentras con la sombra de otra persona jugadora. ¿Qué intercambias con ella?"
+    },
+    "encounter_25": {
+      "title": "Compañía",
+      "content": "Un animal camina a tu lado. ¿Qué animal es? ¿Qué sabe de ti? ¿Por qué camina contigo?"
+    },
+    "encounter_26": {
+      "title": "Eco",
+      "content": "Hablas con un eco de ti. ¿Qué dice?"
+    },
+    "encounter_27": {
+      "title": "Mano",
+      "content": "Una mano busca la tuya. ¿La tomas? ¿De quién es? ¿La sueltas?"
+    },
+    "encounter_28": {
+      "title": "Infancia",
+      "content": "Te encuentras contigo en la infancia. ¿Qué te pregunta? ¿Qué le dices? ¿Qué sabe ya?"
+    },
+    "encounter_29": {
+      "title": "Despedida",
+      "content": "Te despides de una versión de ti. ¿Quién era? ¿Qué conservas? ¿Qué sueltas?"
+    },
+    "encounter_30": {
+      "title": "Música",
+      "content": "El aire se llena de música y todo el mundo se mueve. ¿Te unes? ¿Cómo se mueve tu cuerpo?"
+    },
+    "encounter_31": {
+      "title": "Pregunta pendiente",
+      "content": "Una pregunta puede quedarse contigo. Si conservas esta carta, puedes responderla la próxima vez que tomes una carta azul."
+    },
+    "encounter_32": {
+      "title": "Verdad lenta",
+      "content": "Puedes tomar una carta azul y dejarla a tu lado, sin leer. Cuando se tome la próxima carta negra, puedes leerla entonces y escribir lo que significa ahora."
+    },
+    "encounter_33": {
+      "title": "Inconcluso",
+      "content": "Puedes escribir tu entrada pero dejarla abierta, sin final. Si conservas esta carta, termínala cuando se tome la próxima carta negra."
+    },
+    "encounter_34": {
+      "title": "Llamada",
+      "content": "Algo en el borde del mundo te llama. Puedes dibujarlo: en una nota adhesiva, crea una loseta nueva para lo que imaginas que hay allá afuera, y colócala en el borde del mapa. Puedes dirigirte hacia ella en el próximo turno."
+    },
+    "movement_01": {
+      "title": "Tierra nueva",
+      "content": "Toma una loseta de mapa nueva. Colócala. Ve a ese espacio."
+    },
+    "movement_02": {
+      "title": "Compartir",
+      "content": "Ve a un espacio donde esté otra persona jugadora."
+    },
+    "movement_03": {
+      "title": "De regreso",
+      "content": "Puedes volver a un espacio que todavía significa algo para ti. Si lo haces, di por qué regresaste."
+    },
+    "movement_04": {
+      "title": "Raíz",
+      "content": "Puedes quedarte donde estás este turno, si quieres. Nombra lo que te retiene aquí."
+    },
+    "movement_05": {
+      "title": "Borde",
+      "content": "Puedes moverte a un espacio en el borde exterior del mapa, donde más allá se abre la cuadrícula. ¿Por qué este borde y no los otros?"
+    },
+    "movement_06": {
+      "title": "Regreso a casa",
+      "content": "Vuelve al primer espacio. ¿Quién más está aquí?"
+    },
+    "movement_07": {
+      "title": "Separarse",
+      "content": "Puedes alejarte al menos un espacio de cada otra persona jugadora."
+    },
+    "movement_08": {
+      "title": "Salto",
+      "content": "Puedes moverte dos espacios en línea recta, de una vez."
+    },
+    "movement_09": {
+      "title": "Impulso",
+      "content": "Conserva esta carta. Durante tus próximos dos turnos, te mueves en la misma dirección."
+    },
+    "movement_10": {
+      "title": "Vagar",
+      "content": "Conserva esta carta. Hasta tu próxima carta negra, puedes evitar los espacios que ya has visitado."
+    },
+    "movement_11": {
+      "title": "Atracción",
+      "content": "Elige cualquier espacio y conserva esta carta. Cada turno, puedes moverte un espacio adicional hacia él. Cuando llegues, di qué te atrajo allí."
+    },
+    "movement_12": {
+      "title": "Aceleración",
+      "content": "Conserva esta carta por el resto del juego. Cada turno, puedes moverte un espacio adicional por cada carta negra que se haya apartado."
+    },
+    "reflection_01": {
+      "title": "",
+      "content": "Nadie nos ha imaginado. Queremos vivir como árboles, sicomoros ardiendo en el aire sulfúrico, moteados de cicatrices, aún brotando con exuberancia, nuestra pasión animal enraizada en la ciudad."
+    },
+    "reflection_02": {
+      "title": "",
+      "content": "Si espero a que otra persona valide mi existencia, será que me estoy quedando corta conmigo misma."
+    },
+    "reflection_03": {
+      "title": "",
+      "content": "Estoy orgulloso de haber encontrado el valor para asestar el primer golpe a la hidra del desprecio público."
+    },
+    "reflection_04": {
+      "title": "",
+      "content": "No habrá un día mágico en que despertemos y de pronto esté bien expresarnos en público. Ese día lo creamos haciendo las cosas en público hasta que sea, sencillamente, como son las cosas."
+    },
+    "reflection_05": {
+      "title": "",
+      "content": "Cuando estaba en el ejército, me dieron una medalla por matar a dos hombres y una baja por amar a uno."
+    },
+    "reflection_06": {
+      "title": "",
+      "content": "Quiero asegurarme de que cualquier persona joven, o cualquiera en realidad que me admire, que vislumbre quién soy como persona, no vea vergüenza alguna, vea orgullo, y vea que no me avergüenzo en absoluto de la persona que soy."
+    },
+    "reflection_07": {
+      "title": "",
+      "content": "No podía, en conciencia, seguir adelante negando ninguna parte de mi identidad para amoldarme a un sistema y una estructura que no dejan espacio para las personas como yo."
+    },
+    "reflection_08": {
+      "title": "",
+      "content": "Cuenta tus historias, cuenta nuestras historias, nunca jamás dejes que otra persona te quite la voz y cuente esa historia con sus palabras y su versión. Todavía no hay un lugar para nosotras en la mesa del poder."
+    },
+    "reflection_09": {
+      "title": "",
+      "content": "Sin una identidad visible no tenemos comunidad, ni red de apoyo, ni movimiento. Hacernos visibles es un acto político; hacernos visibles es un proceso continuo."
+    },
+    "reflection_10": {
+      "title": "",
+      "content": "El poder de la visibilidad nunca debe subestimarse."
+    },
+    "reflection_11": {
+      "title": "",
+      "content": "Lo que me gustaba del arcoíris es que nos abarca a todas las personas. Son todos los colores. Representa todos los géneros. Representa todas las razas. Es el arcoíris de la humanidad."
+    },
+    "reflection_12": {
+      "title": "",
+      "content": "La apertura quizá no desarme por completo el prejuicio, pero es un buen comienzo."
+    },
+    "reflection_13": {
+      "title": "",
+      "content": "Cuando me niego a hacerme más pequeña para satisfacer las exigencias de respetabilidad, […] estoy soñando en libertad. Estoy ampliando el poder de mi rebeldía y de mi negativa a plegarme a una normatividad violenta y opresora."
+    },
+    "reflection_14": {
+      "title": "",
+      "content": "Cada día que elegimos amarnos a nosotras mismas y las unas a las otras es un acto radical de guerra contra quienes preferirían vernos muertas antes que felices."
+    },
+    "reflection_15": {
+      "title": "",
+      "content": "Cuanto más me abrazo y acepto plenamente quién soy, más sueño, más crece mi corazón y más florezco."
+    },
+    "reflection_16": {
+      "title": "",
+      "content": "Quiero que la gente se enamore de sí misma y sienta un orgullo enorme y una alegría plena por el espacio que ocupa. Y si alguien más valora el espacio que ocupas, eso es la guinda del pastel."
+    },
+    "reflection_17": {
+      "title": "",
+      "content": "Demasiado tarde, demasiado tarde: tu amor me dio la vida. Aquí estoy, la criatura que hiciste con tu amor; con tu pasión creaste aquello que soy. ¿Quién eres tú para negarme el derecho a amar? De no ser por ti, jamás habría conocido la existencia."
+    },
+    "reflection_18": {
+      "title": "",
+      "content": "Baila hasta que tus huesos traqueteen. Qué tesoro eres. Qué afortunado saco de estrellas."
+    },
+    "reflection_19": {
+      "title": "",
+      "content": "Lo que mejor sé sobre su odio es que no puede sacarme el amor a golpes."
+    },
+    "reflection_20": {
+      "title": "",
+      "content": "¡Mi corazón sabe quién soy y quién llegaré a ser!"
+    },
+    "reflection_21": {
+      "title": "",
+      "content": "Tienes que ir por donde late tu sangre. Si no vives la única vida que tienes, no vivirás otra vida distinta: no vivirás ninguna vida en absoluto."
+    },
+    "reflection_22": {
+      "title": "",
+      "content": "Ah, el amor es amargo y dulce, pero ¿cuál es más dulce, la dulzura o la amargura? Nadie lo ha dicho."
+    },
+    "reflection_23": {
+      "title": "",
+      "content": "Mi existencia ocupa un lugar especial en este mundo. Solo hay un yo."
+    },
+    "reflection_24": {
+      "title": "",
+      "content": "Me encanta. Me siento más feliz y a gusto con lo que soy y con quién soy, y menos… ¿cuál es la palabra? Codiciosa. Cuanto mayor me hago, más acepto quién soy."
+    },
+    "reflection_25": {
+      "title": "",
+      "content": "Aunque no estés lista para vivir a todo volumen, súbelo a la mitad y ve avanzando."
+    },
+    "reflection_26": {
+      "title": "",
+      "content": "No puede haber amor sin justicia."
+    },
+    "reflection_27": {
+      "title": "",
+      "content": "Por encima de todo, se trata de dejar una marca de que existí: estuve aquí. Tuve hambre. Fui derrotado. Fui feliz. Estuve triste. Estuve enamorado. Tuve miedo. Tuve esperanza."
+    },
+    "countdown_01": {
+      "title": "",
+      "content": "Caen los pétalos y brotan nuevos capullos."
+    },
+    "countdown_02": {
+      "title": "",
+      "content": "Un latido se salta hacia el silencio del más allá."
+    },
+    "countdown_03": {
+      "title": "",
+      "content": "Unas estrellas se apagan mientras otras se alzan."
+    },
+    "countdown_04": {
+      "title": "",
+      "content": "Las pisadas se desvanecen en la arena."
+    },
+    "countdown_05": {
+      "title": "",
+      "content": "El cambio cabalga a lomos del tiempo."
+    },
+    "countdown_06": {
+      "title": "",
+      "content": "Cada respiración trae un momento nuevo."
+    },
+    "countdown_07": {
+      "title": "",
+      "content": "El viaje continúa."
+    },
+    "countdown_08": {
+      "title": "",
+      "content": "El eco se apaga, pero nunca muere."
+    },
+    "countdown_09": {
+      "title": "",
+      "content": "El ahora no es más que un puente hacia lo que viene."
+    },
+    "countdown_10": {
+      "title": "",
+      "content": "Siempre estamos llegando, nunca hemos llegado."
+    },
+    "countdown_11": {
+      "title": "",
+      "content": "La rueda gira, lo veamos o no."
+    },
+    "countdown_12": {
+      "title": "",
+      "content": "Las estrellas parpadean y el mundo ya es distinto."
+    },
+    "group_01": {
+      "title": "Lado a lado",
+      "content": "Puedes moverte al espacio de la persona jugadora más cercana. Si lo haces, cada quien comparte una parte clave de su historia. ¿Cómo se relacionan?"
+    },
+    "group_02": {
+      "title": "Comunión",
+      "content": "Cada quien comparte un elemento clave de su historia. Cada persona reflexiona sobre lo que los de las demás significan para la suya. ¿En qué se diferencian? ¿En qué se parecen?"
+    },
+    "group_03": {
+      "title": "Reagrupamiento",
+      "content": "Toma una loseta de mapa nueva. Todo el mundo va allí. Toma una carta roja. Entre todas, escriban lo que ocurre."
+    },
+    "group_04": {
+      "title": "Testigo",
+      "content": "Puedes elegir a una persona jugadora para que cuente un momento de su viaje. Las demás escuchan y luego cada quien ofrece una palabra."
+    },
+    "group_05": {
+      "title": "Refugio",
+      "content": "Puedes nombrar algo que temes. Si lo haces, las demás personas jugadoras ofrecen, una a una, algo que ayude."
+    },
+    "group_06": {
+      "title": "Traducir",
+      "content": "Puedes pedirle a una persona jugadora que te cuente un momento de su viaje y luego devolvérselo tal como lo entendiste. ¿En qué se diferencian los dos relatos? ¿En qué se parecen?"
+    },
+    "group_07": {
+      "title": "Llevar",
+      "content": "Puedes nombrar algo hacia lo que te diriges. Elige a una persona jugadora para que lo repita con sus propias palabras."
+    },
+    "group_08": {
+      "title": "Preguntar",
+      "content": "La persona jugadora frente a ti puede hacerte una pregunta sobre tu historia. Puedes responder, o declinar y decir por qué."
+    },
+    "group_09": {
+      "title": "Bifurcación",
+      "content": "Puedes nombrar una manera en que tu viaje difiere del de la persona a tu lado. Ninguna de las dos tiene que cambiar de rumbo."
+    },
+    "group_10": {
+      "title": "Ofrecer",
+      "content": "Puedes ofrecer una parte de tu historia al viaje de otra persona jugadora. ¿Quiere conservarla? Si es así, ahora también es suya."
+    },
+    "group_11": {
+      "title": "Intercambiar un punto de inflexión",
+      "content": "Con la persona a tu izquierda, puedes intercambiar un punto de inflexión de sus historias. ¿Cómo cambia la tuya el que tomaste prestado?"
+    },
+    "group_12": {
+      "title": "Viajar juntas",
+      "content": "Elige a una persona jugadora. Si está de acuerdo, durante sus próximos dos turnos pueden moverse como una sola: cada turno acuerdan un mismo espacio y van allí juntas."
+    },
+    "group_13": {
+      "title": "Reencuentro",
+      "content": "Puedes tomar una loseta nueva e ir allí. Cualquier persona jugadora que quiera puede acompañarte y decir por qué vino."
+    },
+    "group_14": {
+      "title": "Cruce",
+      "content": "Si otra persona jugadora está en un espacio junto al tuyo, pueden detenerse juntas y nombrar lo que comparten sus dos viajes. Si nadie está a tu lado, pueden hacerlo las dos personas más cercanas."
+    },
+    "group_15": {
+      "title": "Encuentro compartido",
+      "content": "En grupo, pueden tomar una carta roja. Cada persona jugadora puede escribir su propia entrada y luego leer una línea en voz alta."
+    },
+    "group_16": {
+      "title": "Anochecer",
+      "content": "Conserva esta carta. Cuando se tome la próxima carta negra, todas pueden detenerse y cada persona jugadora nombra algo que ha cambiado."
+    }
+  },
+  "nav": {
+    "home": "Inicio",
+    "status": "Estado",
+    "login": "Iniciar sesión",
+    "register": "Registrarse",
+    "logout": "Salir del Viaje",
+    "language": "Idioma",
+    "langEn": "English",
+    "langFr": "Français",
+    "langEs": "Español",
+    "oversight": "Supervisión",
+    "profile": "Mi Perfil",
+    "back_to_dashboard": "Volver al panel",
+    "dashboard": "Panel de control",
+    "exit_room": "Salir de la sala",
+    "research": "Investigación",
+    "back_to_room": "Volver a la sala",
+    "invite": "Invitar",
+    "menu": "Menú",
+    "game_settings": "Ajustes del juego",
+    "edit_black_count": "Cambiar el número de cartas Negras",
+    "reshuffle": "Rebarajar"
+  },
+  "profile": {
+    "title": "Mi Perfil",
+    "avatar": "Foto de perfil",
+    "avatar_upload": "Subir o cambiar",
+    "identity": "Identidad",
+    "username": "Usuario",
+    "email": "Correo electrónico",
+    "email_readonly": "El correo no se puede cambiar aquí. Contacta a soporte si lo necesitas.",
+    "preferences": "Preferencias",
+    "high_contrast": "Alto contraste",
+    "language": "Idioma",
+    "save": "Guardar cambios",
+    "updated": "Perfil actualizado.",
+    "error_username_required": "El usuario es obligatorio.",
+    "error_username_too_long": "El usuario es demasiado largo.",
+    "error_username_taken": "Ese usuario ya está en uso.",
+    "error_generic": "Error al actualizar. Inténtalo de nuevo.",
+    "upload_btn": "Subir Imagen",
+    "upload_success": "Foto de perfil actualizada.",
+    "upload_error": "Elige una imagen (PNG, JPEG o WebP, máx. 2MB).",
+    "upload_error_size": "Archivo demasiado grande (máx. 2MB).",
+    "danger_zone": "Zona sensible",
+    "danger_zone_help": "Elimina tu cuenta y todos los diarios asociados de forma permanente. Hay una ventana de gracia de 30 días; puedes cancelar durante ese período.",
+    "danger_zone_delete": "Eliminar mi cuenta",
+    "danger_zone_pending": "Tu cuenta está programada para eliminación.",
+    "danger_zone_pending_help": "Cierra sesión y vuelve a iniciar sesión para cancelar, o haz clic abajo.",
+    "danger_zone_review": "Revisar la eliminación programada"
+  },
+  "errors": {
+    "404_title": "Te has desviado del mapa",
+    "404_message": "Este camino no existe en nuestros registros actuales.",
+    "500_title": "Falla Estructural",
+    "500_message": "El diario ha sufrido una falla estructural. Estamos investigando.",
+    "back_home": "Volver al Pórtico",
+    "return_to_dashboard": "Regresar al Tablero",
+    "return_home": "Volver al inicio",
+    "not_found": "No encontrado.",
+    "not_authenticated": "Inicia sesión para continuar.",
+    "forbidden": "Acceso restringido.",
+    "session_required": "Se requiere una sesión activa.",
+    "csrf_invalid": "Token CSRF no válido.",
+    "terms_required": "Debes aceptar los Términos de Servicio y la Política de Privacidad para continuar.",
+    "username_required": "El nombre de usuario es obligatorio.",
+    "username_length": "El nombre de usuario debe tener entre {{min}} y {{max}} caracteres.",
+    "email_required": "El correo es obligatorio.",
+    "email_invalid": "Formato de correo no válido.",
+    "password_required": "La contraseña es obligatoria.",
+    "password_weak": "La contraseña no cumple los requisitos de seguridad.",
+    "duplicate_account": "El correo o el nombre de usuario ya están en uso.",
+    "email_password_required": "El correo y la contraseña son obligatorios.",
+    "invalid_credentials": "Correo o contraseña incorrectos.",
+    "account_unverified": "Cuenta no verificada. Revisa tu correo para encontrar el enlace de verificación.",
+    "turnstile_required": "Verificación requerida. Completa el desafío e inténtalo de nuevo.",
+    "turnstile_failed": "La verificación falló. Inténtalo de nuevo.",
+    "turnstile_unavailable": "No se pudo completar la verificación. Inténtalo de nuevo.",
+    "room_required": "Se requiere el código del espacio y haber iniciado sesión.",
+    "room_not_found": "Espacio no encontrado.",
+    "account_pending_deletion": "La cuenta está pendiente de eliminación. Cancela la eliminación programada para continuar.",
+    "delete_password_wrong": "La contraseña no coincide.",
+    "delete_confirmation_wrong": "La confirmación no coincide con tu nombre de usuario.",
+    "delete_blocked_owned_rooms": "No puedes eliminar tu cuenta mientras tengas espacios donde otras personas hayan escrito diarios. Elimina primero esos espacios."
+  },
+  "landing": {
+    "tagline": "Un juego sobre el devenir",
+    "manifesto": "No solo un juego. Una exploración de sí mismx a través del relato colaborativo y decisiones que importan.",
+    "cta_start": "Comienza el viaje",
+    "cta_start_sub": "(Registrarse)",
+    "cta_login": "Volver al camino",
+    "cta_login_sub": "(Iniciar sesión)",
+    "pillar_narrative_title": "Sin Roles Fijos",
+    "pillar_narrative_desc": "Descubre tu personaje a través del juego, no por arquetipos predeterminados.",
+    "pillar_plurality_title": "Narrativa Colaborativa",
+    "pillar_plurality_desc": "Co-crea narrativas que revelen verdades profundas sobre la identidad.",
+    "pillar_privacy_title": "Crecimiento Continuo",
+    "pillar_privacy_desc": "Cada sesión se construye sobre la anterior, creando un viaje en constante evolución.",
+    "weight_title": "Cada elección tiene peso",
+    "weight_body": "Tus decisiones no solo dan forma al juego. Revelan aspectos de ti que quizá no sabías que existían.",
+    "deck_caption": "Cinco mazos. Un solo viaje que se despliega.",
+    "device_note": "Por ahora se juega en una computadora. Las tabletas y los teléfonos llegarán más adelante."
+  },
+  "login": {
+    "title": "Iniciar sesión",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "password_placeholder": "Tu contraseña",
+    "submit": "Entrar",
+    "errorInvalid": "Correo o contraseña incorrectos.",
+    "errorVerified": "Cuenta no verificada. Revisa tu correo.",
+    "noAccount": "¿No tienes cuenta?",
+    "verified": "Cuenta verificada. Ya puedes iniciar sesión.",
+    "registered": "Registro completado. Revisa tu correo para verificar tu cuenta.",
+    "resendVerification": "Reenviar correo de verificación",
+    "resendVerificationHelp": "Introduce tu correo para recibir un nuevo enlace de verificación.",
+    "resendSubmit": "Enviar correo de verificación",
+    "resendSuccess": "Si existe una cuenta para ese correo, se ha enviado un nuevo enlace de verificación."
+  },
+  "auth": {
+    "forgot_password": "¿Olvidaste tu contraseña?",
+    "forgot_password_help": "Introduce tu correo y te enviaremos un enlace para restablecer tu contraseña.",
+    "forgot_password_submit": "Enviar enlace",
+    "forgot_password_sent": "Si existe una cuenta para ese correo, se ha enviado un enlace para restablecer la contraseña.",
+    "reset_password": "Establece una nueva contraseña",
+    "reset_password_help": "Elige una nueva contraseña para tu cuenta. El enlace es válido por una hora.",
+    "reset_password_new": "Nueva contraseña",
+    "reset_password_confirm": "Confirma la nueva contraseña",
+    "reset_password_hint": "10+ caracteres, con mayúscula, minúscula, dígito y símbolo.",
+    "reset_password_submit": "Restablecer contraseña",
+    "reset_password_success": "Contraseña actualizada. Ya puedes iniciar sesión con tu nueva contraseña.",
+    "reset_password_mismatch": "Las dos contraseñas no coinciden.",
+    "reset_password_weak": "La contraseña no cumple los requisitos de seguridad.",
+    "registration_disabled": "El registro está cerrado actualmente.",
+    "delete_account_title": "Eliminar mi cuenta",
+    "delete_account_warning": "Esta acción eliminará tu cuenta de JOURNEYWAYS de forma permanente. Hay una ventana de gracia de 30 días: puedes cambiar de opinión en cualquier momento antes de esa fecha iniciando sesión o haciendo clic en el enlace de cualquiera de los correos de recordatorio que enviamos.",
+    "delete_account_what_journals": "Tus entradas privadas de diario en cada espacio que has visitado.",
+    "delete_account_what_rooms": "Cualquier espacio que hayas creado (los espacios con diarios de otras personas bloquearán esta acción; primero deberás eliminar esos espacios).",
+    "delete_account_what_avatar": "Tu foto de perfil y los datos de tu cuenta.",
+    "delete_account_grace_period": "Tras enviar el formulario, la eliminación queda programada para dentro de 30 días. Recibirás cuatro correos: uno ahora, uno a mitad de camino, una advertencia final tres días antes y una confirmación cuando termine.",
+    "delete_account_blocking_title": "Aún no puedes eliminar tu cuenta.",
+    "delete_account_blocking_help": "Has creado los espacios listados a continuación y otras personas han escrito diarios en ellos. La eliminación en cascada destruiría su trabajo en silencio, así que la acción está bloqueada. Visita cada espacio y elimínalo (o quita a las otras personas) antes de volver a intentarlo.",
+    "delete_account_password_label": "Vuelve a escribir tu contraseña",
+    "delete_account_confirmation_label": "Escribe tu nombre de usuario ({{username}}) para confirmar",
+    "delete_account_confirmation_hint": "Esta confirmación garantiza que la eliminación es intencional. La coincidencia ignora mayúsculas y minúsculas.",
+    "delete_account_submit": "Programar eliminación",
+    "delete_account_already_scheduled": "Tu cuenta ya está programada para eliminación. Cierra sesión y vuelve a iniciar sesión para revisar o cancelar la eliminación programada.",
+    "delete_account_scheduled_title": "Eliminación de cuenta programada",
+    "delete_account_scheduled_body": "Tu cuenta se eliminará de forma permanente dentro de 30 días, salvo que canceles. Tu sesión ha terminado.",
+    "delete_account_scheduled_email_note": "Te enviaremos cuatro correos durante los próximos 30 días: una confirmación ahora, un recordatorio a mitad de camino, una advertencia final y un aviso cuando se complete la eliminación. Cada recordatorio incluye un enlace de un solo clic para cancelar.",
+    "pending_deletion_title": "Cuenta programada para eliminación",
+    "pending_deletion_intro": "Hola {{username}}. Esta cuenta está programada para eliminación permanente.",
+    "pending_deletion_scheduled_label": "Eliminación programada:",
+    "pending_deletion_help": "Si has cambiado de opinión, cancela la eliminación a continuación y tu sesión continuará con normalidad. De lo contrario, puedes cerrar sesión y dejar que la eliminación programada siga su curso.",
+    "pending_deletion_cancel_button": "Cancelar eliminación e iniciar sesión",
+    "pending_deletion_proceed_note": "Si no cancelas, la cuenta se eliminará en la fecha indicada y los datos no podrán recuperarse.",
+    "cancel_deletion_title": "Cancelando la eliminación",
+    "cancel_deletion_status": "Un momento mientras cancelamos la eliminación programada.",
+    "cancel_deletion_no_js": "Se requiere JavaScript para cancelar mediante este enlace. Activa JavaScript y vuelve a abrir el enlace del correo, o inicia sesión para cancelar desde la página de eliminación pendiente.",
+    "reaffirm_consent_title": "Políticas actualizadas",
+    "reaffirm_consent_intro": "Nuestras políticas se han actualizado desde tu última aceptación. Revisa las versiones actuales y acéptalas para continuar.",
+    "reaffirm_consent_tos_changed": "Términos de Servicio actualizados a la versión {{version}} (vigente desde {{effective}}).",
+    "reaffirm_consent_privacy_changed": "Política de Privacidad actualizada a la versión {{version}} (vigente desde {{effective}}).",
+    "reaffirm_consent_read_tos": "Revisar los Términos de Servicio",
+    "reaffirm_consent_read_privacy": "Revisar la Política de Privacidad",
+    "reaffirm_consent_agree_label": "Acepto los Términos de Servicio y la Política de Privacidad actuales.",
+    "reaffirm_consent_submit": "Aceptar y continuar",
+    "reaffirm_consent_logout_hint": "O cierra sesión."
+  },
+  "verify": {
+    "stub_title": "Verificando tu cuenta",
+    "stub_status": "Un momento mientras confirmamos tu enlace de verificación.",
+    "stub_no_js": "Se requiere JavaScript para completar la verificación. Actívalo y vuelve a abrir el enlace desde tu correo."
+  },
+  "register": {
+    "title": "Crear cuenta",
+    "createResearcherProfile": "Crear perfil",
+    "name": "Nombre",
+    "name_placeholder": "Tu nombre para mostrar",
+    "username": "Usuario",
+    "username_placeholder": "Elige un nombre para mostrar",
+    "confirmPassword": "Confirmar contraseña",
+    "confirmPassword_placeholder": "Vuelve a introducir tu contraseña",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "password_placeholder": "Al menos 10 caracteres",
+    "passwordRequirements": "Requisitos: mínimo 10 caracteres, incluyendo una mayúscula, un número y un símbolo.",
+    "submit": "Crear perfil",
+    "errorGeneric": "Registro fallido. Inténtalo de nuevo.",
+    "errorDuplicate": "Correo o usuario ya en uso.",
+    "errorVerification": "Verificación fallida. Completa el desafío e inténtalo de nuevo.",
+    "errorPasswordMismatch": "Las contraseñas no coinciden.",
+    "errorPasswordPolicy": "La contraseña no cumple los requisitos de seguridad.",
+    "haveAccount": "¿Ya tienes cuenta?"
+  },
+  "sessions": {
+    "title": "Programar sesiones",
+    "intro": "Planifica los próximos momentos de juego para este viaje. Todas las personas de la sala ven la próxima sesión en su panel.",
+    "time_label": "Fecha y hora",
+    "label_label": "Etiqueta (opcional)",
+    "label_placeholder": "p. ej. Capítulo dos",
+    "schedule": "Programar sesión",
+    "upcoming_title": "Próximas sesiones",
+    "none": "Aún no hay sesiones programadas.",
+    "remove": "Quitar",
+    "scheduled": "Sesión programada.",
+    "removed": "Sesión eliminada.",
+    "time_invalid": "Elige una fecha y hora válidas.",
+    "time_past": "Elige un momento en el futuro."
+  },
+  "dashboard": {
+    "title": "Panel de control",
+    "welcome": "Te damos la bienvenida",
+    "greeting": "Te damos la bienvenida de nuevo",
+    "suits_caption": "Cinco mazos. Un viaje que se despliega.",
+    "next_session": "Próxima sesión",
+    "last_active": "Última actividad",
+    "active_count": "{count}/{total} en línea",
+    "schedule": "Programar",
+    "create_title": "Iniciar un nuevo viaje",
+    "create_placeholder": "Nombre de la sala",
+    "create_submit": "Crear",
+    "join_title": "Unirse a un viaje",
+    "join_placeholder": "Código de sala (ej. JWAY-X8Z2)",
+    "join_submit": "Entrar",
+    "active_title": "Viajes activos",
+    "active_empty": "Aún no hay viajes. Crea o únete a uno arriba.",
+    "no_active_journeys": "Aún no hay viajes activos.",
+    "online": "en línea",
+    "you": "tú",
+    "enter": "Entrar",
+    "error_room_name_required": "Se requiere el nombre de la sala.",
+    "error_room_name_too_long": "El nombre de la sala es demasiado largo.",
+    "error_room_code_required": "Se requiere el código de sala.",
+    "error_room_not_found": "Sala no encontrada.",
+    "create_purpose_label": "Tipo de sala",
+    "create_purpose_open": "Juego abierto",
+    "create_purpose_research": "Investigación",
+    "create_purpose_help": "Las salas de juego abierto son privadas para quienes están en ellas. Las salas de investigación aportan el contenido creado en ellas, siempre de forma anonimizada, a la investigación del proyecto. Esta elección se hace una sola vez, al crear la sala, y no puede cambiarse después.",
+    "research_tag": "Investigación",
+    "research_modal_title": "¿Qué es una sala de investigación?",
+    "research_modal_body": "Los viajes en una sala de <strong class='text-[#fbbf24] font-semibold'>investigación</strong> contribuyen al estudio JOURNEYWAYS. Las personas que investigan en la sala pueden leer lo que creas aquí (tu personaje, tu historia y tus reflexiones) y las respuestas demográficas que elijas compartir. Tus aportes alimentan la investigación de forma anonimizada. El propósito de una sala se elige una sola vez, al crearla, y no se puede cambiar. Tú decides qué compartir y siempre puedes ver quién investiga.",
+    "research_modal_close": "Entendido",
+    "create_available_label": "Abierta desde (opcional)",
+    "create_available_help": "Déjalo en blanco para abrir la sala de inmediato. Nadie puede unirse antes de esa fecha y hora (hora del servidor).",
+    "available_from": "Abre el {date}",
+    "error_room_not_available": "Esta sala todavía no está abierta.",
+    "error_invite_invalid": "Ese enlace de invitación no es válido.",
+    "error_invite_other_account": "Esa invitación es para otro correo electrónico. Inicia sesión con la cuenta invitada.",
+    "create_black_label": "Cartas de cuenta atrás (Negras)",
+    "create_black_all": "todas",
+    "create_black_help": "Cuántas cartas Negras se barajan en los montones. Déjalo en blanco para incluirlas todas. Puedes cambiarlo después en Ajustes del juego.",
+    "create_end_label": "El juego termina con la carta Negra número",
+    "create_end_help": "Déjalo en blanco para la quinta. El grupo siempre puede acordar seguir jugando."
+  },
+  "room": {
+    "hasJournal": "Tienes un diario para esta sala.",
+    "noJournal": "Aún no hay diario.",
+    "notFound": "Sala no encontrada.",
+    "lobby_welcome": "Te damos la bienvenida a la sala. Reúne a tus compañeros y prepárate para el viaje.",
+    "lobby_title": "Sala de espera",
+    "private_journal": "Mi diario",
+    "character_name": "Nombre del personaje",
+    "character_name_placeholder": "¿Quién eres?",
+    "origins": "Orígenes",
+    "origins_placeholder": "El comienzo de tu historia...",
+    "character_origins": "Hoja de Personaje",
+    "origins_my_name": "¿Cómo me llamo?",
+    "origins_my_name_placeholder": "Tu nombre o nombre del personaje",
+    "origins_where_from": "¿De dónde vengo?",
+    "origins_where_from_placeholder": "Orígenes, raíces, tierra natal...",
+    "origins_where_now": "¿Dónde estoy ahora?",
+    "origins_where_now_placeholder": "Lugar actual, situación, estado...",
+    "origins_what_who": "¿Qué/quién soy?",
+    "origins_what_who_placeholder": "Identidad, rol, esencia...",
+    "origins_why": "¿Por qué?",
+    "origins_why_placeholder": "Tus razones, motivaciones...",
+    "origins_goal": "¿Cuál es mi meta, qué vengo a hacer, cuál es mi naturaleza?",
+    "origins_goal_placeholder": "Propósito, misión, vocación...",
+    "origins_sketchpad": "¿Qué aspecto tengo?",
+    "origins_pen": "Lápiz",
+    "origins_eraser": "Goma",
+    "origins_undo": "Deshacer",
+    "origins_clear": "Borrar",
+    "origins_clear_confirm_title": "¿Borrar el boceto?",
+    "origins_clear_confirm_message": "El canvas se vaciará. Esta acción es irreversible.",
+    "origins_clear_confirm": "Borrar",
+    "origins_clear_cancel": "Cancelar",
+    "origins_brush_size": "Tamaño del pincel",
+    "character_motivation": "Motivación",
+    "character_motivation_placeholder": "¿Qué te trae a este viaje?",
+    "save_to_booklet": "Guardar en el cuaderno",
+    "commit_to_booklet": "Consignar en el cuaderno",
+    "origins_done": "Listo",
+    "journal_entries_empty": "Todavía no hay entradas. Escribe la primera abajo.",
+    "journal_add_entry": "Añadir entrada",
+    "journal_edit": "Editar",
+    "journal_save": "Guardar",
+    "journal_cancel": "Cancelar",
+    "journal_delete": "Borrar",
+    "journal_delete_confirm": "¿Borrar esta entrada? No se puede deshacer.",
+    "journal_edited": "editada",
+    "journal_entries_title": "Entradas",
+    "journal_saving": "Guardando...",
+    "journal_saved": "Guardado",
+    "journal_save_failed": "No sincronizado",
+    "journal_page_title": "Comienza el viaje",
+    "journal_summary_label": "Tu punto de partida",
+    "journal_entries_placeholder": "Las cartas narrativas aparecerán aquí a medida que avances.",
+    "back_to_origins": "Editar la hoja de personaje",
+    "edit": "Editar",
+    "device_phone_title": "Por ahora, mejor en una computadora",
+    "device_phone_body": "Por ahora Journeyways se juega en una computadora, con ratón o panel táctil; las tabletas y los teléfonos llegarán más adelante. Puedes continuar en este dispositivo, pero puede que mover las piezas y dibujar no funcione.",
+    "device_phone_continue": "Continuar de todos modos",
+    "travellers_waiting_one": "1 viajero esperando",
+    "travellers_waiting_other": "{count} viajeros esperando",
+    "presence_bar": "Viajeros en esta sala",
+    "no_one_else": "Nadie más aquí todavía",
+    "toast_saved": "Tu identidad ha sido registrada.",
+    "start_journey": "Iniciar viaje",
+    "open_journal": "Abrir diario",
+    "sidebar_hide": "Ocultar",
+    "sidebar_maximize": "Maximizar",
+    "sidebar_restore": "Restaurar",
+    "export_identity": "Exportar identidad",
+    "validation_name_required": "Por favor ingresa tu nombre antes de continuar.",
+    "research_badge": "Sala de investigación",
+    "research_consent_title": "Esta es una sala de investigación",
+    "research_consent_body": "Antes de unirte, lee el formulario de consentimiento que aparece abajo. Para participar, marca las casillas y escribe tu nombre al final. Si prefieres no participar, únete o crea una sala de juego abierto.",
+    "research_consent_learn_more": "Lee nuestra política de privacidad",
+    "research_consent_agree": "Firmar y unirme a la sala",
+    "research_consent_cancel": "Cancelar",
+    "research_trust_title": "Conoce a quién te unes",
+    "research_trust_body": "Una persona investigadora de esta sala puede leer lo que crees aquí, incluidos los datos demográficos que compartas. Únete solo si conoces y confías en las personas investigadoras de esta sala. Si no es así, no te unas.",
+    "research_trust_researchers": "Personas investigadoras de esta sala",
+    "demographics_heading": "Algunas preguntas opcionales",
+    "demographics_intro": "Ayudan a la investigación. Puedes omitir las que quieras.",
+    "demographics_choose": "Elige una opción",
+    "tag_creator": "Creadora o creador",
+    "tag_researcher": "Investigadora o investigador",
+    "tag_admin": "Administración",
+    "tag_grant": "Designar como investigadora o investigador",
+    "tag_revoke": "Quitar el rol de investigación",
+    "research_consent_english": "El estudio se realiza en inglés, por eso el formulario de consentimiento está en inglés.",
+    "research_consent_error": "Para participar, marca las cuatro casillas obligatorias y escribe tu nombre.",
+    "research_consent_print": "Imprimir o guardar una copia",
+    "origins_upload": "Subir una imagen",
+    "closing_title": "Hoja de personaje final",
+    "closing_intro": "La partida ha terminado. Mira cómo se desarrolló tu personaje: qué cambió y qué siguió igual.",
+    "closing_where_now": "¿Dónde estoy ahora?",
+    "closing_who_now": "¿Qué/quién soy ahora?",
+    "closing_what_changed": "¿Qué cambió?",
+    "closing_look_now": "¿Qué aspecto tengo ahora?",
+    "closing_my_name": "¿Cómo me llamo?",
+    "closing_story_title": "¿Cuál es el título de mi historia?",
+    "closing_one_word": "¿Qué palabra se queda conmigo?",
+    "closing_one_question": "¿Qué pregunta se queda conmigo?",
+    "closing_revisit": "¿Qué lugar del mapa me gustaría volver a visitar?",
+    "journal_draw": "Dibujar",
+    "journal_remove_drawing": "Quitar el dibujo"
+  },
+  "demographics": {
+    "prefer_not": "Prefiero no responder",
+    "age_range": {
+      "label": "Rango de edad",
+      "19_24": "19 a 24 años",
+      "25_34": "25 a 34 años",
+      "35_44": "35 a 44 años",
+      "45_54": "45 a 54 años",
+      "55_64": "55 a 64 años",
+      "65_plus": "65 años o más"
+    },
+    "gender_identity": {
+      "label": "Identidad de género",
+      "help": "Describe tu género con tus propias palabras (opcional)."
+    },
+    "country_region": {
+      "label": "País o región"
+    }
+  },
+  "research": {
+    "journal": "Diario",
+    "participants_title": "Participantes de la investigación",
+    "read_journal": "Leer el diario",
+    "no_participants": "Todavía no se ha unido nadie.",
+    "demographics_config_title": "Preguntas demográficas",
+    "demographics_config_intro": "Elige qué preguntas estándar hacer y añade las tuyas. Cada pregunta es opcional para quienes participan. Las salas de juego abierto nunca hacen estas preguntas.",
+    "catalog_questions": "Preguntas estándar",
+    "custom_questions": "Tus propias preguntas",
+    "custom_label": "Pregunta",
+    "custom_help": "Texto de ayuda (opcional)",
+    "save": "Guardar",
+    "max_custom_reached": "Puedes añadir hasta {max} preguntas personalizadas.",
+    "participant_journal_title": "Diario de la persona participante",
+    "demographic_answers": "Respuestas demográficas",
+    "no_demographics": "Sin respuestas demográficas.",
+    "no_entries": "Todavía no hay entradas de diario.",
+    "has_sketch": "Incluye un boceto.",
+    "turn": "Turno",
+    "reflections": "Reflexiones",
+    "success_granted": "Rol de investigación añadido.",
+    "success_revoked": "Rol de investigación quitado.",
+    "success_saved": "Preguntas demográficas guardadas.",
+    "demographics_locked": "Algunas personas ya respondieron estas preguntas, así que ya no se pueden modificar. Esto protege el consentimiento que dio cada participante.",
+    "consent_heading": "Formulario de consentimiento",
+    "consent_signed_as": "Firmado como",
+    "consent_signed_on": "Fecha de la firma",
+    "consent_version": "versión del formulario",
+    "consent_photo": "Acepta que le tomen fotografías",
+    "consent_summary": "Quiere el resumen de los resultados",
+    "consent_yes": "Sí",
+    "consent_no": "No",
+    "consent_unanswered": "Sin respuesta",
+    "consent_none": "No hay un formulario firmado. Esta persona se unió antes de que existiera la firma en línea, o es investigadora de la sala."
+  },
+  "invitations": {
+    "title": "Invitar personas",
+    "intro": "Invita personas por correo electrónico. Si ya tienen una cuenta, reciben un enlace para unirse. Si no, se les invita a crear una; una vez verificadas, las salas de juego abierto se abren automáticamente. Las salas de investigación siempre piden consentimiento primero.",
+    "email_label": "Correo electrónico",
+    "send": "Enviar invitación",
+    "existing_title": "Invitaciones enviadas",
+    "status_pending": "Pendiente",
+    "status_joined": "Se unió",
+    "none": "Todavía no hay invitaciones.",
+    "email_invalid": "Escribe un correo electrónico válido.",
+    "sent": "Invitación enviada."
+  },
+  "admin": {
+    "title": "Supervisión del sistema",
+    "heading": "Registro Central de Investigadores",
+    "player_register": "Registro Central de Jugadores",
+    "jugadore": "Jugadore",
+    "access_level": "Nivel de Acceso",
+    "registration_date": "Fecha de Registro",
+    "change_role": "Cambiar Rol",
+    "status": "Estado",
+    "nunca": "Nunca",
+    "role_user": "Jugadore",
+    "role_admin": "Admin",
+    "self_tag": "TÚ",
+    "account_protection": "Protección de cuenta activa",
+    "error_delete_self": "No puedes borrar tu propia cuenta.",
+    "error_send_email": "No se pudo enviar el correo de verificación.",
+    "delete": "Eliminar",
+    "confirm_delete": "¿Estás segure de que quieres eliminar a {{username}}? Esta acción es irreversible.",
+    "delete_player": "Eliminar",
+    "verificade": "Verificade",
+    "pendiente": "Pendiente",
+    "no_players": "No se han encontrado registros de jugadore.",
+    "investigador": "Investigadore (Usuario/Email)",
+    "nivel_acceso": "Nivel de Acceso (Rol)",
+    "ultima_conexion": "Última Conexión",
+    "acciones": "Acciones",
+    "manage": "Gestionar",
+    "verified": "Verificado",
+    "unverified": "No verificado",
+    "never": "Nunca",
+    "empty": "No hay investigadore registrados.",
+    "resend_verification": "Reenviar",
+    "resend_verify": "Enviar Verificación",
+    "verify_sent": "Correo de verificación enviado exitosamente.",
+    "resend_success": "Correo de verificación enviado.",
+    "resend_error_already_verified": "Esa cuenta ya está verificada.",
+    "resend_error_failed": "No se pudo enviar el correo de verificación.",
+    "purge_unverified": "Purgar No Verificados",
+    "purge_confirm": "¿Estás segure de que quieres eliminar a todos los usuarios no verificados?",
+    "purge_success": "{{count}} usuario(s) no verificados eliminados.",
+    "manage_rooms": "Gestionar Espacios",
+    "rooms_heading": "Control de Viajes",
+    "rooms_title": "Administración de Viajes",
+    "tabs": {
+      "journeys": "Viajes",
+      "system": "Sistema"
+    },
+    "tab_system": "Sistema",
+    "system": {
+      "registration_label": "Permitir Registro Público"
+    },
+    "save": "Guardar",
+    "system_settings_updated": "Configuración del sistema actualizada.",
+    "back_players": "Registro de Jugadores",
+    "rooms_espacio": "Espacio",
+    "rooms_autore": "Autore",
+    "rooms_participantes": "Participantes",
+    "rooms_actividad": "Actividad",
+    "rooms_creacion": "Creación",
+    "rooms_privacidad": "Privacidad",
+    "rooms_public": "Público",
+    "rooms_private": "Privado",
+    "rooms_active": "Activo",
+    "rooms_recent": "Reciente",
+    "rooms_stale": "Inactivo",
+    "oversight_tabs": "Secciones de supervisión",
+    "tab_players": "Jugadores",
+    "tab_spaces": "Espacios",
+    "tab_journeys": "Viajes",
+    "author": "Autore",
+    "participants": "Participantes",
+    "last_active": "Última actividad",
+    "rooms_view": "Ver Detalles",
+    "rooms_archive": "Archivar",
+    "rooms_empty": "No hay espacios registrados.",
+    "rooms_archive_confirm": "¿Archivar esta sala? Los diarios y el estado se eliminarán. No se puede deshacer.",
+    "room_archived": "Sala archivada.",
+    "room_not_found": "Sala no encontrada.",
+    "room_delete_forbidden": "No puedes eliminar esta sala.",
+    "rooms_delete": "Eliminar",
+    "tab_pending_deletions": "Eliminaciones pendientes",
+    "pending_deletions_title": "Eliminaciones de cuenta pendientes",
+    "pending_deletions_empty": "Ninguna cuenta está programada para eliminación.",
+    "col_username": "Nombre de usuario",
+    "col_email": "Correo",
+    "col_scheduled": "Eliminación programada",
+    "col_emails_sent": "Recordatorios enviados",
+    "col_actions": "Acciones",
+    "pending_overdue": "vencido",
+    "pending_initial_only": "Solo inicial",
+    "pending_midway_sent": "Mitad",
+    "pending_warning_sent": "Advertencia final",
+    "pending_cancel_btn": "Cancelar",
+    "pending_delete_now_btn": "Eliminar ahora",
+    "pending_delete_now_confirm": "¿Eliminar esta cuenta de forma permanente e inmediata? Esta acción no se puede deshacer.",
+    "pending_invalid_id": "Identificador de usuario no válido.",
+    "pending_cancelled_success": "Eliminación cancelada.",
+    "pending_not_found": "Cuenta no encontrada o sin eliminación pendiente.",
+    "pending_deleted_success": "Cuenta eliminada."
+  },
+  "email": {
+    "greeting": "Hola,",
+    "verify_subject": "Verifica tu perfil de investigadore",
+    "verify_body": "Te damos la bienvenida a Journeyways. Para comenzar tu proceso, por favor verifica tu correo.",
+    "verify_text": "Bienvenide a JOURNEYWAYS. Para completar tu registro, verifica tu cuenta visitando este enlace:\n\n{{link}}\n\nEste enlace caduca en 24 horas. Si no creaste una cuenta, puedes ignorar este mensaje.",
+    "verify_html": "<p>Bienvenide a JOURNEYWAYS.</p><p>Para completar tu registro, verifica tu cuenta haciendo clic en el enlace:</p><p><a href=\"{{link}}\">{{link}}</a></p><p>Este enlace caduca en 24 horas. Si no creaste una cuenta, puedes ignorar este mensaje.</p>",
+    "verify_button": "Verificar Correo",
+    "recovery_subject": "Recuperar tu contraseña de JOURNEYWAYS",
+    "recovery_text": "Solicitaste restablecer tu contraseña. Usa el enlace siguiente para elegir una nueva:\n\n{{link}}\n\nEste enlace caduca en 1 hora. Si no lo solicitaste, puedes ignorar este mensaje.",
+    "recovery_html": "<p>Solicitaste restablecer tu contraseña.</p><p>Haz clic en el enlace para elegir una nueva:</p><p><a href=\"{{link}}\">{{link}}</a></p><p>Este enlace caduca en 1 hora. Si no lo solicitaste, puedes ignorar este mensaje.</p>",
+    "reset_subject": "Recuperación de acceso - Journeyways",
+    "reset_body": "Has solicitado restablecer tu contraseña. Haz clic en el botón inferior para continuar.",
+    "reset_text": "Alguien solicitó restablecer la contraseña de esta cuenta. Si fuiste tú, usa el enlace siguiente para elegir una nueva:\n\n{{link}}\n\nEste enlace caduca en 1 hora. Si no lo solicitaste, puedes ignorar este mensaje.",
+    "reset_html": "<p>Alguien solicitó restablecer la contraseña de esta cuenta. Si fuiste tú, usa el enlace siguiente para elegir una nueva.</p><p><a href=\"{{link}}\">{{link}}</a></p><p>Este enlace caduca en 1 hora. Si no lo solicitaste, puedes ignorar este mensaje.</p>",
+    "reset_button": "Restablecer Contraseña",
+    "footer_info": "Este es un mensaje automático relacionado con tu participación en el proyecto de investigación de UBC.",
+    "room_invite_subject": "Te invitan a la sala «{{room}}» en JOURNEYWAYS",
+    "room_invite_heading": "Te han invitado",
+    "room_invite_body_existing": "{{inviter}} te invitó a unirte a la sala «{{room}}» en JOURNEYWAYS.",
+    "room_invite_body_new": "{{inviter}} te invitó a unirte a la sala «{{room}}» en JOURNEYWAYS. Crea una cuenta con este correo electrónico para obtener acceso.",
+    "room_invite_join": "Unirme a la sala",
+    "room_invite_register": "Crear tu cuenta",
+    "room_invite_register_note": "¿Todavía no tienes cuenta?",
+    "room_invite_multilang_note": "En español abajo.",
+    "reset_greeting": "Alguien solicitó restablecer la contraseña de esta cuenta. Si fuiste tú, usa el botón siguiente para elegir una nueva.",
+    "reset_expiry": "Este enlace caduca en 1 hora. Si no lo solicitaste, puedes ignorar este mensaje.",
+    "verify_greeting": "Bienvenide a JOURNEYWAYS. Para completar tu registro, verifica tu cuenta haciendo clic en el enlace de abajo.",
+    "verify_expiry": "Este enlace caduca en 24 horas. Si no creaste una cuenta, puedes ignorar este mensaje.",
+    "deletion_cancel_button": "Cancelar eliminación",
+    "deletion_initiated_subject": "Tu cuenta JOURNEYWAYS está programada para eliminación",
+    "deletion_initiated_text": "Solicitaste la eliminación de tu cuenta JOURNEYWAYS. Tus datos se eliminarán de forma permanente el {{date}}, salvo que canceles.\n\nSi no fuiste tú, o cambiaste de opinión, cancela aquí:\n{{link}}\n\nRecibirás dos recordatorios más antes de que la eliminación sea definitiva.",
+    "deletion_initiated_greeting": "Solicitaste la eliminación de tu cuenta JOURNEYWAYS. Tus datos se eliminarán de forma permanente en la fecha indicada abajo.",
+    "deletion_initiated_scheduled": "Eliminación programada:",
+    "deletion_initiated_change_mind": "¿Cambiaste de opinión, o no fuiste tú? Puedes cancelar en cualquier momento antes de esa fecha.",
+    "deletion_initiated_followup": "Recibirás dos recordatorios más antes de que la eliminación sea definitiva, además de una confirmación cuando termine.",
+    "deletion_midway_subject": "Recordatorio: tu cuenta JOURNEYWAYS está programada para eliminación",
+    "deletion_midway_text": "Recordatorio a mitad de camino: tu cuenta JOURNEYWAYS se eliminará el {{date}}. Aún puedes cancelar:\n{{link}}",
+    "deletion_midway_greeting": "Recordatorio: tu cuenta JOURNEYWAYS está programada para eliminación. Estás a la mitad de la ventana de gracia de 30 días.",
+    "deletion_midway_change_mind": "Aún puedes cancelar y conservar tu cuenta. El enlace siguiente funciona sin iniciar sesión.",
+    "deletion_midway_no_action": "Si no haces nada, tu cuenta se eliminará de forma permanente en la fecha programada.",
+    "deletion_warning_subject": "Aviso final: tu cuenta JOURNEYWAYS se eliminará en 3 días",
+    "deletion_warning_text": "Advertencia final: tu cuenta JOURNEYWAYS se eliminará el {{date}} (en tres días). Después de esa fecha esta acción no se podrá deshacer. Para cancelar:\n{{link}}",
+    "deletion_warning_greeting": "Advertencia final: tu cuenta JOURNEYWAYS está programada para eliminación permanente en tres días.",
+    "deletion_warning_irreversible": "Después de la fecha programada, esta acción no se podrá deshacer: tu cuenta, tus diarios y cualquier espacio que hayas creado se eliminarán sin posibilidad de restauración.",
+    "deletion_warning_last_chance": "Este es el último recordatorio automático antes de la eliminación. El enlace de cancelación sigue siendo válido hasta la fecha programada.",
+    "deletion_completed_subject": "Tu cuenta JOURNEYWAYS ha sido eliminada",
+    "deletion_completed_text": "Tu cuenta JOURNEYWAYS se ha eliminado de forma permanente, tal como solicitaste. Este es el último mensaje automático; no recibirás más correos sobre esta cuenta.",
+    "deletion_completed_greeting": "Tu cuenta JOURNEYWAYS se ha eliminado de forma permanente, tal como solicitaste.",
+    "deletion_completed_what_was_removed": "Los datos de tu cuenta, tus entradas de diario y cualquier espacio que hayas creado se han eliminado de nuestra base de datos. Este fue el último mensaje automático; no recibirás más correos sobre esta cuenta.",
+    "deletion_completed_thanks": "Gracias por haber formado parte de JOURNEYWAYS. Si alguna vez quieres volver, puedes registrarte de nuevo.",
+    "deletion_completed_misuse_note": "Si no solicitaste esta eliminación, las credenciales de tu cuenta podrían estar comprometidas. Considera proteger la cuenta de correo a la que se envió este mensaje."
+  },
+  "status": {
+    "pageTitle": "Estado del sistema",
+    "description": "Comprobaciones de base de datos, almacenamiento, Socket.io y SSL. No se muestran datos sensibles.",
+    "lastChecked": "Última comprobación:",
+    "localTime": "(tu hora local)",
+    "refresh": "Actualizar",
+    "dependencies": "Dependencias",
+    "appVersion": "Versión de la app:",
+    "environment": "Entorno:",
+    "errorMessage": "Una o más comprobaciones fallaron. Intenta actualizar.",
+    "backToHome": "Volver al inicio",
+    "database": "Base de datos",
+    "logDirectory": "Directorio de registros",
+    "uploadDirectory": "Directorio de subidas",
+    "socketio": "Socket.io",
+    "sslCertificate": "Certificado SSL",
+    "operational": "Operativo",
+    "degraded": "Degradado",
+    "outage": "Interrupción"
+  },
+  "activity": {
+    "title": "Actividad",
+    "empty": "Nada todavía",
+    "line": "{name} {pred}",
+    "noun_card": "una carta",
+    "noun_tile": "una loseta",
+    "noun_blank_tile": "una loseta en blanco",
+    "did_pick": "tomó {noun}",
+    "did_place": "colocó {noun}",
+    "did_move": "movió {noun}",
+    "did_return": "devolvió {noun} a una pila",
+    "did_discard": "descartó {noun}",
+    "did_take_back": "recuperó {noun} del descarte",
+    "did_draw_blank": "dibujó en una loseta en blanco",
+    "did_draw_placed": "dibujó sobre una loseta ya colocada",
+    "did_reshuffle": "rebarajó el mazo",
+    "did_reshuffle_declined": "rechazó un rebarajado",
+    "did_black_count": "ajustó la cuenta atrás a {n}",
+    "did_journal": "escribió en su diario",
+    "did_join": "entró a la sala",
+    "did_leave": "salió de la sala",
+    "did_chat": "envió un mensaje",
+    "did_ban": "vetó a una persona",
+    "doing_ponder": "está reflexionando sobre {noun}",
+    "doing_place": "está colocando {noun}",
+    "doing_draw_blank": "está dibujando en una loseta en blanco",
+    "doing_move": "está moviendo {noun}",
+    "doing_write": "está escribiendo en su diario",
+    "ago_now": "ahora mismo",
+    "ago_s": "hace {n}s",
+    "ago_m": "hace {n}min",
+    "ago_h": "hace {n}h",
+    "did_set_apart": "apartó una carta Negra",
+    "did_end": "eligió la quinta carta Negra: el juego termina",
+    "did_move_piece": "movió su ficha",
+    "did_setup_done": "dio por terminada la preparación",
+    "did_countdown_end": "fijó el final del juego en la carta Negra {n}"
+  },
+  "tiles": {
+    "the_clearing": "El claro",
+    "abandoned_playground": "Parque de juegos abandonado",
+    "buried_names_field": "Campo de los nombres enterrados",
+    "childhood_house": "Casa de la infancia",
+    "mirror_lake": "Lago Espejo",
+    "misty_trail": "Sendero neblinoso",
+    "mountain_peak": "Cima de la montaña",
+    "night_way": "Camino nocturno",
+    "singing_cave": "Cueva cantora",
+    "star_bridge": "Puente de las estrellas",
+    "study_room": "Cuarto de estudio",
+    "tree_hollow": "Hueco del árbol",
+    "volcanic_ground": "Tierra volcánica",
+    "campsite": "Campamento",
+    "firefly_forest": "Bosque de luciérnagas",
+    "northern_lights": "Auroras boreales",
+    "childhood_room": "Cuarto de la infancia",
+    "dry_land": "Tierra seca",
+    "mushroom_hut": "Choza de hongos",
+    "watchtower": "Torre de vigía",
+    "ferris_wheel": "Rueda de la fortuna",
+    "bridge": "Puente",
+    "dunes": "Dunas",
+    "church": "Iglesia",
+    "park": "Parque",
+    "fountain": "Fuente",
+    "skyline": "Horizonte urbano",
+    "island": "Isla",
+    "crossroads": "Encrucijada",
+    "platform": "Andén",
+    "ferry_dock": "Embarcadero",
+    "dancefloor": "Pista de baile",
+    "old_library": "Biblioteca antigua",
+    "night_market": "Mercado nocturno",
+    "dressing_room": "Probador",
+    "hall_of_mirrors": "Galería de los espejos",
+    "shedding_grounds": "Tierra de las mudas",
+    "overgrown_garden": "Jardín frondoso",
+    "blanket_fort": "Fuerte de mantas",
+    "lantern_festival": "Festival de faroles",
+    "hall_of_doors": "Pasillo de puertas",
+    "blank": "En blanco",
+    "home_village": "La aldea",
+    "great_boulder": "El peñasco",
+    "wheel_of_chance": "Rueda de la suerte",
+    "wayfinding_star": "Estrella guía",
+    "tulip_field": "Campo de tulipanes",
+    "the_cosmos": "El cosmos"
+  },
+  "card_types": {
+    "encounter": "Encuentro",
+    "movement": "Movimiento",
+    "reflection": "Reflexión",
+    "countdown": "Cuenta atrás",
+    "group": "Grupo"
+  },
+  "card_art": {
+    "ask": "Un gran signo de interrogación pintado en negro y color.",
+    "box": "Una caja de madera atada con una cinta azul y rosa, con pintura que gotea debajo.",
+    "brink": "El borde de un acantilado sobre un vacío de niebla azul, con casitas en lo alto.",
+    "carried-question": "Un farol volador con un signo de interrogación que brilla dentro.",
+    "carry": "Un barco de papel que flota sobre un charco de color.",
+    "child": "Un árbol joven y oscuro con unos pocos brotes rosas.",
+    "clothing": "Un abrigo largo colgado de una percha, salpicado de azul y dorado.",
+    "cloud": "Una nube ondulante en azul, rosa y dorado.",
+    "commune": "Un círculo de piedras erguidas en una llanura verde.",
+    "companion": "Un sendero que serpentea entre árboles azules y rosas.",
+    "contradiction": "Flechas que apuntan hacia fuera en todas direcciones desde una rueda.",
+    "costume": "Una capa de colores con un cuello en forma de abanico.",
+    "crossing": "Dos caminos de pincelada que se cruzan en forma de X.",
+    "drawn-back": "Un sendero que regresa serpenteando por el paisaje hacia una hilera de árboles.",
+    "echo": "Arcos rosas, turquesa y dorados que se expanden desde un punto, como un sonido.",
+    "encounter": "Dos troncos que se entrelazan en uno solo, bajo una copa de flores de colores.",
+    "expectations": "Un marco de cuadro ornamentado y vacío.",
+    "explanations": "Una jaula de pájaro con la puerta abierta.",
+    "farewell": "Un velero pequeño que se aleja por un mar azul, con barcos en el horizonte.",
+    "fork": "Un camino de tierra que se divide en dos senderos a través de un campo.",
+    "gathering-dusk": "Un sol que se pone sobre un horizonte llano bajo nubes turquesa y rosas.",
+    "hand": "Dos ramas en flor que se tienden una hacia la otra.",
+    "homecoming": "Una casita con la puerta roja y una ventana iluminada, entre árboles pálidos.",
+    "invisible": "Un árbol blanco y pálido con flores rosas, que casi se funde con la página.",
+    "journey-together": "Dos veleros pequeños, uno junto al otro, sobre agua en calma.",
+    "leap": "Dos rocas altas a cada lado de un arroyo estrecho.",
+    "left-behind": "Una maleta abandonada junto a un sendero sinuoso.",
+    "lured": "Un sol brillante sobre el borde de un acantilado que cae en la niebla.",
+    "map": "Una maraña de ramas negras salpicada de flores azules, rosas y doradas.",
+    "memory": "Un muro bajo de piedra con macetas de flores rojas y pequeños recuerdos.",
+    "mirror": "Un espejo hecho añicos, con los fragmentos saliendo despedidos en azul y naranja.",
+    "mirror-2": "Un espejo alto y ornamentado con color suave acumulado en el cristal.",
+    "momentum": "Una bandada de pequeñas formas y cintas de color que avanzan en una misma dirección.",
+    "music": "Notas musicales que viajan sobre cintas de color en espiral.",
+    "offer": "Una caja de regalo abierta de la que estalla una luz amarilla.",
+    "part-ways": "Dos caminos que se separan desde un mismo punto.",
+    "performance": "Un escenario vacío con telones rojos y un foco de luz.",
+    "pull": "Una aguja de brújula que apunta hacia arriba y a la derecha, dejando una estela de color.",
+    "quickening": "Trazos de tinta y color que corren de izquierda a derecha.",
+    "regroup": "Barcas pequeñas reunidas en una bahía tranquila.",
+    "remember": "Un camino sinuoso con una mesita al lado, que lleva hacia el perfil de una ciudad lejana.",
+    "remembrance": "Una farola pequeña atada con una cinta gris.",
+    "reshape": "Un contorno suelto de tinta que se enrosca y cambia de forma.",
+    "reunion": "Un racimo de faroles encendidos que cuelgan de una rama.",
+    "root": "Un árbol en flor con raíces profundas que se extienden bajo él.",
+    "shadow": "Una larga sombra negra que se extiende por la página.",
+    "shapeshifter": "Una forma retorcida de tinta y color que cambia mientras se mueve.",
+    "share": "Dos arroyos que bajan de las colinas y se unen en un solo río.",
+    "shared-encounter": "Una fogata que arde dentro de un círculo de piedras, con el humo subiendo hacia una aguada azul.",
+    "shelter": "Un paraguas abierto que protege una pequeña llama.",
+    "shimmer": "Un anillo de ramas espinosas que brilla en rosa y turquesa.",
+    "slow-truth": "Un sobre cerrado con un sello de lacre dorado.",
+    "someone-else": "Dos faroles redondos de papel que cuelgan uno junto al otro.",
+    "steps": "Ondas que se extienden en charcos, cada una con un pequeño brillo en el centro.",
+    "trade": "Dos llaves antiguas cruzadas.",
+    "translate": "Dos vasos colgados de un hilo, como un teléfono de hilo.",
+    "unfinished": "Un libro abierto con pintura que gotea de sus páginas.",
+    "voice": "Círculos que se expanden en ondas sobre el agua.",
+    "voice-2": "Un pajarito que canta sobre una rama.",
+    "wander": "Un río que serpentea entre colinas onduladas doradas y azules.",
+    "wind": "Amplias líneas de tinta que dibujan el viento y arrastran pequeñas flores y puntos de color.",
+    "witness": "Un farol encendido que cuelga en una nube oscura de tinta."
+  },
+  "tile_art": {
+    "abandoned-playground": "Columpios vacíos, un tobogán y un balancín, con chorreones de pintura turquesa y naranja.",
+    "blanket-fort": "Un fuerte de mantas con cojines y libros dentro.",
+    "bridge": "Un viejo puente de piedra que se arquea sobre un río tranquilo.",
+    "buried-names-field": "Un campo de hierba sembrado de piedras gastadas, con pequeñas flores dibujadas en el borde.",
+    "campsite": "Una tienda de campaña naranja junto a una fogata entre pinos.",
+    "childhood-house": "Una casita con la chimenea humeante, salpicada de rosa, azul y amarillo.",
+    "childhood-room": "Una camita de madera, con un osito de peluche, bloques de juguete y una pelota en el suelo.",
+    "church": "Una pequeña capilla de piedra con campanario.",
+    "crossroads": "Caminos que se cruzan en un parque bordeado de árboles.",
+    "dancefloor": "Una pista de baile vacía con altavoces y haces de luz.",
+    "dressing-room": "Un tocador con espejo junto a un perchero con ropa colgada.",
+    "dry-land": "Tierra seca y agrietada que se extiende hasta colinas lejanas.",
+    "dunes": "Suaves dunas de arena bajo un cielo pálido.",
+    "ferris-wheel": "Una noria con cabinas de colores.",
+    "ferry-dock": "Un muelle de madera con un bote de remos en aguas tranquilas.",
+    "firefly-forest": "Un bosque oscuro de troncos altos iluminado por luciérnagas.",
+    "fountain": "Una fuente de piedra de varios niveles en una pila redonda.",
+    "great-boulder": "Una enorme roca que descansa en aguas poco profundas.",
+    "hall-of-doors": "Un largo pasillo de puertas abiertas.",
+    "hall-of-mirrors": "Un largo pasillo lleno de espejos ornamentados que se reflejan hasta perderse.",
+    "home-village": "Un grupo de casitas entre flores altas.",
+    "island": "Una pequeña isla con una palmera en agua turquesa.",
+    "lantern-festival": "Faroles de papel encendidos que suben hacia el cielo nocturno.",
+    "mirror-lake": "Un lago en calma bajo nubes azules, rosas y doradas, con un árbol solitario reflejado en el agua.",
+    "misty-trail": "Un sendero entre hileras de árboles desnudos que se pierde en la niebla.",
+    "mountain-peak": "Una cima nevada sobre una aguada azul, por encima de laderas doradas salpicadas de rosa.",
+    "mushroom-hut": "Una casita dentro de una gran seta moteada.",
+    "night-market": "Hileras de puestos de mercado bajo guirnaldas de faroles encendidos.",
+    "night-way": "Un camino de tierra serpenteante entre árboles desnudos, bajo un cielo nocturno de estrellas y color suave.",
+    "northern-lights": "Cintas de luz verde, rosa y dorada sobre un lago de montaña y pinos.",
+    "old-library": "Altas estanterías llenas de libros, con algunos libros abiertos en el suelo.",
+    "overgrown-garden": "Un sendero de piedra bajo una hilera de arcos cubiertos de enredaderas, entre rosas silvestres y hierba alta.",
+    "park": "Un banco de parque entre árboles en flor.",
+    "platform": "Un andén de tren bajo un techo de cristal, con vías que se pierden a lo lejos.",
+    "shedding-grounds": "Plumas sueltas que flotan entre manchas de color.",
+    "singing-cave": "La boca redondeada de una cueva en piedra cubierta de musgo, con un resplandor rosa y azul en su interior.",
+    "skyline": "El perfil de una ciudad recortado contra nubes rosas y turquesa.",
+    "star-bridge": "Un puente de piedra en arco con farolas, sobre una noche azul verdosa salpicada de rosa y dorado.",
+    "study-room": "Un escritorio con un libro abierto, un sillón rosa y altas estanterías junto a una ventana luminosa.",
+    "the-clearing": "Caminos de tinta y acuarela que convergen en un estallido cálido de ámbar.",
+    "the-cosmos": "Galaxias, planetas y una luna creciente en un cielo negro.",
+    "tree-hollow": "Un árbol viejo y retorcido con un hueco en el tronco, donde brilla una pequeña luz.",
+    "tulip-field": "Hileras de tulipanes rosas y rojos que llegan hasta el horizonte.",
+    "volcanic-ground": "Un volcán oscuro surcado de lava naranja incandescente, con vapor que sube hacia un azul pálido.",
+    "watchtower": "Una alta torre de piedra sobre una loma rocosa.",
+    "wayfinding-star": "Una rosa de los vientos con una luna creciente, sobre una pequeña isla.",
+    "wheel-of-chance": "Una ruleta de colores junto a un dado."
+  },
+  "card_colours": {
+    "encounter": "Roja",
+    "movement": "Verde",
+    "reflection": "Azul",
+    "countdown": "Negra",
+    "group": "Morada"
+  },
+  "card_colours_plural": {
+    "encounter": "Rojas",
+    "movement": "Verdes",
+    "reflection": "Azules",
+    "countdown": "Negras",
+    "group": "Moradas"
+  },
+  "common": {
+    "cancel": "Cancelar",
+    "save": "Guardar"
+  },
+  "chat": {
+    "show_actions": "Mostrar las acciones del juego",
+    "earlier": "Ver mensajes anteriores",
+    "title": "Chat",
+    "open": "Abrir el chat",
+    "close": "Cerrar el chat",
+    "placeholder": "Escribe un mensaje",
+    "send": "Enviar",
+    "saved_note": "En esta sala de investigación, el chat y el registro de acciones del juego se guardan para el estudio.",
+    "kept_note": "El chat y el registro de acciones del juego se guardan con esta sala. Puedes borrar tus propios mensajes.",
+    "empty": "Aún no hay mensajes.",
+    "delete": "Borrar mensaje",
+    "someone": "Alguien"
+  },
+  "table": {
+    "you": "Tú",
+    "someone": "Alguien",
+    "card_pile": "Montón de cartas, boca abajo",
+    "tile_pile": "Montón de losetas, boca abajo",
+    "blank_tiles": "Losetas en blanco",
+    "blank_label": "en blanco",
+    "piece_label": "{name}: ficha de juego",
+    "black_help": "Cartas Negras que quedan en los montones. Elige un número entre 0 y el máximo; el cambio se aplica de inmediato. Las cartas ya apartadas siguen apartadas.",
+    "black_of_max": "de {n} como máximo",
+    "countdown": "Cuenta atrás",
+    "ended_short": "El juego ha terminado",
+    "end_title": "El juego termina",
+    "end_body": "Se eligió la quinta carta Negra. Puedes añadir una última entrada a tu diario o dejar tu historia tal cual. De común acuerdo, pueden seguir jugando.",
+    "end_ok": "De acuerdo",
+    "setup_intro": "Preparación: cada persona elige una loseta y la coloca. La primera loseta es donde comienza el viaje. Las cartas vienen después.",
+    "setup_you_done": "Tu loseta ya está colocada.",
+    "setup_begin": "Empezar a jugar",
+    "setup_done": "El mapa está listo. Comienza el viaje.",
+    "setup_cards_locked": "Las cartas vienen después de la preparación: primero coloca una loseta.",
+    "setup_one_tile": "Ya colocaste tu loseta de preparación. Falta que la coloquen las demás personas.",
+    "discard": "Descarte",
+    "pan_left": "Desplazar el mapa a la izquierda",
+    "pan_right": "Desplazar el mapa a la derecha",
+    "pan_up": "Desplazar el mapa hacia arriba",
+    "pan_down": "Desplazar el mapa hacia abajo",
+    "reshuffle_keep_ask": "Las cartas que guardaste se quedan en tu fila, a menos que decidas mezclarlas.",
+    "reshuffle_keep_mine": "Guardar las mías",
+    "reshuffle_add_mine": "Mezclar las mías",
+    "discard_help": "Suelta aquí una carta o loseta para sacarla del juego. Haz clic para recuperar la última.",
+    "discard_piece": "Hay una ficha sobre esta loseta. Muévela primero.",
+    "reshuffle_asking": "Pidiendo a las demás personas que acepten rebarajar. Si alguien lo rechaza, no se hará.",
+    "reshuffle_cancel": "Cancelar",
+    "reshuffle_wants": "{name} quiere rebarajar el mazo.",
+    "reshuffle_decline": "Rechazar",
+    "reshuffle_declined": "{name} rechazó rebarajar.",
+    "reshuffled": "{name} rebarajó el mazo.",
+    "end_label": "El juego termina con la carta Negra número",
+    "end_help": "Cuando se elige, el juego anuncia que ha terminado. El grupo puede seguir jugando.",
+    "reconnecting": "Se perdió la conexión. Reconectando…",
+    "sticky_label": "Notas adhesivas",
+    "sticky_help": "Dibuja un lugar nuevo en una nota adhesiva y ponla sobre una loseta donde no haya ninguna ficha.",
+    "sticky_where": "Pon la nota adhesiva sobre una loseta donde no haya ninguna ficha.",
+    "sticky_title": "Un lugar nuevo en una nota adhesiva",
+    "create_tile_title": "Crea este lugar",
+    "create_tile_hint": "Tomaste una loseta en blanco. Dibuja el lugar, o sube una imagen de él, antes de colocarla.",
+    "place_first": "Primero coloca lo que tienes en la mano.",
+    "end_sheet": "Hoja de personaje final",
+    "read_only": "La sala es de solo lectura hasta que vuelva una persona investigadora."
+  },
+  "draw": {
+    "title": "Dibujar",
+    "pen": "Lápiz",
+    "eraser": "Borrador",
+    "brush_size": "Grosor",
+    "undo": "Deshacer",
+    "upload": "Subir una imagen",
+    "clear": "Borrar todo",
+    "upload_note": "Una imagen subida se muestra a los demás cuando quien facilita la aprueba.",
+    "cancel": "Cancelar",
+    "save": "Guardar",
+    "retry": "Intentar de nuevo",
+    "journal_title": "Dibuja en tu diario",
+    "closing_title": "¿Qué aspecto tengo ahora?"
+  },
+  "review": {
+    "menu": "Imágenes por revisar",
+    "title": "Imágenes por revisar",
+    "intro": "Las imágenes subidas se muestran a los demás solo cuando las apruebas. Nada se revisa automáticamente.",
+    "empty": "No hay nada pendiente.",
+    "someone": "Alguien",
+    "approve": "Aprobar",
+    "reject": "Rechazar",
+    "close": "Cerrar",
+    "kind_tile": "Un lugar en una loseta en blanco",
+    "kind_sticky": "Un lugar en una nota adhesiva",
+    "kind_journal": "Un dibujo del diario",
+    "kind_closing": "Un retrato de la hoja final",
+    "kind_character": "Una imagen de la hoja de personaje"
+  },
+  "lock": {
+    "read_only": "No hay ninguna persona investigadora en la sala, así que por ahora es de solo lectura. Puedes leerlo todo; el juego sigue cuando vuelva una.",
+    "pending": "No hay ninguna persona investigadora en la sala. Pasará a ser de solo lectura en {s} segundos, hasta que vuelva una.",
+    "back": "Volvió una persona investigadora: ya puedes seguir jugando.",
+    "leave_title": "¿Salir de la sala?",
+    "leave_body": "Eres la única persona investigadora aquí. Si sales, la sala pasará a ser de solo lectura para quienes juegan un minuto después, hasta que vuelva una persona investigadora.",
+    "leave_go": "Salir",
+    "leave_stay": "Quedarme"
+  }
+}

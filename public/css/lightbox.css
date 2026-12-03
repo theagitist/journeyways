@@ -1,0 +1,124 @@
+/*
+ * © 2026 Adri M. Licensed under the GNU Affero General Public License,
+ * version 3 or later (AGPL-3.0-or-later). See LICENSE.
+ *
+ * One shared lightbox for the play galleries (cards and tiles), built and
+ * injected by /js/lightbox.js and reused by both. A contained box on a dimmed
+ * backdrop, with orange buttons: a circular close in the corner and rounded
+ * prev/next on the sides. Items are images or a rich DOM node (a whole card)
+ * shown in .lightbox-stage. Mirrors the public site's shared lightbox so the
+ * two stay on par; do not duplicate this markup or styling per page.
+ */
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background-color: rgba(0, 0, 0, 0.8);
+  animation: jw-lb-fade 0.3s ease-in;
+}
+.lightbox.active {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+.lightbox.single-image .lightbox-nav { display: none; }
+.lightbox-box {
+  position: relative;
+  background: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1rem;
+  padding: 1.4rem;
+  max-width: min(94vw, 940px);
+  width: auto;
+  max-height: 94vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  box-sizing: border-box;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+  animation: jw-lb-zoom 0.25s ease-out;
+}
+.lightbox-stage {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+.lightbox-content {
+  max-width: min(90vw, 900px);
+  max-height: 82vh;
+  display: block;
+  border-radius: 0.5rem;
+  object-fit: contain;
+}
+.lightbox-caption {
+  width: 100%;
+  text-align: center;
+  color: #fff;
+}
+.lightbox-caption h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0 0 0.25rem 0;
+  color: #fbbf24;
+}
+.lightbox-caption p {
+  font-size: 0.95rem;
+  color: #e5e7eb;
+  margin: 0;
+}
+.lightbox-close {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  width: 2.2rem;
+  height: 2.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 9999px;
+  background: #fbbf24;
+  color: #111827;
+  font-size: 1.4rem;
+  font-weight: bold;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  z-index: 3;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+.lightbox-close:hover { background: #f59e0b; }
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #fbbf24;
+  color: #111827;
+  font-size: 1.5rem;
+  font-weight: bold;
+  padding: 0.45rem 0.75rem;
+  border: 0;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  z-index: 2;
+}
+.lightbox-nav:hover { background: #f59e0b; }
+.lightbox-prev { left: -1.1rem; }
+.lightbox-next { right: -1.1rem; }
+
+/* A whole card renders inside the stage at a larger real width (NOT zoom): the
+   card scales its contents from its own width via container queries, and `zoom`
+   throws off how those cqw units resolve in some browsers, so the card is just
+   given a bigger width directly. Tiles use the master image instead. */
+.lightbox-stage .jw-card { width: min(87vw, 437px, 57vh); cursor: default; }
+.lightbox-stage .jw-card:hover { transform: none; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35); }
+.jw-card.is-zoomable, .jw-tile { cursor: pointer; }
+
+@keyframes jw-lb-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes jw-lb-zoom { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }

@@ -1,0 +1,92 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title><%= typeof title !== 'undefined' ? title : 'JOURNEYWAYS' %></title>
+<link rel="stylesheet" href="/css/style.css?v=<%= typeof cssBust !== 'undefined' ? cssBust : (typeof appVersion !== 'undefined' ? appVersion : '0') %>" />
+<link rel="stylesheet" href="/css/main.css?v=<%= typeof cssBust !== 'undefined' ? cssBust : (typeof appVersion !== 'undefined' ? appVersion : '0') %>" />
+<style type="text/css" nonce="<%= typeof nonce !== 'undefined' ? nonce : '' %>">
+  /* JOURNEYWAYS brand palette per /brand-spec.md §9: gray-900 base, gray-800 surfaces, yellow-400 accent. */
+  /* The DaisyUI tokens are set too: without them every component that reads a
+     token (a modal, a menu, bg-base-200/85) took DaisyUI's LIGHT defaults for
+     anyone whose device is in light mode, and only the classes patched below
+     looked right. */
+  [data-theme="journeyways"] {
+    color-scheme: dark;
+    --color-base-100: #111827;
+    --color-base-200: #1f2937;
+    --color-base-300: #374151;
+    --color-base-content: #ffffff;
+    --color-primary: #fbbf24;
+    --color-primary-content: #111827;
+  }
+  [data-theme="journeyways"] body {
+    background-color: #111827;
+  }
+  [data-theme="journeyways"] .bg-base-100 { background-color: #111827; }
+  [data-theme="journeyways"] .bg-base-200,
+  [data-theme="journeyways"] .bg-base-200\/80 { background-color: #1f2937; }
+  [data-theme="journeyways"] .bg-base-300,
+  [data-theme="journeyways"] .bg-base-300\/50 { background-color: #374151; }
+  [data-theme="journeyways"] .bg-base-100\/30 { background-color: rgba(17, 24, 39, 0.4); }
+  [data-theme="journeyways"] .text-base-content,
+  [data-theme="journeyways"] .text-base-content\/90 { color: #ffffff; }
+  [data-theme="journeyways"] .text-base-content\/70,
+  [data-theme="journeyways"] .text-base-content\/80 { color: rgba(255, 255, 255, 0.85); }
+  [data-theme="journeyways"] .text-base-content\/60 { color: rgba(255, 255, 255, 0.6); }
+  [data-theme="journeyways"] .border-base-content\/10 { border-color: rgba(255, 255, 255, 0.12); }
+  [data-theme="journeyways"] .text-primary { color: #fbbf24; }
+  [data-theme="journeyways"] .text-primary\/90 { color: rgba(251, 191, 36, 0.9); }
+  [data-theme="journeyways"] .btn-primary { background-color: #fbbf24; border-color: #fbbf24; color: #111827; }
+  [data-theme="journeyways"] .btn-primary:hover { background-color: #fcd34d; border-color: #fcd34d; color: #111827; }
+  [data-theme="journeyways"] .badge-outline.border-primary\/50 { border-color: rgba(251, 191, 36, 0.5); }
+  [data-theme="journeyways"] .text-success { color: #10b981; }
+  [data-theme="journeyways"] .text-warning { color: #fbbf24; }
+  [data-theme="journeyways"] .text-error { color: #ef4444; }
+  [data-theme="journeyways"] .link-primary,
+  [data-theme="journeyways"] a.link-primary { color: #fbbf24; text-decoration: underline; }
+  [data-theme="journeyways"] .link-primary:hover,
+  [data-theme="journeyways"] a.link-primary:hover { color: #fcd34d; }
+  [data-theme="journeyways"] .link,
+  [data-theme="journeyways"] .link:hover { color: #fbbf24 !important; }
+  [data-theme="journeyways"] footer a { color: #fbbf24 !important; }
+  .archival-residency {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.4;
+  }
+  /* Top-bar progress indicator (Google-style indeterminate) */
+  #top-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    overflow: hidden;
+    background: transparent;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  #top-progress.active {
+    opacity: 1;
+  }
+  #top-progress .top-progress-bar {
+    height: 100%;
+    width: 25%;
+    background: #fbbf24;
+    animation: top-progress-move 1.5s ease-in-out infinite;
+  }
+  @keyframes top-progress-move {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(400%); }
+  }
+  /* High-contrast success alert */
+  .alert-success-high-contrast {
+    background-color: #e8f5e9 !important;
+    color: #1b5e20 !important;
+    border: 1px solid #2e7d32 !important;
+  }
+</style>

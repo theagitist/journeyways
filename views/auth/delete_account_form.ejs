@@ -1,0 +1,74 @@
+<div class="card archival-card">
+  <div class="card-body p-10">
+    <h1 class="jw-page-title mb-6"><%= t('auth.delete_account_title') %></h1>
+
+    <% if (typeof pendingDeleteAt !== 'undefined' && pendingDeleteAt) { %>
+      <div class="alert alert-info mb-4 text-sm"><%= t('auth.delete_account_already_scheduled') %></div>
+      <p class="archival-text archival-text-sm mt-4">
+        <a href="/auth/dashboard" class="archival-link"><%= t('nav.back_to_dashboard') %></a>
+      </p>
+    <% } else { %>
+
+      <% if (typeof error !== 'undefined' && error === 'password') { %>
+        <div class="alert alert-error mb-4 text-sm"><%= t('errors.delete_password_wrong') %></div>
+      <% } else if (typeof error !== 'undefined' && error === 'confirmation') { %>
+        <div class="alert alert-error mb-4 text-sm"><%= t('errors.delete_confirmation_wrong') %></div>
+      <% } else if (typeof error !== 'undefined' && error === 'owned_rooms') { %>
+        <div class="alert alert-error mb-4 text-sm"><%= t('errors.delete_blocked_owned_rooms') %></div>
+      <% } %>
+
+      <p class="archival-text archival-text-sm mb-4"><%= t('auth.delete_account_warning') %></p>
+      <ul class="archival-text archival-text-sm mb-6 list-disc ml-6 space-y-1">
+        <li><%= t('auth.delete_account_what_journals') %></li>
+        <li><%= t('auth.delete_account_what_rooms') %></li>
+        <li><%= t('auth.delete_account_what_avatar') %></li>
+      </ul>
+      <p class="archival-text archival-text-sm mb-6"><%= t('auth.delete_account_grace_period') %></p>
+
+      <% if (Array.isArray(blockingRooms) && blockingRooms.length > 0) { %>
+        <div class="alert alert-warning mb-4 text-sm">
+          <p class="mb-2"><strong><%= t('auth.delete_account_blocking_title') %></strong></p>
+          <p class="mb-3"><%= t('auth.delete_account_blocking_help') %></p>
+          <ul class="list-disc ml-6 space-y-1">
+            <% blockingRooms.forEach(function(r) { %>
+              <li>
+                <a href="/play/<%= r.room_code %>" class="archival-link"><%= r.room_name || r.room_code %></a>
+                <span class="text-xs !text-[var(--text-muted)]">(<%= r.room_code %>)</span>
+              </li>
+            <% }) %>
+          </ul>
+        </div>
+        <p class="archival-text archival-text-sm">
+          <a href="/auth/dashboard" class="archival-link"><%= t('nav.back_to_dashboard') %></a>
+        </p>
+      <% } else { %>
+
+        <form action="/auth/delete-account" method="post" id="delete-account-form" class="space-y-4">
+          <%- include('../partials/csrf') %>
+
+          <div class="form-control">
+            <label class="label" for="password"><span class="label-text archival-label"><%= t('auth.delete_account_password_label') %></span></label>
+            <input type="password" id="password" name="password" required autocomplete="current-password" class="input archival-input w-full" />
+          </div>
+
+          <div class="form-control">
+            <label class="label" for="confirmation">
+              <span class="label-text archival-label">
+                <%= t('auth.delete_account_confirmation_label', { username: user.username }) %>
+              </span>
+            </label>
+            <input type="text" id="confirmation" name="confirmation" required autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" class="input archival-input w-full" />
+            <span class="text-xs !text-[var(--text-muted)] mt-1"><%= t('auth.delete_account_confirmation_hint', { username: user.username }) %></span>
+          </div>
+
+          <button type="submit" class="btn archival-btn w-full"><%= t('auth.delete_account_submit') %></button>
+        </form>
+
+        <p class="archival-text archival-text-sm mt-4">
+          <a href="/auth/dashboard" class="archival-link"><%= t('nav.back_to_dashboard') %></a>
+        </p>
+      <% } %>
+
+    <% } %>
+  </div>
+</div>

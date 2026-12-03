@@ -1,0 +1,55 @@
+<nav class="navbar bg-base-100 sticky top-0 z-10 border-b border-base-content/10">
+  <div class="navbar-start flex items-center">
+    <a href="/" class="btn btn-ghost py-2 min-h-0 h-auto text-base font-semibold tracking-tight text-primary"><%= tt('nav.home', 'Home') %></a>
+  </div>
+  <div class="navbar-center"></div>
+  <div class="navbar-end flex items-center gap-2">
+    <%
+      const path = (typeof currentPath !== 'undefined' && currentPath) ? currentPath : '';
+      const currentLang = (typeof language !== 'undefined' && language) ? language : 'en';
+
+      // This regex checks if the path is JUST a language code (e.g., /es) or the root (/)
+      const isHome = /^\/([a-z]{2})?\/?$/.test(path);
+
+      // This checks if the path contains auth-related keywords
+      const isAuthPage = path.includes('/login') || path.includes('/register');
+
+      // Only show if logged in AND NOT on home or auth pages
+      const showExit = (typeof user !== 'undefined' && user) && !isHome && !isAuthPage;
+    %>
+    <!-- Language Switcher first -->
+    <div class="dropdown dropdown-end">
+      <div tabindex="0" role="button" class="btn btn-ghost btn-sm text-[#ffffff]">
+        <%= tt('nav.language', 'Language') %> <span class="opacity-70">▼</span>
+      </div>
+      <ul tabindex="0" class="dropdown-content menu rounded-lg bg-base-200 border border-base-content/10 shadow-lg z-20 mt-1 min-w-[8rem] p-1">
+        <li><a href="/change-language/en"><%= tt('nav.langEn', 'English') %></a></li>
+        <li><a href="/change-language/fr"><%= tt('nav.langFr', 'Français') %></a></li>
+        <li><a href="/change-language/es"><%= tt('nav.langEs', 'Español') %></a></li>
+      </ul>
+    </div>
+    <% if (typeof user !== 'undefined' && user) { %>
+      <!-- Dashboard: when logged in (room list) -->
+      <a href="<%= currentLang && currentLang !== 'en' ? '/' + currentLang + '/auth/dashboard' : '/auth/dashboard' %>" class="btn btn-ghost btn-sm text-[#ffffff] inline-flex items-center">
+        <svg class="w-4 h-4 opacity-90 mr-1.5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        <%= tt('nav.dashboard', 'Dashboard') %>
+      </a>
+      <!-- My Profile: when logged in (avatar + label) -->
+      <a href="<%= currentLang && currentLang !== 'en' ? '/' + currentLang + '/profile' : '/profile' %>" class="btn btn-ghost btn-sm text-[#ffffff] inline-flex items-center">
+        <img src="<%= user.pfpUrl %>" alt="<%= (user.username || 'User').replace(/"/g, '&quot;') %>'s avatar" class="w-5 h-5 rounded-full object-cover border-[0.5px] border-stone-400/30 inline-block align-middle relative -top-px mr-2" onerror="this.src='/assets/images/default-avatar.png'; this.onerror=null;" />
+        <%= tt('nav.profile', 'My Profile') %>
+      </a>
+    <% } %>
+    <% if (user && user.role === 'admin') { %>
+      <!-- Oversight Dashboard: admin only, distinct styling -->
+      <a href="/<%= currentLang %>/admin/dashboard" class="btn btn-ghost btn-sm text-[#ffffff] hover:text-archival-gold border-l border-archival-gold/40 pl-2 ml-1 flex items-center gap-1.5 transition-colors" title="<%= tt('nav.oversight', 'Oversight') %>">
+        <svg class="w-4 h-4 opacity-90" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span class="font-medium tracking-tight"><%= tt('nav.oversight', 'Oversight') %></span>
+      </a>
+    <% } %>
+    <% if (showExit) { %>
+      <!-- Exit Journey last (ghost/secondary styling) -->
+      <a href="/auth/logout" class="nav-exit archival-btn btn-sm btn-ghost !w-auto"><%= tt('nav.logout', 'Exit Journey') %></a>
+    <% } %>
+  </div>
+</nav>

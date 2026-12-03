@@ -1,0 +1,15 @@
+<div class="card archival-card">
+  <div class="card-body p-10 text-center">
+    <h1 class="jw-page-title mb-6">
+      <%= t('errors.404_title') %>
+    </h1>
+    <p class="archival-text mb-8">
+      <%= t('errors.404_message') %>
+    </p>
+    <div class="auth-actions">
+      <a href="<%= localUrl('/auth/dashboard') %>" class="btn archival-btn">
+        <%= t('errors.return_to_dashboard') %>
+      </a>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="<%= typeof language !== 'undefined' ? language : 'en' %>" data-theme="journeyways">
+<head>
+  <%- include('../partials/head', { title: tt('admin.title', 'System Oversight') + ' | JOURNEYWAYS' }) %>
+</head>
+<body class="min-h-screen flex flex-col">
+  <%- include('../partials/navbar') %>
+  <main class="flex-1 w-full max-w-6xl mx-auto px-4 py-10 bg-[var(--bg-primary)]">
+    <article class="w-full max-w-full p-8 rounded-lg border border-[var(--border-color)] bg-[var(--bg-primary)]">
+      <nav class="tabs tabs-lifted oversight-tabs flex justify-start gap-2 mb-6" role="tablist" aria-label="<%= tt('admin.oversight_tabs', 'Oversight sections') %>">
+        <a href="dashboard" role="tab" class="tab tab-bordered text-sm font-semibold text-white/70 bg-stone-800/40 hover:text-white hover:bg-stone-700/50 transition-colors"><%= tt('admin.tab_players', 'Players') %></a>
+        <a href="rooms" role="tab" aria-current="page" class="tab tab-bordered text-sm font-semibold tab-active bg-stone-100 text-stone-900"><%= tt('admin.tabs.journeys', tt('admin.tab_journeys', 'Journeys')) %></a>
+        <a href="pending-deletions" role="tab" class="tab tab-bordered text-sm font-semibold text-white/70 bg-stone-800/40 hover:text-white hover:bg-stone-700/50 transition-colors"><%= tt('admin.tab_pending_deletions', 'Pending Deletions') %></a>
+        <a href="system" role="tab" class="tab tab-bordered text-sm font-semibold text-white/70 bg-stone-800/40 hover:text-white hover:bg-stone-700/50 transition-colors"><%= tt('admin.tabs.system', tt('admin.tab_system', 'System')) %></a>
+      </nav>
+
+      <% if (typeof flashSuccess !== 'undefined' && flashSuccess) { %>
+        <div class="alert alert-success mb-4 text-sm"><%= flashSuccess %></div>
+      <% } %>
+      <% if (typeof flashError !== 'undefined' && flashError) { %>
+        <div class="alert alert-error mb-4 text-sm"><%= flashError %></div>
+      <% } %>
+
+      <div class="overflow-x-auto text-[var(--text-primary)]">
+        <table class="table w-full border-collapse bg-[var(--bg-primary)] text-[var(--text-primary)]">
+          <thead class="bg-[var(--card-bg)]">
+            <tr class="border-b border-[var(--border-color)]">
+              <th class="text-left py-3 px-3 !text-[var(--accent)] font-bold"><%= tt('admin.rooms_espacio', 'Espacio') %></th>
+              <th class="text-left py-3 px-3 !text-[var(--accent)] font-bold"><%= tt('admin.rooms_autore', 'Autore') %></th>
+              <th class="text-left py-3 px-3 !text-[var(--accent)] font-bold"><%= tt('admin.rooms_participantes', 'Participantes') %></th>
+              <th class="text-left py-3 px-3 !text-[var(--accent)] font-bold"><%= tt('admin.rooms_actividad', 'Actividad') %></th>
+              <th class="text-left py-3 px-3 !text-[var(--accent)] font-bold"><%= tt('admin.rooms_privacidad', 'Privacidad') %></th>
+              <th class="text-left py-3 px-3 !text-[var(--accent)] font-bold"><%= tt('admin.rooms_creacion', 'Creación') %></th>
+              <th class="text-left py-3 px-3 !text-[var(--accent)] font-bold"><%= tt('admin.acciones', 'Acciones') %></th>
+            </tr>
+          </thead>
+          <tbody class="!text-[var(--text-primary)]">
+            <% if (typeof rooms !== 'undefined' && rooms && rooms.length > 0) { %>
+              <% rooms.forEach(function(room, index) { %>
+            <tr class="border-b border-[var(--border-color)] hover:bg-black/10 transition-colors <%= index % 2 === 0 ? 'bg-black/20' : '' %>">
+              <td class="py-3 px-3">
+                <span class="font-semibold !text-[var(--text-primary)]"><%= room.room_name %></span>
+                <span class="!text-[var(--text-muted)] text-sm font-mono ml-2"><%= room.room_code %></span>
+              </td>
+              <td class="py-3 px-3 !text-[var(--text-primary)]"><%= room.author_username || '' %></td>
+              <td class="py-3 px-3 !text-[var(--text-primary)]"><%= room.participant_count %></td>
+              <td class="py-3 px-3">
+                <% 
+                  var activityTs = room.last_activity ? new Date(room.last_activity).getTime() : (room.created_at ? new Date(room.created_at).getTime() : null);
+                  var daysAgo = activityTs != null ? (Date.now() - activityTs) / (24 * 60 * 60 * 1000) : 999;
+                  var activityBadge = daysAgo < 7 ? 'badge-success' : (daysAgo < 30 ? 'badge-warning' : 'badge-error');
+                  var activityLabel = daysAgo < 7 ? (tt('admin.rooms_active', 'Active')) : (daysAgo < 30 ? (tt('admin.rooms_recent', 'Recent')) : (tt('admin.rooms_stale', 'Stale')));
+                %>
+                <span class="badge badge-sm <%= activityBadge %>"><%= activityLabel %></span>
+              </td>
+              <td class="py-3 px-3">
+                <% if (room.is_private) { %>
+                  <span class="badge badge-sm badge-ghost"><%= tt('admin.rooms_private', 'Privado') %></span>
+                <% } else { %>
+                  <span class="badge badge-sm badge-success"><%= tt('admin.rooms_public', 'Público') %></span>
+                <% } %>
+              </td>
+              <td class="py-3 px-3 !text-[var(--text-muted)]"><%= room.created_at ? new Date(room.created_at).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) : '' %></td>
+              <td class="py-3 px-3 !text-[var(--text-primary)]">
+                <a href="/play/<%= room.room_code %>" class="btn archival-btn btn-sm mr-2" target="_blank" rel="noopener"><%= tt('admin.rooms_view', 'View Details') %></a>
+                <form action="rooms/delete/<%= room.id %>" method="post" class="delete-room-form inline">
+                  <%- include('../partials/csrf') %>
+                  <button type="submit" class="btn archival-btn btn-sm border-system-red text-system-red" data-room-name="<%= (room.room_name || '').replace(/"/g, '&quot;') %>"><%= tt('admin.rooms_delete', 'Delete') %></button>
+                </form>
+              </td>
+            </tr>
+              <% }); %>
+            <% } else { %>
+            <tr class="border-b border-[var(--border-color)]">
+              <td colspan="7" class="py-6 text-center !text-[var(--text-muted)]"><%= tt('admin.rooms_empty', 'No hay espacios registrados.') %></td>
+            </tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+    </article>
+  </main>
+  <%- include('../partials/footer') %>
+  <script nonce="<%= typeof nonce !== 'undefined' ? nonce : '' %>">
+    (function () {
+      var archiveConfirmMsg = <%- JSON.stringify(tt('admin.rooms_archive_confirm', 'Archive this room? Journals and state will be removed. This cannot be undone.')) %>;
+      document.addEventListener('submit', function (e) {
+        if (e.target && e.target.classList.contains('delete-room-form')) {
+          if (!window.confirm(archiveConfirmMsg)) {
+            e.preventDefault();
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

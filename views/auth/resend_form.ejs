@@ -1,0 +1,30 @@
+<div class="card shadow-none rounded-lg archival-card">
+  <div class="card-body p-10">
+    <h1 class="jw-page-title mb-2"><%= t('login.resendVerification') %></h1>
+    <p class="text-base-content/70 text-sm mb-6 font-sans"><%= t('login.resendVerificationHelp') %></p>
+
+    <form action="/auth/resend-verification" method="post" id="resend-form" class="space-y-4">
+      <%- include('../partials/csrf') %>
+      <div class="form-control">
+        <label class="label" for="email"><span class="label-text font-sans text-base-content"><%= t('login.email') %></span></label>
+        <input type="email" id="email" name="email" required autocomplete="email" class="input archival-input font-sans w-full text-base-content placeholder:text-base-content/40" placeholder="you@example.com" />
+      </div>
+      <button type="submit" class="btn archival-btn font-sans font-bold w-full"><%= t('login.resendSubmit') %></button>
+    </form>
+
+    <p class="text-base-content/70 text-sm mt-4 font-sans">
+      <a href="/auth/login" class="link underline" style="color: #ffffff;"><%= t('nav.login') %></a>
+    </p>
+  </div>
+</div>
+<script nonce="<%= typeof nonce !== 'undefined' ? nonce : '' %>">
+(function () {
+  var emailInput = document.getElementById('email');
+  if (emailInput) {
+    emailInput.addEventListener('blur', function () {
+      var raw = (emailInput.value || '').trim().toLowerCase();
+      if (raw !== emailInput.value) emailInput.value = raw;
+    });
+  }
+})();
+</script>

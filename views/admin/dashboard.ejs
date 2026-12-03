@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="<%= typeof language !== 'undefined' ? language : 'en' %>" data-theme="journeyways">
+<head>
+  <%- include('../partials/head', { title: tt('admin.title', 'System Oversight') + ' | JOURNEYWAYS' }) %>
+</head>
+<body class="min-h-screen flex flex-col">
+  <%- include('../partials/navbar') %>
+  <main class="flex-1 w-full max-w-6xl mx-auto px-4 py-10 bg-[var(--bg-primary)]">
+    <article class="w-full max-w-full p-8 rounded-lg border border-[var(--border-color)] bg-[var(--bg-primary)]">
+      <nav class="tabs tabs-lifted oversight-tabs flex justify-start gap-2 mb-6" role="tablist" aria-label="<%= tt('admin.oversight_tabs', 'Oversight sections') %>">
+        <a href="dashboard" role="tab" aria-current="page" class="tab tab-bordered text-sm font-semibold tab-active bg-stone-100 text-stone-900"><%= tt('admin.tab_players', 'Players') %></a>
+        <a href="rooms" role="tab" class="tab tab-bordered text-sm font-semibold text-white/70 bg-stone-800/40 hover:text-white hover:bg-stone-700/50 transition-colors"><%= tt('admin.tabs.journeys', tt('admin.tab_journeys', 'Journeys')) %></a>
+        <a href="pending-deletions" role="tab" class="tab tab-bordered text-sm font-semibold text-white/70 bg-stone-800/40 hover:text-white hover:bg-stone-700/50 transition-colors"><%= tt('admin.tab_pending_deletions', 'Pending Deletions') %></a>
+        <a href="system" role="tab" class="tab tab-bordered text-sm font-semibold text-white/70 bg-stone-800/40 hover:text-white hover:bg-stone-700/50 transition-colors"><%= tt('admin.tabs.system', tt('admin.tab_system', 'System')) %></a>
+      </nav>
+
+      <% if (typeof flashSuccess !== 'undefined' && flashSuccess) { %>
+        <div class="alert alert-success mb-4 text-sm"><%= flashSuccess %></div>
+      <% } %>
+      <% if (typeof flashError !== 'undefined' && flashError) { %>
+        <div class="alert alert-error mb-4 text-sm"><%= flashError %></div>
+      <% } %>
+      <% if (typeof success !== 'undefined' && success === 'resend_verification') { %>
+        <div class="alert alert-success mb-4 text-sm"><%= tt('admin.verify_sent', 'Verification email sent.') %></div>
+      <% } %>
+      <% if (typeof error !== 'undefined' && error === 'resend_already_verified') { %>
+        <div class="alert alert-warning mb-4 text-sm"><%= tt('admin.resend_error_already_verified', 'That account is already verified.') %></div>
+      <% } %>
+      <% if (typeof error !== 'undefined' && error === 'resend_failed') { %>
+        <div class="alert alert-error mb-4 text-sm"><%= tt('admin.resend_error_failed', 'Could not send verification email.') %></div>
+      <% } %>
+
+      <div class="flex flex-wrap items-center gap-2 mb-4">
+        <details class="inline-block">
+          <summary class="btn archival-btn btn-sm cursor-pointer list-none">
+            <%= tt('admin.create_player', 'Create Player') %>
+          </summary>
+          <form action="create-player" method="post" class="mt-3 p-4 rounded-lg border border-[var(--border-color)] bg-[var(--card-bg)] grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl">
+            <%- include('../partials/csrf') %>
+            <label class="form-control">
+              <span class="label-text text-xs uppercase tracking-wider !text-[var(--accent)] mb-1"><%= tt('admin.create_player_username', 'Username') %></span>
+              <input type="text" name="username" required minlength="2" maxlength="50" autocomplete="off" class="input input-bordered input-sm bg-[var(--bg-primary)] !text-[var(--text-primary)] border-[var(--border-color)]" />
+            </label>
+            <label class="form-control">
+              <span class="label-text text-xs uppercase tracking-wider !text-[var(--accent)] mb-1"><%= tt('admin.create_player_email', 'Email') %></span>
+              <input type="email" name="email" required autocomplete="off" class="input input-bordered input-sm bg-[var(--bg-primary)] !text-[var(--text-primary)] border-[var(--border-color)]" />
+            </label>
+            <label class="form-control sm:col-span-2">
+              <span class="label-text text-xs uppercase tracking-wider !text-[var(--accent)] mb-1"><%= tt('admin.create_player_password', 'Password') %></span>
+              <input type="password" name="password" required minlength="10" autocomplete="new-password" class="input input-bordered input-sm bg-[var(--bg-primary)] !text-[var(--text-primary)] border-[var(--border-color)]" />
+              <span class="text-xs !text-[var(--text-muted)] mt-1"><%= tt('admin.create_player_password_hint', '10+ chars, with uppercase, lowercase, digit, and symbol.') %></span>
+            </label>
+            <div class="sm:col-span-2 flex justify-end">
+              <button type="submit" class="btn archival-btn btn-sm"><%= tt('admin.create_player_submit', 'Create') %></button>
+            </div>
+          </form>
+        </details>
+
+        <form action="purge-unverified" method="post" class="purge-unverified-form inline-block">
+          <%- include('../partials/csrf') %>
+          <button type="submit" class="btn archival-btn btn-sm border-system-red text-system-red">
+            <%= tt('admin.purge_unverified', 'Purge Unverified') %>
+          </button>
+        </form>
+      </div>
+
+      <div class="overflow-x-auto text-[var(--text-primary)]">
+        <table class="table w-full border-collapse bg-[var(--bg-primary)] text-[var(--text-primary)]">
+          <thead class="bg-[var(--card-bg)]">
+            <tr class="border-b border-[var(--border-color)]">
+              <th class="text-left py-3 px-3 !text-[var(--accent)] font-bold"><%= tt('admin.jugadore', 'Jugadore') %></th>
+              <th class="text-left py-3 px-3 !text-[var(--accent)] font-bold"><%= tt('admin.access_level', 'Access Level') %></th>
+              <th class="text-left py-3 px-3 !text-[var(--accent)] font-bold"><%= tt('admin.status', 'Status') %></th>
+              <th class="text-left py-3 px-3 !text-[var(--accent)] font-bold"><%= tt('admin.registration_date', 'Registration Date') %></th>
+              <th class="text-left py-3 px-3 !text-[var(--accent)] font-bold"><%= tt('admin.ultima_conexion', 'Última Conexión') %></th>
+              <th class="text-left py-3 px-3 !text-[var(--accent)] font-bold"><%= tt('admin.acciones', 'Acciones') %></th>
+            </tr>
+          </thead>
+          <tbody class="!text-[var(--text-primary)]">
+            <% if (typeof users !== 'undefined' && users && users.length > 0) { %>
+              <% users.forEach(function(user, index) { %>
+              <% const isCurrentUser = typeof currentUserId !== 'undefined' && currentUserId != null && user.id === currentUserId; %>
+            <tr class="border-b border-[var(--border-color)] hover:bg-black/10 transition-colors <%= index % 2 === 0 ? 'bg-black/20' : '' %> <%= isCurrentUser ? 'border-l-4 border-red-700 bg-red-900/10' : '' %>">
+              <td class="py-3 px-3 !text-[var(--text-primary)]">
+                <% if (isCurrentUser) { %><span class="admin-self-tag mr-3 shadow-md"><%= tt('admin.self_tag', 'TÚ') %></span><% } %>
+                <% if (user.username || user.email) { %>
+                  <% if (user.username) { %><span class="font-semibold !text-[var(--text-primary)]"><%= user.username %></span><% } %>
+                  <% if (user.username && user.email) { %><span class="!text-[var(--text-muted)] text-sm"> · </span><% } %>
+                  <% if (user.email) { %><span class="!text-[var(--text-muted)] text-sm"><%= user.email %></span><% } %>
+                <% } else { %>
+                  <span class="!text-[var(--text-muted)]"></span>
+                <% } %>
+              </td>
+              <td class="py-3 px-3 !text-[var(--text-primary)]">
+                <span class="<%= user.role === 'admin' ? 'font-bold text-[var(--accent)]' : '!text-[var(--text-primary)]' %>"><%= tt('admin.role_' + (user.role || 'user'), user.role || 'user') %></span>
+              </td>
+              <td class="py-3 px-3 !text-[var(--text-primary)]">
+                <% if (user.is_verified) { %>
+                  <span class="font-medium text-[var(--accent)]"><%= tt('admin.verificade', 'Verificade') %></span>
+                <% } else { %>
+                  <span class="font-medium text-[var(--accent)]"><%= tt('admin.pendiente', 'Pendiente') %></span>
+                <% } %>
+              </td>
+              <td class="py-3 px-3 !text-[var(--text-muted)]"><%= user.created_at ? new Date(user.created_at).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) : '' %></td>
+              <td class="py-3 px-3 !text-[var(--text-muted)] font-mono"><%= user.last_login ? new Date(user.last_login).toLocaleString((typeof currentLang !== 'undefined' ? currentLang : (typeof language !== 'undefined' ? language : 'en')), { dateStyle: 'short', timeStyle: 'short' }) : (tt('admin.nunca', 'Never')) %></td>
+              <td class="py-3 px-3 !text-[var(--text-primary)]">
+                <form action="toggle-role/<%= user.id %>" method="post" class="inline mr-2">
+                  <%- include('../partials/csrf') %>
+                  <button type="submit" class="btn archival-btn btn-sm <%= isCurrentUser ? 'opacity-50 cursor-not-allowed' : '' %>" <%= isCurrentUser ? 'disabled title="' + (tt('admin.account_protection', 'Protección de cuenta activa')) + '"' : '' %>><%= tt('admin.change_role', 'Change Role') %></button>
+                </form>
+                <% if (!user.is_verified) { %>
+                <form action="resend-verification/<%= user.id %>" method="POST" class="inline">
+                  <%- include('../partials/csrf') %>
+                  <button type="submit" class="btn btn-xs archival-btn opacity-70 hover:opacity-100"><%= tt('admin.resend_verify', 'Reenviar Verificación') %></button>
+                </form>
+                <% } %>
+                <form action="delete/<%= user.id %>" method="post" class="delete-player-form inline">
+                  <%- include('../partials/csrf') %>
+                  <button type="submit" class="btn archival-btn btn-sm border-system-red text-system-red" data-username="<%= (user.username || '').replace(/"/g, '&quot;') %>" <%= isCurrentUser ? 'disabled' : '' %>><%= tt('admin.delete', 'Delete') %></button>
+                </form>
+              </td>
+            </tr>
+              <% }); %>
+            <% } else { %>
+            <tr class="border-b border-[var(--border-color)]">
+              <td colspan="6" class="py-6 text-center !text-[var(--text-muted)]"><%= tt('admin.no_players', 'No se han encontrado registros de jugadore.') %></td>
+            </tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+
+      <% if (typeof pagination !== 'undefined' && pagination && pagination.totalPages > 1) { %>
+        <nav class="flex items-center justify-between mt-6 text-sm" aria-label="<%= tt('admin.pagination_aria', 'Players pagination') %>">
+          <span class="!text-[var(--text-muted)]">
+            <%= tt('admin.pagination_summary', 'Page {{page}} of {{total}} ({{count}} players)')
+                  .replace('{{page}}', pagination.page)
+                  .replace('{{total}}', pagination.totalPages)
+                  .replace('{{count}}', pagination.total) %>
+          </span>
+          <div class="flex gap-2">
+            <% if (pagination.hasPrev) { %>
+              <a href="?page=<%= pagination.page - 1 %>" class="btn btn-sm archival-btn"><%= tt('admin.pagination_prev', 'Prev') %></a>
+            <% } %>
+            <% if (pagination.hasNext) { %>
+              <a href="?page=<%= pagination.page + 1 %>" class="btn btn-sm archival-btn"><%= tt('admin.pagination_next', 'Next') %></a>
+            <% } %>
+          </div>
+        </nav>
+      <% } %>
+    </article>
+  </main>
+  <%- include('../partials/footer') %>
+  <script nonce="<%= typeof nonce !== 'undefined' ? nonce : '' %>">
+    (function () {
+      // Safely escape strings using JSON.stringify to prevent quote-breaking
+      const confirmTemplate = <%- JSON.stringify(tt('admin.confirm_delete', 'Are you sure you want to delete {{username}}?')) %>;
+      const purgeConfirmMsg = <%- JSON.stringify(tt('admin.purge_confirm', 'Are you sure you want to delete all unverified users?')) %>;
+
+      document.addEventListener('submit', function (e) {
+        // Single user delete confirmation
+        if (e.target && e.target.classList.contains('delete-player-form')) {
+          const btn = e.target.querySelector('button');
+          const username = (btn && btn.getAttribute('data-username')) || 'this user';
+          const msg = confirmTemplate.replace('{{username}}', username);
+          if (!window.confirm(msg)) {
+            e.preventDefault();
+          }
+        }
+
+        // Bulk purge confirmation
+        if (e.target && e.target.classList.contains('purge-unverified-form')) {
+          if (!window.confirm(purgeConfirmMsg)) {
+            e.preventDefault();
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

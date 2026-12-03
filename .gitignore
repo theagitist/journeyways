@@ -1,0 +1,46 @@
+# Dependencies
+node_modules/
+
+# Environment and secrets (DB credentials, API keys)
+.env
+.env.local
+.env.*.local
+.env.development
+.env.production
+.env.*bak*
+
+# Logs and runtime
+logs/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# OS and editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# IDE (optional; remove if you want to share)
+.idea/
+.vscode/
+
+# Build and output (if Tailwind or other build step is added later)
+dist/
+build/
+.cache/
+
+# Optional: local MySQL dumps or backups in repo tree
+*.sql.gz
+backups/
+
+# Uploaded assets (if any are ever stored under project root)
+uploads/
+public/uploads/
+
+# Source art (seeder input) lives outside this repo, never here.
+# Only the generated, optimized variants under public/img/ belong in this repo.
+original_assets/
+../original_assets/
+source-art/

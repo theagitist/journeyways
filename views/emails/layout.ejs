@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="<%= typeof language !== 'undefined' ? language : 'en' %>">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title><%= typeof subject !== 'undefined' ? subject : 'JOURNEYWAYS' %></title>
+  <!-- Inline styles for email clients that block external CSS -->
+  <style type="text/css">
+    body { margin: 0; padding: 0; -webkit-text-size-adjust: 100%; }
+    table { border-collapse: collapse; mso-table-lspace: 0; mso-table-rspace: 0; }
+    img { border: 0; height: auto; line-height: 100%; outline: none; text-decoration: none; }
+    .wrapper { width: 100%; background-color: #111827; }
+    .container { max-width: 600px; margin: 0 auto; padding: 24px 16px; }
+    .card { background-color: #1f2937; border-radius: 8px; padding: 32px; border: 1px solid rgba(255, 255, 255, 0.1); }
+    .text-primary { color: #ffffff; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .text-muted { color: rgba(255, 255, 255, 0.7); font-size: 14px; line-height: 1.5; }
+    .accent { color: #fbbf24; }
+    .btn { display: inline-block; padding: 12px 24px; background-color: #fbbf24; color: #111827; text-decoration: none; font-weight: 700; border-radius: 6px; font-size: 16px; }
+    .footer { margin-top: 32px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 12px; color: rgba(255, 255, 255, 0.6); }
+  </style>
+</head>
+<body class="wrapper" style="margin: 0; padding: 0; background-color: #111827;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color: #111827;">
+    <tr>
+      <td align="center" style="padding: 24px 16px;">
+        <table role="presentation" class="container" width="100%" cellspacing="0" cellpadding="0" style="max-width: 600px;">
+          <tr>
+            <td class="card" style="background-color: #1f2937; border-radius: 8px; padding: 32px;">
+              <%- typeof body !== 'undefined' ? body : '' %>
+              <div class="footer text-muted" style="margin-top: 32px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 12px; color: rgba(255, 255, 255, 0.6);">
+                <%= tt('email.footer_info', 'JOURNEYWAYS. Research & collaborative play. This message was sent to you because of your account.') %>
+              </div>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

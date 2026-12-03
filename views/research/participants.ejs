@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="<%= language || 'en' %>" data-theme="journeyways">
+<head>
+  <%- include('../partials/head', { title: (t('research.participants_title') || 'Research participants') + ' | JOURNEYWAYS' }) %>
+</head>
+<body class="min-h-screen flex flex-col">
+  <%- include('../partials/navbar') %>
+  <div class="hero flex-1 min-h-[calc(100vh-4rem)]">
+    <div class="w-full max-w-4xl mx-auto px-4 py-10 flex flex-col gap-8">
+      <div class="flex items-center justify-between gap-3 flex-wrap">
+        <div>
+          <h1 class="jw-page-title text-2xl"><%= t('research.participants_title') %></h1>
+          <p class="text-[#ffffff]/50 font-sans text-sm mt-1"><%= room.room_name %> · <span class="font-mono uppercase"><%= room.room_code %></span></p>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <a href="/research/<%= room.room_code %>/demographics" class="btn btn-ghost btn-sm font-sans text-[#fbbf24]"><%= t('research.demographics_config_title') %></a>
+          <a href="/play/<%= room.room_code %>" class="btn btn-ghost btn-sm font-sans text-[#ffffff]/70"><%= tt('nav.back_to_room', 'Back to room') %></a>
+        </div>
+      </div>
+
+      <% if (typeof success !== 'undefined' && success) { %>
+        <div class="alert alert-success text-sm"><%= t('research.success_' + success) || success %></div>
+      <% } %>
+
+      <div class="archival-card w-full p-6">
+        <% if (members && members.length) { %>
+          <ul class="flex flex-col">
+            <% members.forEach(function (m, index) { %>
+              <li class="border-b border-[#ffffff]/10 last:border-0 py-4 flex items-center justify-between gap-3 <%= index === 0 ? 'pt-0' : '' %> <%= index === members.length - 1 ? 'pb-0' : '' %>">
+                <div class="min-w-0 flex-1 flex items-center gap-2 flex-wrap">
+                  <span class="font-sans font-semibold text-[#ffffff] truncate"><%= m.username %></span>
+                  <% if (m.isCreator) { %><span class="inline-flex items-center rounded-full border border-[#fbbf24]/50 text-[#fbbf24] text-[10px] uppercase tracking-[0.15em] px-2 py-0.5"><%= t('room.tag_creator') %></span><% } %>
+                  <% if (m.roomRole === 'researcher' && !m.isCreator) { %><span class="inline-flex items-center rounded-full border border-[#fbbf24]/50 text-[#fbbf24] text-[10px] uppercase tracking-[0.15em] px-2 py-0.5"><%= t('room.tag_researcher') %></span><% } %>
+                  <% if (m.isAdmin) { %><span class="inline-flex items-center rounded-full border border-[#ffffff]/30 text-[#ffffff]/70 text-[10px] uppercase tracking-[0.15em] px-2 py-0.5"><%= t('room.tag_admin') %></span><% } %>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <a href="/research/<%= room.room_code %>/participants/<%= m.userId %>" class="btn archival-btn btn-sm"><%= t('research.read_journal') %></a>
+                  <% if (!m.isCreator) { %>
+                    <% if (m.roomRole === 'researcher') { %>
+                      <form action="/research/<%= room.room_code %>/revoke/<%= m.userId %>" method="post" class="inline">
+                        <%- include('../partials/csrf') %>
+                        <button type="submit" class="btn btn-ghost btn-sm text-[#ffffff]/60"><%= t('room.tag_revoke') %></button>
+                      </form>
+                    <% } else { %>
+                      <form action="/research/<%= room.room_code %>/grant/<%= m.userId %>" method="post" class="inline">
+                        <%- include('../partials/csrf') %>
+                        <button type="submit" class="btn btn-ghost btn-sm text-[#fbbf24]"><%= t('room.tag_grant') %></button>
+                      </form>
+                    <% } %>
+                  <% } %>
+                </div>
+              </li>
+            <% }); %>
+          </ul>
+        <% } else { %>
+          <div class="text-center py-8 text-[#ffffff]/30 italic"><%= t('research.no_participants') %></div>
+        <% } %>
+      </div>
+    </div>
+  </div>
+  <%- include('../partials/footer') %>
+</body>
+</html>

@@ -1,0 +1,1332 @@
+{
+  "cards": {
+    "encounter_01": {
+      "title": "Vent",
+      "content": "Une rafale de vent disperse vos pensées. Les rassemblez-vous ? Comment ? En quoi sont-elles différentes à présent ?"
+    },
+    "encounter_02": {
+      "title": "Miroir",
+      "content": "En passant, vous entendez un miroir se fissurer. Quel genre de miroir ? Quel reflet subsiste ? Est-ce même un reflet ?"
+    },
+    "encounter_03": {
+      "title": "Carte",
+      "content": "Vous recevez une carte sans indications. Que faites-vous ?"
+    },
+    "encounter_04": {
+      "title": "Souvenir",
+      "content": "Vous oubliez votre nom, mais vous vous rappelez une chose oubliée. Laquelle ? Recevez-vous un nouveau nom ?"
+    },
+    "encounter_05": {
+      "title": "Scintillement",
+      "content": "Vous voyez quelque chose scintiller. Où est-ce ? Le cherchez-vous ? Passez-vous votre chemin ? Qu'est-ce que c'est ?"
+    },
+    "encounter_06": {
+      "title": "Voix",
+      "content": "Votre voix change en ce lieu. Comment change-t-elle ? Comment sonne-t-elle ? Redevient-elle comme avant ?"
+    },
+    "encounter_07": {
+      "title": "Ce que vous laissez",
+      "content": "Vous laissez quelque chose derrière vous. Quoi ? Où le laissez-vous ? Pourquoi ?"
+    },
+    "encounter_08": {
+      "title": "Mémoire",
+      "content": "Un souvenir pousse à l'état sauvage en ce lieu. Que devient-il ?"
+    },
+    "encounter_09": {
+      "title": "Contour",
+      "content": "Ce lieu remodèle votre contour. Comment ?"
+    },
+    "encounter_10": {
+      "title": "Vêtement",
+      "content": "Vous trouvez un vêtement. Lequel ? Le prenez-vous ou le laissez-vous ? Le portez-vous ?"
+    },
+    "encounter_11": {
+      "title": "Pas",
+      "content": "Le sol répond à vos pas. Comment ?"
+    },
+    "encounter_12": {
+      "title": "Explications",
+      "content": "Vous n'avez plus à vous justifier. Qu'est-ce qui change ?"
+    },
+    "encounter_13": {
+      "title": "Contradiction",
+      "content": "Vous entrez dans une contradiction. Laquelle ? Comment y réagissez-vous ?"
+    },
+    "encounter_14": {
+      "title": "Nuage",
+      "content": "Vous devenez un nuage changeant. Qu'est-ce que ça fait ? Qu'est-ce qui change ? Qu'est-ce qui reste pareil ?"
+    },
+    "encounter_15": {
+      "title": "Attentes",
+      "content": "Vous devenez une version de vous-même que les autres attendent. Qu'est-ce qui change ? Qu'est-ce qui reste pareil ? Gardez-vous cette forme ?"
+    },
+    "encounter_16": {
+      "title": "Quelqu'un d'autre",
+      "content": "On vous prend pour quelqu'un d'autre. Qui ? Comment réagissez-vous ? Êtes-vous encore vous, ou cette autre personne ?"
+    },
+    "encounter_17": {
+      "title": "Performance",
+      "content": "Votre identité devient une performance. Qu'est-ce qui change ? Qu'est-ce qui reste pareil ? En quoi est-ce une performance ? Cela redevient-il comme avant ?"
+    },
+    "encounter_18": {
+      "title": "Costume",
+      "content": "Vous trouvez un costume. Lequel ? Le portez-vous ? Le gardez-vous ou le laissez-vous ?"
+    },
+    "encounter_19": {
+      "title": "Invisible",
+      "content": "Vous devenez invisible un court instant. Que faites-vous ? Que se passe-t-il ? Quand redevenez-vous visible ? Pourquoi ?"
+    },
+    "encounter_20": {
+      "title": "Reflet caché",
+      "content": "Vous trouvez un miroir qui reflète ce que les autres ne voient pas. Que voyez-vous en vous ?"
+    },
+    "encounter_21": {
+      "title": "Fredonnement",
+      "content": "Vous entendez une voix fredonner une chanson. La connaissez-vous ? Comment sonne-t-elle ? Quel genre de voix ? Que vous fait-elle ressentir ?"
+    },
+    "encounter_22": {
+      "title": "Boîte",
+      "content": "Vous trouvez une boîte étiquetée « Pas encore ». L'ouvrez-vous ? Qu'y a-t-il dedans ? L'emportez-vous ou la laissez-vous ?"
+    },
+    "encounter_23": {
+      "title": "Métamorphe",
+      "content": "Vous rencontrez un être métamorphe. Que vous montre-t-il ?"
+    },
+    "encounter_24": {
+      "title": "Ombre",
+      "content": "Vous rencontrez l'ombre d'une autre personne joueuse. Qu'échangez-vous avec elle ?"
+    },
+    "encounter_25": {
+      "title": "Compagnon",
+      "content": "Un animal marche à vos côtés. Quel animal ? Que sait-il de vous ? Pourquoi marche-t-il avec vous ?"
+    },
+    "encounter_26": {
+      "title": "Écho",
+      "content": "Vous parlez avec un écho de vous-même. Que dit-il ?"
+    },
+    "encounter_27": {
+      "title": "Main",
+      "content": "Une main cherche la vôtre. La prenez-vous ? À qui est-elle ? La lâchez-vous ?"
+    },
+    "encounter_28": {
+      "title": "Enfance",
+      "content": "Vous rencontrez l'enfant que vous étiez. Que demande-t-il ? Que lui dites-vous ? Que sait-il déjà ?"
+    },
+    "encounter_29": {
+      "title": "Adieu",
+      "content": "Vous dites adieu à une version de vous. Qui était-elle ? Que gardez-vous ? Que laissez-vous partir ?"
+    },
+    "encounter_30": {
+      "title": "Musique",
+      "content": "L'air se remplit de musique et tout le monde bouge. Vous joignez-vous ? Comment votre corps bouge-t-il ?"
+    },
+    "encounter_31": {
+      "title": "Question en suspens",
+      "content": "Une question peut rester avec vous. Si vous gardez cette carte, vous pourrez y répondre la prochaine fois que vous piocherez une carte bleue."
+    },
+    "encounter_32": {
+      "title": "Vérité lente",
+      "content": "Vous pouvez piocher une carte bleue et la garder près de vous, sans la lire. Quand la prochaine carte noire sera piochée, vous pourrez la lire et écrire ce qu’elle signifie maintenant."
+    },
+    "encounter_33": {
+      "title": "Inachevé",
+      "content": "Vous pouvez écrire votre entrée mais la laisser ouverte, sans fin. Si vous gardez cette carte, terminez-la quand la prochaine carte noire sera piochée."
+    },
+    "encounter_34": {
+      "title": "Appel",
+      "content": "Quelque chose au bord du monde vous appelle. Vous pouvez le dessiner : sur une note adhésive, créez une nouvelle tuile pour ce que vous imaginez là-bas, et placez-la au bord de la carte. Vous pourrez vous diriger vers elle au prochain tour."
+    },
+    "movement_01": {
+      "title": "Nouveau terrain",
+      "content": "Piochez une nouvelle tuile de carte. Placez-la. Rendez-vous-y."
+    },
+    "movement_02": {
+      "title": "Partager",
+      "content": "Rendez-vous sur une tuile où se trouve une autre personne joueuse."
+    },
+    "movement_03": {
+      "title": "Retour",
+      "content": "Vous pouvez retourner sur une tuile qui compte encore pour vous. Si vous le faites, dites pourquoi vous revenez."
+    },
+    "movement_04": {
+      "title": "Racine",
+      "content": "Vous pouvez rester où vous êtes ce tour-ci, si vous le souhaitez. Nommez ce qui vous retient ici."
+    },
+    "movement_05": {
+      "title": "Bord",
+      "content": "Vous pouvez vous déplacer vers une tuile au bord extérieur de la carte, là où la grille s’ouvre au-delà. Pourquoi ce bord, et pas les autres ?"
+    },
+    "movement_06": {
+      "title": "Retour au foyer",
+      "content": "Retournez à la première tuile. Qui d’autre est ici ?"
+    },
+    "movement_07": {
+      "title": "Se séparer",
+      "content": "Vous pouvez vous éloigner d’au moins une tuile de chaque autre personne joueuse."
+    },
+    "movement_08": {
+      "title": "Bond",
+      "content": "Vous pouvez vous déplacer de deux tuiles en ligne droite, d’un seul coup."
+    },
+    "movement_09": {
+      "title": "Élan",
+      "content": "Gardez cette carte. Pendant vos deux prochains tours, vous vous déplacez dans la même direction."
+    },
+    "movement_10": {
+      "title": "Errance",
+      "content": "Gardez cette carte. Jusqu’à votre prochaine carte noire, vous pouvez éviter les tuiles que vous avez déjà visitées."
+    },
+    "movement_11": {
+      "title": "Attraction",
+      "content": "Choisissez une tuile et gardez cette carte. À chaque tour, vous pouvez vous déplacer d’une tuile de plus vers elle. Quand vous y arrivez, dites pourquoi elle vous appelait."
+    },
+    "movement_12": {
+      "title": "Accélération",
+      "content": "Gardez cette carte jusqu’à la fin de la partie. À chaque tour, vous pouvez vous déplacer d’une tuile de plus pour chaque carte noire mise de côté."
+    },
+    "reflection_01": {
+      "title": "",
+      "content": "Personne ne nous a imaginées. Nous voulons vivre comme des arbres, des sycomores flamboyant dans l'air sulfureux, mouchetés de cicatrices, bourgeonnant encore avec exubérance, notre passion animale enracinée dans la ville."
+    },
+    "reflection_02": {
+      "title": "",
+      "content": "Si j'attends que quelqu'un d'autre valide mon existence, c'est que je me fais tort à moi-même."
+    },
+    "reflection_03": {
+      "title": "",
+      "content": "Je suis fier d'avoir trouvé le courage de porter le premier coup à l'hydre du mépris public."
+    },
+    "reflection_04": {
+      "title": "",
+      "content": "Il n'y aura pas de jour magique où nous nous réveillerons et où il sera enfin permis de nous exprimer en public. Ce jour, nous le créons en agissant en public jusqu'à ce que ce soit tout simplement ainsi."
+    },
+    "reflection_05": {
+      "title": "",
+      "content": "Quand j'étais dans l'armée, on m'a donné une médaille pour avoir tué deux hommes, et une radiation pour en avoir aimé un."
+    },
+    "reflection_06": {
+      "title": "",
+      "content": "Je veux m'assurer que toute personne jeune, ou n'importe qui en fait qui m'admire, qui entrevoit qui je suis en tant que personne, ne voie aucune honte, voie de la fierté, et voie que je n'ai absolument aucune gêne à être la personne que je suis."
+    },
+    "reflection_07": {
+      "title": "",
+      "content": "Je ne pouvais pas, en conscience, continuer en reniant une part de mon identité pour me conformer à un système et à une structure qui ne font pas de place aux gens comme moi."
+    },
+    "reflection_08": {
+      "title": "",
+      "content": "Racontez vos histoires, racontez nos histoires, ne laissez jamais quelqu'un d'autre vous prendre votre voix et raconter cette histoire avec ses mots et sa version. Il n'y a pas encore de place pour nous à la table du pouvoir."
+    },
+    "reflection_09": {
+      "title": "",
+      "content": "Sans identité visible, nous n'avons ni communauté, ni réseau de soutien, ni mouvement. Nous rendre visibles est un acte politique ; nous rendre visibles est un processus continu."
+    },
+    "reflection_10": {
+      "title": "",
+      "content": "On ne saurait jamais sous-estimer le pouvoir de la visibilité."
+    },
+    "reflection_11": {
+      "title": "",
+      "content": "Ce qui me plaisait dans l'arc-en-ciel, c'est qu'il nous contient toutes et tous. Ce sont toutes les couleurs. Il représente tous les genres. Il représente toutes les races. C'est l'arc-en-ciel de l'humanité."
+    },
+    "reflection_12": {
+      "title": "",
+      "content": "L'ouverture ne désarmera peut-être pas complètement les préjugés, mais c'est un bon début."
+    },
+    "reflection_13": {
+      "title": "",
+      "content": "Quand je refuse de me faire plus petite pour satisfaire les exigences de respectabilité, […] je rêve de liberté. J'élargis le pouvoir de mon indiscipline et de mon refus de me plier à une normativité violente et oppressive."
+    },
+    "reflection_14": {
+      "title": "",
+      "content": "Chaque jour où nous choisissons de nous aimer nous-mêmes et les un·es les autres est un acte de guerre radical contre celles et ceux qui préféreraient nous voir mortes plutôt qu'heureuses."
+    },
+    "reflection_15": {
+      "title": "",
+      "content": "Plus je me tiens tout près de moi-même et j'embrasse pleinement qui je suis, plus je rêve, plus mon cœur grandit et plus je m'épanouis."
+    },
+    "reflection_16": {
+      "title": "",
+      "content": "Je veux que les gens tombent amoureux d'eux-mêmes et soient vraiment fiers et pleins de joie pour l'espace qu'ils occupent. Et si quelqu'un d'autre apprécie l'espace que vous occupez, c'est la cerise sur le gâteau."
+    },
+    "reflection_17": {
+      "title": "",
+      "content": "Trop tard, trop tard, votre amour m'a donné la vie. Me voici, la créature que vous avez faite par votre amour ; par votre passion vous avez créé ce que je suis. Qui êtes-vous pour me refuser le droit d'aimer ? Sans vous, je n'aurais jamais connu l'existence."
+    },
+    "reflection_18": {
+      "title": "",
+      "content": "Dansez jusqu'à ce que vos os s'entrechoquent. Quel trésor vous êtes. Quel chanceux sac d'étoiles."
+    },
+    "reflection_19": {
+      "title": "",
+      "content": "Ce que je sais le mieux de leur haine, c'est qu'elle ne peut pas me chasser l'amour à coups de poing."
+    },
+    "reflection_20": {
+      "title": "",
+      "content": "Mon cœur sait qui je suis et qui je deviendrai !"
+    },
+    "reflection_21": {
+      "title": "",
+      "content": "Vous devez aller là où bat votre sang. Si vous ne vivez pas la seule vie que vous avez, vous ne vivrez pas une autre vie : vous ne vivrez aucune vie du tout."
+    },
+    "reflection_22": {
+      "title": "",
+      "content": "Ah, l'amour est amer et doux, mais lequel est le plus doux, la douceur ou l'amertume ? Nul ne l'a dit."
+    },
+    "reflection_23": {
+      "title": "",
+      "content": "Mon existence occupe une place particulière en ce monde. Il n'y a qu'un seul moi."
+    },
+    "reflection_24": {
+      "title": "",
+      "content": "J'adore ça. Je me sens plus heureuse et plus en paix avec ce que je suis et qui je suis, et moins… quel est le mot ? Envieuse. Plus je vieillis, plus j'embrasse qui je suis."
+    },
+    "reflection_25": {
+      "title": "",
+      "content": "Même s'il n'est pas encore temps pour vous de vivre à plein volume, montez le son à mi-chemin et avancez."
+    },
+    "reflection_26": {
+      "title": "",
+      "content": "Il ne peut y avoir d'amour sans justice."
+    },
+    "reflection_27": {
+      "title": "",
+      "content": "Par-dessus tout, il s'agit de laisser une trace de mon existence : j'étais là. J'avais faim. J'ai été vaincu. J'ai été heureux. J'ai été triste. J'ai aimé. J'ai eu peur. J'ai espéré."
+    },
+    "countdown_01": {
+      "title": "",
+      "content": "Les pétales tombent, et de nouveaux bourgeons éclosent."
+    },
+    "countdown_02": {
+      "title": "",
+      "content": "Un battement de cœur bascule dans le silence d'au-delà."
+    },
+    "countdown_03": {
+      "title": "",
+      "content": "Des étoiles s'éteignent tandis que d'autres se lèvent."
+    },
+    "countdown_04": {
+      "title": "",
+      "content": "Les pas s'effacent dans le sable."
+    },
+    "countdown_05": {
+      "title": "",
+      "content": "Le changement chevauche le dos du temps."
+    },
+    "countdown_06": {
+      "title": "",
+      "content": "Chaque souffle apporte un nouvel instant."
+    },
+    "countdown_07": {
+      "title": "",
+      "content": "Le voyage continue."
+    },
+    "countdown_08": {
+      "title": "",
+      "content": "L'écho s'estompe mais ne meurt jamais."
+    },
+    "countdown_09": {
+      "title": "",
+      "content": "Le présent n'est qu'un pont vers ce qui vient."
+    },
+    "countdown_10": {
+      "title": "",
+      "content": "Nous sommes toujours en train d'arriver, jamais arrivés."
+    },
+    "countdown_11": {
+      "title": "",
+      "content": "La roue tourne, que nous le voyions ou non."
+    },
+    "countdown_12": {
+      "title": "",
+      "content": "Les étoiles clignent, et le monde est différent."
+    },
+    "group_01": {
+      "title": "Côte à côte",
+      "content": "Vous pouvez vous déplacer sur la tuile de la personne joueuse la plus proche. Si vous le faites, chacune partage une partie clé de son histoire. Comment se répondent-elles ?"
+    },
+    "group_02": {
+      "title": "Communion",
+      "content": "Chacune partage un élément clé de son histoire. Chaque personne réfléchit à ce que ceux des autres signifient pour la sienne. En quoi diffèrent-ils ? En quoi se ressemblent-ils ?"
+    },
+    "group_03": {
+      "title": "Regroupement",
+      "content": "Piochez une nouvelle tuile de carte. Tout le monde s’y rend. Piochez une carte rouge. Ensemble, écrivez ce qui se passe."
+    },
+    "group_04": {
+      "title": "Témoin",
+      "content": "Vous pouvez choisir une personne joueuse pour raconter un moment de son voyage. Les autres écoutent, puis chacune offre un mot."
+    },
+    "group_05": {
+      "title": "Abri",
+      "content": "Vous pouvez nommer quelque chose que vous craignez. Si vous le faites, les autres personnes joueuses offrent, une par une, quelque chose qui aide."
+    },
+    "group_06": {
+      "title": "Traduire",
+      "content": "Vous pouvez demander à une personne joueuse de vous raconter un moment de son voyage, puis le lui redire tel que vous l’avez compris. En quoi les deux récits diffèrent-ils ? En quoi se ressemblent-ils ?"
+    },
+    "group_07": {
+      "title": "Porter",
+      "content": "Vous pouvez nommer quelque chose vers quoi vous avancez. Choisissez une personne joueuse pour le redire avec ses propres mots."
+    },
+    "group_08": {
+      "title": "Demander",
+      "content": "La personne joueuse en face de vous peut vous poser une question sur votre histoire. Vous pouvez répondre, ou refuser et dire pourquoi."
+    },
+    "group_09": {
+      "title": "Bifurcation",
+      "content": "Vous pouvez nommer une façon dont votre voyage diffère de celui de la personne à côté de vous. Aucune de vous deux n’a à changer de cap."
+    },
+    "group_10": {
+      "title": "Offrir",
+      "content": "Vous pouvez offrir une partie de votre histoire au voyage d’une autre personne joueuse. Veut-elle la garder ? Si oui, elle est désormais aussi la sienne."
+    },
+    "group_11": {
+      "title": "Échanger un tournant",
+      "content": "Avec la personne à votre gauche, vous pouvez échanger un tournant de vos histoires. Comment celui que vous avez emprunté change-t-il la vôtre ?"
+    },
+    "group_12": {
+      "title": "Voyager ensemble",
+      "content": "Choisissez une personne joueuse. Si elle accepte, pendant vos deux prochains tours, vous pouvez vous déplacer comme une seule : à chaque tour, vous convenez d’une même tuile et vous y allez ensemble."
+    },
+    "group_13": {
+      "title": "Retrouvailles",
+      "content": "Vous pouvez piocher une nouvelle tuile et y aller. Toute personne joueuse qui le souhaite peut vous accompagner et dire pourquoi elle est venue."
+    },
+    "group_14": {
+      "title": "Croisement",
+      "content": "Si une autre personne joueuse est sur une tuile voisine de la vôtre, vous pouvez vous arrêter ensemble et nommer ce que vos deux voyages ont en commun. Si personne n’est à côté de vous, les deux personnes les plus proches le peuvent."
+    },
+    "group_15": {
+      "title": "Rencontre partagée",
+      "content": "En groupe, vous pouvez piocher une carte rouge. Chaque personne joueuse peut écrire sa propre entrée, puis lire une ligne à voix haute."
+    },
+    "group_16": {
+      "title": "Crépuscule",
+      "content": "Gardez cette carte. Quand la prochaine carte noire sera piochée, tout le monde peut s’arrêter, et chaque personne joueuse nomme une chose qui a changé."
+    }
+  },
+  "nav": {
+    "home": "Accueil",
+    "status": "État",
+    "login": "Connexion",
+    "register": "Inscription",
+    "logout": "Quitter le journal",
+    "language": "Langue",
+    "langEn": "English",
+    "langFr": "Français",
+    "langEs": "Español",
+    "oversight": "Supervision",
+    "profile": "Mon profil",
+    "back_to_dashboard": "Retour au tableau de bord",
+    "dashboard": "Tableau de bord",
+    "exit_room": "Quitter la salle",
+    "research": "Recherche",
+    "back_to_room": "Retour à la salle",
+    "invite": "Inviter",
+    "menu": "Menu",
+    "game_settings": "Réglages de la partie",
+    "edit_black_count": "Changer le nombre de cartes Noires",
+    "reshuffle": "Rebattre"
+  },
+  "profile": {
+    "title": "Mon profil",
+    "avatar": "Photo de profil",
+    "avatar_upload": "Télécharger ou modifier",
+    "identity": "Identité",
+    "username": "Nom d'utilisateur",
+    "email": "Courriel",
+    "email_readonly": "Le courriel ne peut pas être modifié ici. Contactez le support si nécessaire.",
+    "preferences": "Préférences",
+    "high_contrast": "Contraste élevé",
+    "language": "Langue",
+    "save": "Enregistrer",
+    "updated": "Profil mis à jour.",
+    "error_username_required": "Le nom d'utilisateur est requis.",
+    "error_username_too_long": "Le nom d'utilisateur est trop long.",
+    "error_username_taken": "Ce nom d'utilisateur est déjà utilisé.",
+    "error_generic": "La mise à jour a échoué. Veuillez réessayer.",
+    "upload_btn": "Télécharger l'image",
+    "upload_success": "Photo de profil mise à jour.",
+    "upload_error": "Veuillez sélectionner une image (PNG, JPEG ou WebP, max 2 Mo).",
+    "upload_error_size": "Fichier trop volumineux (max 2 Mo).",
+    "danger_zone": "Zone sensible",
+    "danger_zone_help": "Supprimer définitivement votre compte et tous les journaux associés. Une fenêtre de grâce de 30 jours s'applique ; vous pouvez annuler pendant cette période.",
+    "danger_zone_delete": "Supprimer mon compte",
+    "danger_zone_pending": "Votre compte est planifié pour suppression.",
+    "danger_zone_pending_help": "Déconnectez-vous puis reconnectez-vous pour annuler, ou cliquez ci-dessous.",
+    "danger_zone_review": "Voir la suppression planifiée"
+  },
+  "errors": {
+    "404_title": "Vous vous êtes égaré hors de la carte",
+    "404_message": "Ce chemin n'existe pas dans nos dossiers actuels.",
+    "500_title": "Défaillance Structurelle",
+    "500_message": "Le journal a rencontré une défaillance structurelle. Nous enquêtons.",
+    "back_home": "Retourner au Porche",
+    "return_to_dashboard": "Retour au Tableau de bord",
+    "return_home": "Retour à l'accueil",
+    "not_found": "Introuvable.",
+    "not_authenticated": "Authentification requise.",
+    "forbidden": "Accès interdit.",
+    "session_required": "Session requise.",
+    "csrf_invalid": "Jeton CSRF invalide.",
+    "terms_required": "Vous devez accepter les Conditions d'utilisation et la Politique de confidentialité pour continuer.",
+    "username_required": "Le nom d'utilisateur est requis.",
+    "username_length": "Le nom d'utilisateur doit comporter de {{min}} à {{max}} caractères.",
+    "email_required": "L'e-mail est requis.",
+    "email_invalid": "Format d'e-mail invalide.",
+    "password_required": "Le mot de passe est requis.",
+    "password_weak": "Le mot de passe ne satisfait pas aux exigences de sécurité.",
+    "duplicate_account": "L'e-mail ou le nom d'utilisateur sont déjà utilisés.",
+    "email_password_required": "L'e-mail et le mot de passe sont requis.",
+    "invalid_credentials": "E-mail ou mot de passe incorrect.",
+    "account_unverified": "Compte non vérifié. Consultez votre e-mail pour trouver le lien de vérification.",
+    "turnstile_required": "Vérification requise. Veuillez compléter le défi et réessayer.",
+    "turnstile_failed": "La vérification a échoué. Veuillez réessayer.",
+    "turnstile_unavailable": "La vérification n'a pas pu être effectuée. Veuillez réessayer.",
+    "room_required": "Le code de l'espace et l'authentification sont requis.",
+    "room_not_found": "Espace introuvable.",
+    "account_pending_deletion": "Le compte est en attente de suppression. Annulez la suppression planifiée pour continuer.",
+    "delete_password_wrong": "Le mot de passe ne correspond pas.",
+    "delete_confirmation_wrong": "La confirmation ne correspond pas à votre nom d'utilisateur.",
+    "delete_blocked_owned_rooms": "Vous ne pouvez pas supprimer votre compte tant que vous possédez des salles dans lesquelles d'autres joueurs ont rédigé des journaux. Supprimez d'abord ces salles."
+  },
+  "landing": {
+    "tagline": "Un jeu sur le devenir",
+    "manifesto": "Pas seulement un jeu. Une exploration de soi par la narration collaborative et des choix qui comptent.",
+    "cta_start": "Commencer le voyage",
+    "cta_start_sub": "(S'inscrire)",
+    "cta_login": "Retour au chemin",
+    "cta_login_sub": "(Connexion)",
+    "pillar_narrative_title": "Aucun Rôle Fixe",
+    "pillar_narrative_desc": "Découvrez votre personnage par le jeu, et non par des archétypes prédéterminés.",
+    "pillar_plurality_title": "Récit Collaboratif",
+    "pillar_plurality_desc": "Co-créez des récits qui révèlent des vérités profondes sur l'identité.",
+    "pillar_privacy_title": "Croissance Continue",
+    "pillar_privacy_desc": "Chaque session s'appuie sur la précédente, créant un voyage évolutif.",
+    "weight_title": "Chaque choix a son poids",
+    "weight_body": "Vos décisions ne façonnent pas seulement le jeu. Elles révèlent des aspects de vous que vous ignoriez peut-être.",
+    "deck_caption": "Cinq paquets. Un seul voyage qui se déploie.",
+    "device_note": "Pour l'instant, le jeu se joue sur un ordinateur. Les tablettes et les téléphones viendront plus tard."
+  },
+  "login": {
+    "title": "Connexion",
+    "email": "Adresse e-mail",
+    "password": "Mot de passe",
+    "password_placeholder": "Votre mot de passe",
+    "submit": "Se connecter",
+    "errorInvalid": "E-mail ou mot de passe incorrect.",
+    "errorVerified": "Compte non vérifié. Consultez votre e-mail.",
+    "noAccount": "Pas encore de compte ?",
+    "verified": "Compte vérifié. Vous pouvez maintenant vous connecter.",
+    "registered": "Inscription terminée. Consultez votre e-mail pour vérifier votre compte.",
+    "resendVerification": "Renvoyer l'e-mail de vérification",
+    "resendVerificationHelp": "Entrez votre e-mail pour recevoir un nouveau lien de vérification.",
+    "resendSubmit": "Envoyer l'e-mail de vérification",
+    "resendSuccess": "Si un compte existe pour cet e-mail, un nouveau lien de vérification a été envoyé."
+  },
+  "auth": {
+    "forgot_password": "Mot de passe oublié ?",
+    "forgot_password_help": "Entrez votre e-mail et nous vous enverrons un lien pour réinitialiser votre mot de passe.",
+    "forgot_password_submit": "Envoyer le lien",
+    "forgot_password_sent": "Si un compte existe pour cet e-mail, un lien de réinitialisation a été envoyé.",
+    "reset_password": "Choisir un nouveau mot de passe",
+    "reset_password_help": "Choisissez un nouveau mot de passe pour votre compte. Le lien est valable une heure.",
+    "reset_password_new": "Nouveau mot de passe",
+    "reset_password_confirm": "Confirmer le nouveau mot de passe",
+    "reset_password_hint": "10+ caractères, avec majuscule, minuscule, chiffre et symbole.",
+    "reset_password_submit": "Réinitialiser le mot de passe",
+    "reset_password_success": "Mot de passe mis à jour. Vous pouvez maintenant vous connecter avec votre nouveau mot de passe.",
+    "reset_password_mismatch": "Les deux mots de passe ne correspondent pas.",
+    "reset_password_weak": "Le mot de passe ne satisfait pas aux exigences de sécurité.",
+    "registration_disabled": "L'inscription est actuellement fermée.",
+    "delete_account_title": "Supprimer mon compte",
+    "delete_account_warning": "Cette action supprimera définitivement votre compte JOURNEYWAYS. Vous disposez d'un délai de grâce de 30 jours : vous pouvez changer d'avis à tout moment avant cette date en vous connectant ou en cliquant sur le lien dans l'un des e-mails de rappel que nous vous envoyons.",
+    "delete_account_what_journals": "Vos entrées de journal privées dans toutes les salles que vous avez visitées.",
+    "delete_account_what_rooms": "Toutes les salles que vous avez créées (les salles contenant des journaux d'autres joueurs bloqueront cette action ; vous devrez d'abord supprimer ces salles vous-même).",
+    "delete_account_what_avatar": "Votre photo de profil et les informations de votre compte.",
+    "delete_account_grace_period": "Après votre confirmation, la suppression sera planifiée dans 30 jours. Vous recevrez quatre e-mails : un maintenant, un à mi-chemin, un avertissement final trois jours avant, et une confirmation lorsque ce sera fait.",
+    "delete_account_blocking_title": "Vous ne pouvez pas encore supprimer votre compte.",
+    "delete_account_blocking_help": "Vous avez créé les salles ci-dessous et d'autres joueurs y ont rédigé des entrées de journal. Une suppression en cascade détruirait silencieusement leur travail, l'action est donc bloquée. Visitez chaque salle et supprimez-la (ou retirez les autres joueurs) avant de réessayer.",
+    "delete_account_password_label": "Saisissez à nouveau votre mot de passe",
+    "delete_account_confirmation_label": "Tapez votre nom d'utilisateur ({{username}}) pour confirmer",
+    "delete_account_confirmation_hint": "Cette confirmation tapée garantit que la suppression est intentionnelle. La correspondance ne tient pas compte de la casse.",
+    "delete_account_submit": "Planifier la suppression",
+    "delete_account_already_scheduled": "Votre compte est déjà planifié pour suppression. Déconnectez-vous et reconnectez-vous pour examiner ou annuler la suppression planifiée.",
+    "delete_account_scheduled_title": "Suppression de compte planifiée",
+    "delete_account_scheduled_body": "Votre compte sera définitivement supprimé dans 30 jours, sauf annulation. Votre session a pris fin.",
+    "delete_account_scheduled_email_note": "Vous recevrez quatre e-mails au cours des 30 prochains jours : une confirmation maintenant, un rappel à mi-chemin, un avertissement final, et un avis lorsque la suppression sera terminée. Chaque rappel inclut un lien à cliquer pour annuler.",
+    "pending_deletion_title": "Compte planifié pour suppression",
+    "pending_deletion_intro": "Bonjour {{username}}. Ce compte est actuellement planifié pour suppression définitive.",
+    "pending_deletion_scheduled_label": "Suppression planifiée :",
+    "pending_deletion_help": "Si vous avez changé d'avis, annulez la suppression ci-dessous et votre session reprendra normalement. Sinon, vous pouvez vous déconnecter et laisser la suppression se faire.",
+    "pending_deletion_cancel_button": "Annuler la suppression et se connecter",
+    "pending_deletion_proceed_note": "Si vous n'annulez pas, le compte sera supprimé à la date ci-dessus et les données ne pourront pas être récupérées.",
+    "cancel_deletion_title": "Annulation de la suppression",
+    "cancel_deletion_status": "Un instant, nous annulons la suppression planifiée.",
+    "cancel_deletion_no_js": "JavaScript est requis pour annuler via ce lien. Activez JavaScript et rouvrez le lien de l'e-mail, ou connectez-vous pour annuler depuis la page de suppression en attente.",
+    "reaffirm_consent_title": "Politiques mises à jour",
+    "reaffirm_consent_intro": "Nos politiques ont été mises à jour depuis votre dernière acceptation. Veuillez consulter les versions actuelles et les accepter pour continuer.",
+    "reaffirm_consent_tos_changed": "Conditions d'utilisation mises à jour vers la version {{version}} (en vigueur le {{effective}}).",
+    "reaffirm_consent_privacy_changed": "Politique de confidentialité mise à jour vers la version {{version}} (en vigueur le {{effective}}).",
+    "reaffirm_consent_read_tos": "Consulter les Conditions d'utilisation",
+    "reaffirm_consent_read_privacy": "Consulter la Politique de confidentialité",
+    "reaffirm_consent_agree_label": "J'accepte les Conditions d'utilisation et la Politique de confidentialité actuelles.",
+    "reaffirm_consent_submit": "Accepter et continuer",
+    "reaffirm_consent_logout_hint": "Ou déconnectez-vous."
+  },
+  "verify": {
+    "stub_title": "Vérification de votre compte",
+    "stub_status": "Un instant, nous confirmons votre lien de vérification.",
+    "stub_no_js": "JavaScript est requis pour terminer la vérification. Activez JavaScript et rouvrez le lien depuis votre e-mail."
+  },
+  "register": {
+    "title": "Créer un compte",
+    "createResearcherProfile": "Créer un profil",
+    "name": "Nom",
+    "name_placeholder": "Votre nom d'affichage",
+    "username": "Nom d'utilisateur",
+    "username_placeholder": "Choisissez un nom d'affichage",
+    "confirmPassword": "Confirmer le mot de passe",
+    "confirmPassword_placeholder": "Saisissez à nouveau votre mot de passe",
+    "email": "E-mail",
+    "password": "Mot de passe",
+    "password_placeholder": "Au moins 10 caractères",
+    "passwordRequirements": "Requis : minimum 10 caractères, dont une majuscule, un chiffre et un symbole.",
+    "submit": "Créer un profil",
+    "errorGeneric": "Inscription échouée. Réessayez.",
+    "errorDuplicate": "E-mail ou nom d'utilisateur déjà utilisé.",
+    "errorVerification": "Échec de la vérification. Complétez le défi et réessayez.",
+    "errorPasswordMismatch": "Les mots de passe ne correspondent pas.",
+    "errorPasswordPolicy": "Le mot de passe ne respecte pas les exigences de sécurité.",
+    "haveAccount": "Déjà un compte ?"
+  },
+  "sessions": {
+    "title": "Planifier des séances",
+    "intro": "Planifiez les prochains moments de jeu pour ce voyage. Toute la salle voit la prochaine séance sur son tableau de bord.",
+    "time_label": "Date et heure",
+    "label_label": "Étiquette (facultatif)",
+    "label_placeholder": "p. ex. Chapitre deux",
+    "schedule": "Planifier la séance",
+    "upcoming_title": "Séances à venir",
+    "none": "Aucune séance planifiée pour l'instant.",
+    "remove": "Retirer",
+    "scheduled": "Séance planifiée.",
+    "removed": "Séance retirée.",
+    "time_invalid": "Veuillez choisir une date et une heure valides.",
+    "time_past": "Choisissez un moment dans le futur."
+  },
+  "dashboard": {
+    "title": "Tableau de bord",
+    "welcome": "Bienvenue",
+    "greeting": "Bon retour",
+    "suits_caption": "Cinq paquets. Un voyage qui se déploie.",
+    "next_session": "Prochaine séance",
+    "last_active": "Dernière activité",
+    "active_count": "{count}/{total} en ligne",
+    "schedule": "Planifier",
+    "create_title": "Commencer un nouveau voyage",
+    "create_placeholder": "Nom de la salle",
+    "create_submit": "Créer",
+    "join_title": "Rejoindre un voyage",
+    "join_placeholder": "Code de la salle (ex. JWAY-X8Z2)",
+    "join_submit": "Rejoindre",
+    "active_title": "Voyages en cours",
+    "active_empty": "Aucun voyage pour l'instant. Créez-en un ou rejoignez-en un ci-dessus.",
+    "no_active_journeys": "Aucun voyage actif pour l'instant.",
+    "online": "en ligne",
+    "you": "vous",
+    "enter": "Entrer",
+    "error_room_name_required": "Le nom de la salle est requis.",
+    "error_room_name_too_long": "Le nom de la salle est trop long.",
+    "error_room_code_required": "Le code de la salle est requis.",
+    "error_room_not_found": "Salle introuvable.",
+    "create_purpose_label": "Type de salle",
+    "create_purpose_open": "Jeu libre",
+    "create_purpose_research": "Recherche",
+    "create_purpose_help": "Les salles de jeu libre restent privées aux personnes qui s'y trouvent. Les salles de recherche versent le contenu qui y est créé, toujours anonymisé, à la recherche du projet. Ce choix se fait une seule fois, à la création de la salle, et ne peut pas être modifié ensuite.",
+    "research_tag": "Recherche",
+    "research_modal_title": "Qu'est-ce qu'une salle de recherche ?",
+    "research_modal_body": "Les voyages dans une salle de <strong class='text-[#fbbf24] font-semibold'>recherche</strong> contribuent à l'étude JOURNEYWAYS. Les personnes qui mènent la recherche dans la salle peuvent lire ce que vous créez ici (votre personnage, votre histoire et vos réflexions) ainsi que les réponses démographiques que vous choisissez de partager. Vos contributions alimentent la recherche sous forme anonymisée. La vocation d'une salle est choisie une seule fois, à sa création, et ne peut pas changer. Vous décidez de ce que vous partagez, et vous pouvez toujours voir qui mène la recherche.",
+    "research_modal_close": "J'ai compris",
+    "create_available_label": "Ouverte à partir de (facultatif)",
+    "create_available_help": "Laissez vide pour ouvrir la salle immédiatement. Les participants ne peuvent pas rejoindre avant cette date et heure (heure du serveur).",
+    "available_from": "Ouvre le {date}",
+    "error_room_not_available": "Cette salle n'est pas encore ouverte.",
+    "error_invite_invalid": "Ce lien d'invitation n'est pas valide.",
+    "error_invite_other_account": "Cette invitation concerne une autre adresse courriel. Connectez-vous avec le compte invité.",
+    "create_black_label": "Cartes de compte à rebours (Noires)",
+    "create_black_all": "toutes",
+    "create_black_help": "Combien de cartes Noires mélanger dans les piles. Laissez vide pour les inclure toutes. Vous pourrez changer ce nombre plus tard dans les Réglages de la partie.",
+    "create_end_label": "La partie se termine à la carte Noire numéro",
+    "create_end_help": "Laissez vide pour la cinquième. Le groupe peut toujours décider de continuer."
+  },
+  "room": {
+    "hasJournal": "Vous avez un journal pour cette salle.",
+    "noJournal": "Pas encore de journal.",
+    "notFound": "Salle introuvable.",
+    "lobby_welcome": "Bienvenue dans la salle. Réunissez vos compagnons et préparez-vous pour le voyage à venir.",
+    "lobby_title": "Salle d'attente",
+    "private_journal": "Mon journal",
+    "character_name": "Nom du personnage",
+    "character_name_placeholder": "Qui êtes-vous ?",
+    "origins": "Origines",
+    "origins_placeholder": "Le début de votre histoire...",
+    "character_origins": "Fiche de Personnage",
+    "origins_my_name": "Quel est mon nom ?",
+    "origins_my_name_placeholder": "Votre nom ou nom du personnage",
+    "origins_where_from": "D'où est-ce que je viens ?",
+    "origins_where_from_placeholder": "Origines, racines, terre d'origine...",
+    "origins_where_now": "Où suis-je maintenant ?",
+    "origins_where_now_placeholder": "Lieu actuel, situation, état...",
+    "origins_what_who": "Qu'est-ce que je suis, qui suis-je ?",
+    "origins_what_who_placeholder": "Identité, rôle, essence...",
+    "origins_why": "Pourquoi ?",
+    "origins_why_placeholder": "Vos raisons, motivations...",
+    "origins_goal": "Quel est mon but, qu'est-ce que je viens faire, quelle est ma nature ?",
+    "origins_goal_placeholder": "But, mission, vocation...",
+    "origins_sketchpad": "À quoi est-ce que je ressemble ?",
+    "origins_pen": "Crayon",
+    "origins_eraser": "Gomme",
+    "origins_undo": "Annuler",
+    "origins_clear": "Effacer",
+    "origins_clear_confirm_title": "Effacer le croquis ?",
+    "origins_clear_confirm_message": "Le canvas sera vidé. Cette action est irréversible.",
+    "origins_clear_confirm": "Effacer",
+    "origins_clear_cancel": "Annuler",
+    "origins_brush_size": "Taille du pinceau",
+    "character_motivation": "Motivation",
+    "character_motivation_placeholder": "Qu'est-ce qui vous amène dans ce voyage ?",
+    "save_to_booklet": "Enregistrer dans le livret",
+    "commit_to_booklet": "Consigner dans le livret",
+    "origins_done": "Terminé",
+    "journal_entries_empty": "Pas encore d’entrées. Écrivez la première ci-dessous.",
+    "journal_add_entry": "Ajouter une entrée",
+    "journal_edit": "Modifier",
+    "journal_save": "Enregistrer",
+    "journal_cancel": "Annuler",
+    "journal_delete": "Supprimer",
+    "journal_delete_confirm": "Supprimer cette entrée ? Impossible de revenir en arrière.",
+    "journal_edited": "modifiée",
+    "journal_entries_title": "Entrées",
+    "journal_saving": "Enregistrement...",
+    "journal_saved": "Enregistré",
+    "journal_save_failed": "Non synchronisé",
+    "journal_page_title": "Le voyage commence",
+    "journal_summary_label": "Votre point de départ",
+    "journal_entries_placeholder": "Les cartes narratives apparaîtront ici au fil de votre progression.",
+    "back_to_origins": "Modifier la fiche de personnage",
+    "edit": "Modifier",
+    "device_phone_title": "Mieux sur un ordinateur pour l'instant",
+    "device_phone_body": "Pour l'instant, Journeyways se joue sur un ordinateur, avec une souris ou un pavé tactile ; les tablettes et les téléphones viendront plus tard. Vous pouvez continuer sur cet appareil, mais déplacer les pièces et dessiner risque de ne pas fonctionner.",
+    "device_phone_continue": "Continuer quand même",
+    "travellers_waiting_one": "1 voyageur en attente",
+    "travellers_waiting_other": "{count} voyageurs en attente",
+    "presence_bar": "Voyageurs dans cette salle",
+    "no_one_else": "Personne d'autre ici pour le moment",
+    "toast_saved": "Votre identité a été enregistrée.",
+    "start_journey": "Commencer le voyage",
+    "open_journal": "Ouvrir le journal",
+    "sidebar_hide": "Masquer",
+    "sidebar_maximize": "Agrandir",
+    "sidebar_restore": "Restaurer",
+    "export_identity": "Exporter l'identité",
+    "validation_name_required": "Veuillez entrer votre nom avant de continuer.",
+    "research_badge": "Salle de recherche",
+    "research_consent_title": "Ceci est une salle de recherche",
+    "research_consent_body": "Avant de rejoindre la salle, lisez le formulaire de consentement ci-dessous. Pour participer, cochez les cases et tapez votre nom à la fin. Si vous préférez ne pas participer, rejoignez ou créez plutôt une salle de jeu libre.",
+    "research_consent_learn_more": "Lire notre politique de confidentialité",
+    "research_consent_agree": "Signer et rejoindre la salle",
+    "research_consent_cancel": "Annuler",
+    "research_trust_title": "Sachez qui vous rejoignez",
+    "research_trust_body": "Une chercheuse ou un chercheur de cette salle peut lire ce que vous y créez, y compris les renseignements démographiques que vous partagez. Ne rejoignez la salle que si vous connaissez et faites confiance à ses chercheurs. Sinon, ne la rejoignez pas.",
+    "research_trust_researchers": "Chercheurs de cette salle",
+    "demographics_heading": "Quelques questions facultatives",
+    "demographics_intro": "Elles aident la recherche. Vous pouvez ignorer celles que vous voulez.",
+    "demographics_choose": "Choisir une option",
+    "tag_creator": "Créateur·rice",
+    "tag_researcher": "Chercheur·euse",
+    "tag_admin": "Admin",
+    "tag_grant": "Désigner comme chercheur·euse",
+    "tag_revoke": "Retirer le rôle de chercheur·euse",
+    "research_consent_english": "L'étude se déroule en anglais ; le formulaire de consentement est donc en anglais.",
+    "research_consent_error": "Pour participer, cochez les quatre cases obligatoires et tapez votre nom.",
+    "research_consent_print": "Imprimer ou enregistrer une copie",
+    "origins_upload": "Téléverser une image",
+    "closing_title": "Fiche de personnage finale",
+    "closing_intro": "La partie est terminée. Voyez comment votre personnage a évolué : ce qui a changé, et ce qui est resté.",
+    "closing_where_now": "Où suis-je maintenant ?",
+    "closing_who_now": "Qu'est-ce que je suis, qui suis-je maintenant ?",
+    "closing_what_changed": "Qu'est-ce qui a changé ?",
+    "closing_look_now": "À quoi est-ce que je ressemble maintenant ?",
+    "closing_my_name": "Quel est mon nom ?",
+    "closing_story_title": "Quel est le titre de mon histoire ?",
+    "closing_one_word": "Quel mot reste avec moi ?",
+    "closing_one_question": "Quelle question reste avec moi ?",
+    "closing_revisit": "Quel lieu de la carte aimerais-je revisiter ?",
+    "journal_draw": "Dessiner",
+    "journal_remove_drawing": "Retirer le dessin"
+  },
+  "demographics": {
+    "prefer_not": "Je préfère ne pas répondre",
+    "age_range": {
+      "label": "Tranche d'âge",
+      "19_24": "19 à 24 ans",
+      "25_34": "25 à 34 ans",
+      "35_44": "35 à 44 ans",
+      "45_54": "45 à 54 ans",
+      "55_64": "55 à 64 ans",
+      "65_plus": "65 ans ou plus"
+    },
+    "gender_identity": {
+      "label": "Identité de genre",
+      "help": "Décrivez votre genre dans vos propres mots (facultatif)."
+    },
+    "country_region": {
+      "label": "Pays ou région"
+    }
+  },
+  "research": {
+    "journal": "Journal",
+    "participants_title": "Participants à la recherche",
+    "read_journal": "Lire le journal",
+    "no_participants": "Personne n'a encore rejoint la salle.",
+    "demographics_config_title": "Questions démographiques",
+    "demographics_config_intro": "Choisissez les questions standard à poser et ajoutez les vôtres. Chaque question est facultative pour les participants. Les salles de jeu libre ne posent jamais ces questions.",
+    "catalog_questions": "Questions standard",
+    "custom_questions": "Vos propres questions",
+    "custom_label": "Question",
+    "custom_help": "Texte d'aide (facultatif)",
+    "save": "Enregistrer",
+    "max_custom_reached": "Vous pouvez ajouter jusqu'à {max} questions personnalisées.",
+    "participant_journal_title": "Journal du participant",
+    "demographic_answers": "Réponses démographiques",
+    "no_demographics": "Aucune réponse démographique.",
+    "no_entries": "Aucune entrée de journal pour l'instant.",
+    "has_sketch": "Comprend un croquis.",
+    "turn": "Tour",
+    "reflections": "Réflexions",
+    "success_granted": "Rôle de chercheur·euse ajouté.",
+    "success_revoked": "Rôle de chercheur·euse retiré.",
+    "success_saved": "Questions démographiques enregistrées.",
+    "demographics_locked": "Des participants ont déjà répondu à ces questions; elles ne peuvent donc plus être modifiées. Cela protège le consentement donné par chaque participant.",
+    "consent_heading": "Formulaire de consentement",
+    "consent_signed_as": "Signé sous le nom",
+    "consent_signed_on": "Date de la signature",
+    "consent_version": "version du formulaire",
+    "consent_photo": "Accepte d'être photographié·e",
+    "consent_summary": "Souhaite le résumé des résultats",
+    "consent_yes": "Oui",
+    "consent_no": "Non",
+    "consent_unanswered": "Sans réponse",
+    "consent_none": "Aucun formulaire signé. Cette personne a rejoint la salle avant la signature en ligne, ou fait partie de l'équipe de recherche de la salle."
+  },
+  "invitations": {
+    "title": "Inviter des personnes",
+    "intro": "Invitez des personnes par courriel. Si elles ont déjà un compte, elles reçoivent un lien pour rejoindre la salle. Sinon, elles sont invitées à en créer un; une fois vérifiées, les salles de jeu libre s'ouvrent automatiquement. Les salles de recherche demandent toujours le consentement d'abord.",
+    "email_label": "Adresse courriel",
+    "send": "Envoyer l'invitation",
+    "existing_title": "Invitations envoyées",
+    "status_pending": "En attente",
+    "status_joined": "A rejoint",
+    "none": "Aucune invitation pour l'instant.",
+    "email_invalid": "Saisissez une adresse courriel valide.",
+    "sent": "Invitation envoyée."
+  },
+  "admin": {
+    "title": "Supervision du système",
+    "heading": "Registre central des chercheurs",
+    "player_register": "Registre central des joueurs",
+    "jugadore": "Joueur",
+    "access_level": "Niveau d'accès",
+    "registration_date": "Date d'inscription",
+    "change_role": "Changer le rôle",
+    "status": "État",
+    "nunca": "Jamais",
+    "role_user": "Joueur",
+    "role_admin": "Admin",
+    "self_tag": "Vous",
+    "account_protection": "Protection du compte active",
+    "error_delete_self": "Vous ne pouvez pas supprimer votre propre compte.",
+    "error_send_email": "Impossible d'envoyer l'e-mail de vérification.",
+    "confirm_delete": "Êtes-vous sûr de vouloir supprimer cet enregistrement de joueur ? Cette action est irréversible.",
+    "delete_player": "Supprimer",
+    "verificade": "Vérifié",
+    "pendiente": "En attente",
+    "no_players": "Aucun enregistrement de joueur trouvé.",
+    "investigador": "Chercheur (Identifiant/Courriel)",
+    "nivel_acceso": "Niveau d'accès (Rôle)",
+    "ultima_conexion": "Dernière connexion",
+    "acciones": "Actions",
+    "manage": "Gérer",
+    "verified": "Vérifié",
+    "unverified": "Non vérifié",
+    "never": "Jamais",
+    "empty": "Aucun chercheur inscrit pour le moment.",
+    "resend_verification": "Renvoyer",
+    "resend_verify": "Renvoyer la vérification",
+    "verify_sent": "E-mail de vérification envoyé.",
+    "resend_success": "E-mail de vérification envoyé.",
+    "resend_error_already_verified": "Ce compte est déjà vérifié.",
+    "resend_error_failed": "Impossible d'envoyer l'e-mail de vérification.",
+    "purge_unverified": "Purger les non vérifiés",
+    "purge_confirm": "Êtes-vous sûr de vouloir supprimer tous les utilisateurs non vérifiés ?",
+    "purge_success": "{{count}} utilisateur(s) non vérifié(s) supprimé(s).",
+    "manage_rooms": "Gérer les espaces",
+    "rooms_heading": "Espaces (salles)",
+    "back_players": "Registre des joueurs",
+    "rooms_espacio": "Espace",
+    "rooms_autore": "Auteur·e",
+    "rooms_participantes": "Participant·e·s",
+    "rooms_actividad": "Activité",
+    "rooms_creacion": "Création",
+    "rooms_privacidad": "Confidentialité",
+    "rooms_public": "Public",
+    "rooms_private": "Privé",
+    "rooms_active": "Actif",
+    "rooms_recent": "Récent",
+    "rooms_stale": "Inactif",
+    "oversight_tabs": "Sections de supervision",
+    "tab_players": "Joueurs",
+    "tab_spaces": "Espaces",
+    "tab_journeys": "Voyages",
+    "tab_system": "Système",
+    "tabs": {
+      "journeys": "Voyages",
+      "system": "Système"
+    },
+    "system": {
+      "registration_label": "Autoriser l'inscription publique"
+    },
+    "save": "Enregistrer",
+    "system_settings_updated": "Paramètres système mis à jour.",
+    "rooms_title": "Gestion des espaces",
+    "author": "Auteur·e",
+    "participants": "Participant·e·s",
+    "last_active": "Dernière activité",
+    "rooms_view": "Voir les détails",
+    "rooms_archive": "Archiver",
+    "rooms_empty": "Aucun espace enregistré.",
+    "rooms_archive_confirm": "Archiver cette salle ? Les journaux et l'état seront supprimés. Cette action est irréversible.",
+    "room_archived": "Salle archivée.",
+    "room_not_found": "Salle introuvable.",
+    "room_delete_forbidden": "Vous ne pouvez pas supprimer cette salle.",
+    "rooms_delete": "Supprimer",
+    "tab_pending_deletions": "Suppressions en attente",
+    "pending_deletions_title": "Suppressions de comptes en attente",
+    "pending_deletions_empty": "Aucun compte n'est planifié pour suppression.",
+    "col_username": "Nom d'utilisateur",
+    "col_email": "E-mail",
+    "col_scheduled": "Suppression planifiée",
+    "col_emails_sent": "Rappels envoyés",
+    "col_actions": "Actions",
+    "pending_overdue": "en retard",
+    "pending_initial_only": "Initial uniquement",
+    "pending_midway_sent": "À mi-chemin",
+    "pending_warning_sent": "Avertissement final",
+    "pending_cancel_btn": "Annuler",
+    "pending_delete_now_btn": "Supprimer maintenant",
+    "pending_delete_now_confirm": "Supprimer définitivement ce compte immédiatement ? Cette action est irréversible.",
+    "pending_invalid_id": "Identifiant utilisateur invalide.",
+    "pending_cancelled_success": "Suppression annulée.",
+    "pending_not_found": "Compte introuvable ou non planifié pour suppression.",
+    "pending_deleted_success": "Compte supprimé."
+  },
+  "email": {
+    "verify_subject": "Vérifiez votre compte JOURNEYWAYS",
+    "verify_text": "Bienvenue sur JOURNEYWAYS. Pour finaliser votre inscription, vérifiez votre compte en visitant ce lien :\n\n{{link}}\n\nCe lien expire dans 24 heures. Si vous n'avez pas créé de compte, vous pouvez ignorer ce message.",
+    "verify_html": "<p>Bienvenue sur JOURNEYWAYS.</p><p>Pour finaliser votre inscription, vérifiez votre compte en cliquant sur le lien ci-dessous :</p><p><a href=\"{{link}}\">{{link}}</a></p><p>Ce lien expire dans 24 heures. Si vous n'avez pas créé de compte, vous pouvez ignorer ce message.</p>",
+    "recovery_subject": "Récupérer votre mot de passe JOURNEYWAYS",
+    "recovery_text": "Vous avez demandé une réinitialisation de mot de passe. Utilisez le lien ci-dessous pour en définir un nouveau :\n\n{{link}}\n\nCe lien expire dans 1 heure. Si vous n'êtes pas à l'origine de cette demande, vous pouvez ignorer ce message.",
+    "recovery_html": "<p>Vous avez demandé une réinitialisation de mot de passe.</p><p>Cliquez sur le lien ci-dessous pour en définir un nouveau :</p><p><a href=\"{{link}}\">{{link}}</a></p><p>Ce lien expire dans 1 heure. Si vous n'êtes pas à l'origine de cette demande, vous pouvez ignorer ce message.</p>",
+    "reset_subject": "Réinitialiser votre mot de passe JOURNEYWAYS",
+    "reset_text": "Quelqu'un a demandé une réinitialisation de mot de passe pour ce compte. Si c'était vous, utilisez le lien ci-dessous pour en définir un nouveau :\n\n{{link}}\n\nCe lien expire dans 1 heure. Sinon, vous pouvez ignorer ce message.",
+    "reset_html": "<p>Quelqu'un a demandé une réinitialisation de mot de passe pour ce compte. Si c'était vous, utilisez le lien ci-dessous pour en définir un nouveau.</p><p><a href=\"{{link}}\">{{link}}</a></p><p>Ce lien expire dans 1 heure. Sinon, vous pouvez ignorer ce message.</p>",
+    "footer_info": "JOURNEYWAYS. Recherche et jeu collaboratif. Ce message vous a été envoyé dans le cadre de votre compte.",
+    "room_invite_subject": "Vous êtes invité·e dans la salle « {{room}} » sur JOURNEYWAYS",
+    "room_invite_heading": "Vous êtes invité·e",
+    "room_invite_body_existing": "{{inviter}} vous a invité·e à rejoindre la salle « {{room}} » sur JOURNEYWAYS.",
+    "room_invite_body_new": "{{inviter}} vous a invité·e à rejoindre la salle « {{room}} » sur JOURNEYWAYS. Créez un compte avec cette adresse courriel pour y accéder.",
+    "room_invite_join": "Rejoindre la salle",
+    "room_invite_register": "Créer votre compte",
+    "room_invite_register_note": "Vous n'avez pas encore de compte ?",
+    "room_invite_multilang_note": "En français ci-dessous.",
+    "reset_button": "Réinitialiser le mot de passe",
+    "reset_greeting": "Quelqu'un a demandé une réinitialisation de mot de passe pour ce compte. Si c'était vous, utilisez le bouton ci-dessous pour en définir un nouveau.",
+    "reset_expiry": "Ce lien expire dans 1 heure. Sinon, vous pouvez ignorer ce message.",
+    "verify_button": "Vérifier le compte",
+    "verify_greeting": "Bienvenue sur JOURNEYWAYS. Pour finaliser votre inscription, vérifiez votre compte en cliquant sur le lien ci-dessous.",
+    "verify_expiry": "Ce lien expire dans 24 heures. Si vous n'avez pas créé de compte, vous pouvez ignorer ce message.",
+    "deletion_cancel_button": "Annuler la suppression",
+    "deletion_initiated_subject": "Votre compte JOURNEYWAYS est planifié pour suppression",
+    "deletion_initiated_text": "Vous avez demandé la suppression de votre compte JOURNEYWAYS. Vos données seront définitivement supprimées le {{date}}, sauf annulation de votre part.\n\nSi cette demande n'émane pas de vous, ou si vous changez d'avis, annulez ici :\n{{link}}\n\nVous recevrez deux autres rappels avant que la suppression ne devienne définitive.",
+    "deletion_initiated_greeting": "Vous avez demandé la suppression de votre compte JOURNEYWAYS. Vos données seront supprimées définitivement à la date ci-dessous.",
+    "deletion_initiated_scheduled": "Suppression planifiée :",
+    "deletion_initiated_change_mind": "Vous avez changé d'avis, ou cette demande n'émane pas de vous ? Vous pouvez annuler à tout moment avant cette date.",
+    "deletion_initiated_followup": "Vous recevrez deux autres rappels avant que la suppression ne devienne définitive, puis une confirmation lorsque ce sera fait.",
+    "deletion_midway_subject": "Rappel : votre compte JOURNEYWAYS est planifié pour suppression",
+    "deletion_midway_text": "Rappel à mi-chemin : votre compte JOURNEYWAYS sera supprimé le {{date}}. Vous pouvez encore annuler :\n{{link}}",
+    "deletion_midway_greeting": "Rappel : votre compte JOURNEYWAYS est planifié pour suppression. Vous êtes à mi-chemin de la fenêtre de grâce de 30 jours.",
+    "deletion_midway_change_mind": "Vous pouvez encore annuler et conserver votre compte. Le lien ci-dessous fonctionne sans connexion.",
+    "deletion_midway_no_action": "Si vous ne faites rien, votre compte sera définitivement supprimé à la date prévue.",
+    "deletion_warning_subject": "Avis final : votre compte JOURNEYWAYS sera supprimé dans 3 jours",
+    "deletion_warning_text": "Avertissement final : votre compte JOURNEYWAYS sera supprimé le {{date}} (dans trois jours). Cette action sera ensuite irréversible. Pour annuler :\n{{link}}",
+    "deletion_warning_greeting": "Avertissement final : votre compte JOURNEYWAYS sera définitivement supprimé dans trois jours.",
+    "deletion_warning_irreversible": "Après la date prévue, cette action est irréversible : votre compte, vos journaux et toute salle que vous avez créée seront supprimés sans possibilité de restauration.",
+    "deletion_warning_last_chance": "Ceci est votre dernier rappel automatique avant suppression. Le lien d'annulation reste valable jusqu'à la date prévue.",
+    "deletion_completed_subject": "Votre compte JOURNEYWAYS a été supprimé",
+    "deletion_completed_text": "Votre compte JOURNEYWAYS a été définitivement supprimé, conformément à votre demande. Ceci est le dernier message automatique ; vous ne recevrez plus d'e-mails concernant ce compte.",
+    "deletion_completed_greeting": "Votre compte JOURNEYWAYS a été définitivement supprimé, conformément à votre demande.",
+    "deletion_completed_what_was_removed": "Les informations de votre compte, vos entrées de journal et toute salle que vous avez créée ont été supprimées de notre base de données. Ceci était le dernier message automatique ; vous ne recevrez plus d'e-mails concernant ce compte.",
+    "deletion_completed_thanks": "Merci d'avoir fait partie de JOURNEYWAYS. Si vous souhaitez revenir un jour, vous pouvez vous inscrire à nouveau.",
+    "deletion_completed_misuse_note": "Si vous n'avez pas demandé cette suppression, les identifiants de votre compte ont peut-être été compromis. Pensez à sécuriser le compte e-mail auquel ce message a été envoyé."
+  },
+  "status": {
+    "pageTitle": "État du système",
+    "description": "Vérifications de la base de données, du stockage, Socket.io et SSL. Aucune donnée sensible n'est affichée.",
+    "lastChecked": "Dernière vérification :",
+    "localTime": "(votre heure locale)",
+    "refresh": "Actualiser",
+    "dependencies": "Dépendances",
+    "appVersion": "Version de l'app :",
+    "environment": "Environnement :",
+    "errorMessage": "Une ou plusieurs vérifications ont échoué. Essayez d'actualiser.",
+    "backToHome": "Retour à l'accueil",
+    "database": "Base de données",
+    "logDirectory": "Répertoire des journaux",
+    "uploadDirectory": "Répertoire des téléchargements",
+    "socketio": "Socket.io",
+    "sslCertificate": "Certificat SSL",
+    "operational": "Opérationnel",
+    "degraded": "Dégradé",
+    "outage": "Panne"
+  },
+  "activity": {
+    "title": "Activité",
+    "empty": "Rien pour l'instant",
+    "line": "{name} {pred}",
+    "noun_card": "une carte",
+    "noun_tile": "une tuile",
+    "noun_blank_tile": "une tuile vierge",
+    "did_pick": "a choisi {noun}",
+    "did_place": "a placé {noun}",
+    "did_move": "a déplacé {noun}",
+    "did_return": "a remis {noun} dans une pile",
+    "did_discard": "a défaussé {noun}",
+    "did_take_back": "a repris {noun} de la défausse",
+    "did_draw_blank": "a dessiné sur une tuile vierge",
+    "did_draw_placed": "a dessiné sur une tuile déjà posée",
+    "did_reshuffle": "a rebattu le jeu",
+    "did_reshuffle_declined": "a refusé un rebattage",
+    "did_black_count": "a réglé le compte à rebours sur {n}",
+    "did_journal": "a écrit dans son journal",
+    "did_join": "a rejoint la salle",
+    "did_leave": "a quitté la salle",
+    "did_chat": "a envoyé un message",
+    "did_ban": "a banni une personne",
+    "doing_ponder": "réfléchit à {noun}",
+    "doing_place": "place {noun}",
+    "doing_draw_blank": "dessine sur une tuile vierge",
+    "doing_move": "déplace {noun}",
+    "doing_write": "écrit dans son journal",
+    "ago_now": "à l'instant",
+    "ago_s": "il y a {n}s",
+    "ago_m": "il y a {n}min",
+    "ago_h": "il y a {n}h",
+    "did_set_apart": "a mis une carte Noire à part",
+    "did_end": "a choisi la cinquième carte Noire : la partie se termine",
+    "did_move_piece": "a déplacé son pion",
+    "did_setup_done": "a mis fin à la mise en place",
+    "did_countdown_end": "a fixé la fin de la partie à la carte Noire {n}"
+  },
+  "tiles": {
+    "the_clearing": "La clairière",
+    "abandoned_playground": "Aire de jeux abandonnée",
+    "buried_names_field": "Champ des noms enterrés",
+    "childhood_house": "Maison d'enfance",
+    "mirror_lake": "Lac Miroir",
+    "misty_trail": "Sentier brumeux",
+    "mountain_peak": "Sommet de la montagne",
+    "night_way": "Chemin de nuit",
+    "singing_cave": "Grotte chantante",
+    "star_bridge": "Pont des étoiles",
+    "study_room": "Salle d'étude",
+    "tree_hollow": "Creux de l'arbre",
+    "volcanic_ground": "Terre volcanique",
+    "campsite": "Campement",
+    "firefly_forest": "Forêt des lucioles",
+    "northern_lights": "Aurores boréales",
+    "childhood_room": "Chambre d'enfance",
+    "dry_land": "Terre aride",
+    "mushroom_hut": "Cabane champignon",
+    "watchtower": "Tour de guet",
+    "ferris_wheel": "Grande roue",
+    "bridge": "Pont",
+    "dunes": "Dunes",
+    "church": "Église",
+    "park": "Parc",
+    "fountain": "Fontaine",
+    "skyline": "Horizon urbain",
+    "island": "Île",
+    "crossroads": "Carrefour",
+    "platform": "Quai",
+    "ferry_dock": "Embarcadère",
+    "dancefloor": "Piste de danse",
+    "old_library": "Vieille bibliothèque",
+    "night_market": "Marché nocturne",
+    "dressing_room": "Cabine d'essayage",
+    "hall_of_mirrors": "Galerie des miroirs",
+    "shedding_grounds": "Terres de la mue",
+    "overgrown_garden": "Jardin envahi",
+    "blanket_fort": "Cabane de couvertures",
+    "lantern_festival": "Fête des lanternes",
+    "hall_of_doors": "Couloir des portes",
+    "blank": "Vierge",
+    "home_village": "Le village",
+    "great_boulder": "Le rocher",
+    "wheel_of_chance": "Roue de la chance",
+    "wayfinding_star": "Étoile guide",
+    "tulip_field": "Champ de tulipes",
+    "the_cosmos": "Le cosmos"
+  },
+  "card_types": {
+    "encounter": "Rencontre",
+    "movement": "Mouvement",
+    "reflection": "Réflexion",
+    "countdown": "Compte à rebours",
+    "group": "Groupe"
+  },
+  "card_art": {
+    "ask": "Un grand point d'interrogation peint en noir et en couleur.",
+    "box": "Une caisse en bois nouée d'un ruban bleu et rose, la peinture coulant dessous.",
+    "brink": "Le bord d'une falaise au-dessus d'un vide de brume bleue, avec de petites maisons au sommet.",
+    "carried-question": "Une lanterne volante où brille un point d'interrogation.",
+    "carry": "Un bateau en papier qui flotte sur une flaque de couleur.",
+    "child": "Un jeune arbre sombre avec quelques bourgeons roses.",
+    "clothing": "Un long manteau sur un cintre, éclaboussé de bleu et d'or.",
+    "cloud": "Un nuage gonflé de bleu, de rose et d'or.",
+    "commune": "Un cercle de pierres levées dans une plaine verte.",
+    "companion": "Un chemin qui serpente entre des arbres bleus et roses.",
+    "contradiction": "Des flèches pointées vers l'extérieur dans toutes les directions à partir d'une roue.",
+    "costume": "Une cape colorée au col en éventail.",
+    "crossing": "Deux chemins au pinceau qui se croisent en X.",
+    "drawn-back": "Un chemin qui revient en serpentant à travers le paysage vers une rangée d'arbres.",
+    "echo": "Des arcs roses, turquoise et dorés qui s'étendent à partir d'un point, comme un son.",
+    "encounter": "Deux troncs qui s'enlacent en un seul, sous une canopée de fleurs colorées.",
+    "expectations": "Un cadre de tableau ouvragé et vide.",
+    "explanations": "Une cage à oiseau à la porte ouverte.",
+    "farewell": "Un petit voilier qui s'éloigne sur une mer bleue, des navires à l'horizon.",
+    "fork": "Une route de terre qui se divise en deux chemins à travers un champ.",
+    "gathering-dusk": "Un soleil qui se couche sur un horizon plat, sous des nuages turquoise et roses.",
+    "hand": "Deux branches en fleurs qui se tendent l'une vers l'autre.",
+    "homecoming": "Une petite maison à la porte rouge et à la fenêtre éclairée, entre des arbres pâles.",
+    "invisible": "Un arbre blanc et pâle aux fleurs roses, qui se fond presque dans la page.",
+    "journey-together": "Deux petits voiliers côte à côte sur une eau calme.",
+    "leap": "Deux hauts rochers de part et d'autre d'un étroit ruisseau.",
+    "left-behind": "Une valise laissée au bord d'un chemin sinueux.",
+    "lured": "Un soleil éclatant au-dessus d'une falaise qui plonge dans la brume.",
+    "map": "Un enchevêtrement de branches noires parsemé de fleurs bleues, roses et dorées.",
+    "memory": "Un muret de pierre garni de pots de fleurs rouges et de petits souvenirs.",
+    "mirror": "Un miroir brisé, ses éclats projetés vers l'extérieur en bleu et orange.",
+    "mirror-2": "Un grand miroir ouvragé où une couleur douce se dépose dans le verre.",
+    "momentum": "Une volée de petites formes et de rubans de couleur qui filent dans une même direction.",
+    "music": "Des notes de musique portées par des rubans de couleur en spirale.",
+    "offer": "Une boîte cadeau ouverte d'où jaillit une lumière jaune.",
+    "part-ways": "Deux routes qui se séparent à partir d'un même point.",
+    "performance": "Une scène vide aux rideaux rouges, sous un projecteur.",
+    "pull": "Une aiguille de boussole pointée vers le haut et la droite, qui laisse une traînée de couleur.",
+    "quickening": "Des traînées d'encre et de couleur qui filent de gauche à droite.",
+    "regroup": "De petits bateaux rassemblés dans une baie calme.",
+    "remember": "Une route sinueuse bordée d'une petite table, qui mène vers les tours d'une ville lointaine.",
+    "remembrance": "Un petit lampadaire noué d'un ruban gris.",
+    "reshape": "Un contour d'encre libre qui s'enroule et change de forme.",
+    "reunion": "Une grappe de lanternes allumées suspendues à une branche.",
+    "root": "Un arbre en fleurs aux racines profondes qui s'étendent sous lui.",
+    "shadow": "Une longue ombre noire qui s'étire sur la page.",
+    "shapeshifter": "Une forme tordue d'encre et de couleur qui change en bougeant.",
+    "share": "Deux ruisseaux qui descendent des collines et se rejoignent en une seule rivière.",
+    "shared-encounter": "Un feu de camp qui brûle dans un cercle de pierres, la fumée montant vers un lavis bleu.",
+    "shelter": "Un parapluie ouvert qui abrite une petite flamme.",
+    "shimmer": "Un anneau de branches épineuses qui luit de rose et de turquoise.",
+    "slow-truth": "Une enveloppe fermée par un cachet de cire doré.",
+    "someone-else": "Deux lanternes rondes en papier suspendues côte à côte.",
+    "steps": "Des ondes qui s'étendent dans des flaques, chacune avec une petite lueur au centre.",
+    "trade": "Deux vieilles clés croisées.",
+    "translate": "Deux gobelets suspendus à une ficelle, comme un téléphone à ficelle.",
+    "unfinished": "Un livre ouvert dont la peinture coule des pages.",
+    "voice": "Des cercles qui se propagent en ondes sur l'eau.",
+    "voice-2": "Un petit oiseau qui chante sur une branche.",
+    "wander": "Une rivière qui serpente entre des collines ondulées dorées et bleues.",
+    "wind": "De grandes lignes d'encre qui dessinent le vent et emportent de petites fleurs et des points de couleur.",
+    "witness": "Une lanterne allumée suspendue dans un nuage d'encre sombre."
+  },
+  "tile_art": {
+    "abandoned-playground": "Des balançoires vides, un toboggan et une bascule, avec des coulures de peinture turquoise et orange.",
+    "blanket-fort": "Une cabane de couvertures avec des coussins et des livres à l'intérieur.",
+    "bridge": "Un vieux pont de pierre qui enjambe une rivière calme.",
+    "buried-names-field": "Un champ d'herbe parsemé de pierres usées, de petites fleurs dessinées en bordure.",
+    "campsite": "Une tente orange près d'un feu de camp, parmi les pins.",
+    "childhood-house": "Une petite maison à la cheminée fumante, éclaboussée de rose, de bleu et de jaune.",
+    "childhood-room": "Un petit lit en bois, avec un ours en peluche, des cubes et un ballon par terre.",
+    "church": "Une petite chapelle de pierre avec son clocher.",
+    "crossroads": "Des chemins qui se croisent dans un parc bordé d'arbres.",
+    "dancefloor": "Une piste de danse vide avec des enceintes et des faisceaux de lumière.",
+    "dressing-room": "Une coiffeuse avec un miroir à côté d'un portant de vêtements.",
+    "dry-land": "Une terre sèche et craquelée qui s'étend jusqu'à des collines lointaines.",
+    "dunes": "De douces dunes de sable sous un ciel pâle.",
+    "ferris-wheel": "Une grande roue aux nacelles colorées.",
+    "ferry-dock": "Un ponton en bois avec une petite barque sur une eau calme.",
+    "firefly-forest": "Une forêt sombre de grands troncs éclairée par des lucioles.",
+    "fountain": "Une fontaine de pierre à étages dans un bassin rond.",
+    "great-boulder": "Un énorme rocher posé dans une eau peu profonde.",
+    "hall-of-doors": "Un long couloir aux portes ouvertes.",
+    "hall-of-mirrors": "Un long couloir bordé de miroirs ouvragés qui se reflètent à l'infini.",
+    "home-village": "Un groupe de petites maisons parmi de hautes fleurs.",
+    "island": "Une petite île avec un palmier dans une eau turquoise.",
+    "lantern-festival": "Des lanternes en papier allumées qui s'élèvent dans le ciel nocturne.",
+    "mirror-lake": "Un lac immobile sous des nuages bleus, roses et dorés, un arbre solitaire reflété dans l'eau.",
+    "misty-trail": "Un sentier entre des rangées d'arbres nus, qui se perd dans la brume.",
+    "mountain-peak": "Un sommet enneigé sur un lavis bleu, au-dessus de pentes dorées parsemées de rose.",
+    "mushroom-hut": "Une petite maison dans un grand champignon tacheté.",
+    "night-market": "Des rangées d'étals sous des guirlandes de lanternes allumées.",
+    "night-way": "Un chemin de terre sinueux entre des arbres nus, sous un ciel nocturne d'étoiles et de couleurs douces.",
+    "northern-lights": "Des rubans de lumière verte, rose et dorée au-dessus d'un lac de montagne et de pins.",
+    "old-library": "De hautes étagères pleines de livres, quelques livres ouverts par terre.",
+    "overgrown-garden": "Un chemin de pierre sous une suite d'arches couvertes de vignes, entre roses sauvages et hautes herbes.",
+    "park": "Un banc de parc entre des arbres en fleurs.",
+    "platform": "Un quai de gare sous une verrière, les voies filant au loin.",
+    "shedding-grounds": "Des plumes détachées qui flottent parmi des taches de couleur.",
+    "singing-cave": "L'entrée arrondie d'une grotte dans la pierre moussue, qui luit de rose et de bleu à l'intérieur.",
+    "skyline": "Les tours d'une ville en silhouette sur des nuages roses et turquoise.",
+    "star-bridge": "Un pont de pierre en arc bordé de lanternes, sur une nuit bleu-vert mouchetée de rose et d'or.",
+    "study-room": "Un bureau avec un livre ouvert, un fauteuil rose et de hautes bibliothèques près d'une fenêtre lumineuse.",
+    "the-clearing": "Des chemins d'encre et d'aquarelle qui convergent vers un éclat chaud d'ambre.",
+    "the-cosmos": "Des galaxies, des planètes et un croissant de lune sur un ciel noir.",
+    "tree-hollow": "Un vieil arbre noueux au tronc creux, où brille une petite lumière.",
+    "tulip-field": "Des rangées de tulipes roses et rouges jusqu'à l'horizon.",
+    "volcanic-ground": "Un volcan sombre fendu de lave orange incandescente, d'où la vapeur monte vers un bleu pâle.",
+    "watchtower": "Une haute tour de pierre sur une butte rocheuse.",
+    "wayfinding-star": "Une rose des vents avec un croissant de lune, au-dessus d'une petite île.",
+    "wheel-of-chance": "Une roue de couleurs à côté d'un dé."
+  },
+  "card_colours": {
+    "encounter": "Rouge",
+    "movement": "Verte",
+    "reflection": "Bleue",
+    "countdown": "Noire",
+    "group": "Violette"
+  },
+  "card_colours_plural": {
+    "encounter": "Rouges",
+    "movement": "Vertes",
+    "reflection": "Bleues",
+    "countdown": "Noires",
+    "group": "Violettes"
+  },
+  "common": {
+    "cancel": "Annuler",
+    "save": "Enregistrer"
+  },
+  "chat": {
+    "show_actions": "Afficher les actions du jeu",
+    "earlier": "Afficher les messages précédents",
+    "title": "Discussion",
+    "open": "Ouvrir la discussion",
+    "close": "Fermer la discussion",
+    "placeholder": "Écrire un message",
+    "send": "Envoyer",
+    "saved_note": "Dans cette salle de recherche, la discussion et l'historique des actions du jeu sont conservés pour l'étude.",
+    "kept_note": "La discussion et l'historique des actions du jeu sont conservés avec cette salle. Vous pouvez supprimer vos propres messages.",
+    "empty": "Aucun message pour l'instant.",
+    "delete": "Supprimer le message",
+    "someone": "Quelqu'un"
+  },
+  "table": {
+    "you": "Vous",
+    "someone": "Quelqu'un",
+    "card_pile": "Pile de cartes, face cachée",
+    "tile_pile": "Pile de tuiles, face cachée",
+    "blank_tiles": "Tuiles vierges",
+    "blank_label": "vierge",
+    "piece_label": "{name} : pion",
+    "black_help": "Cartes Noires encore dans les piles. Choisissez un nombre entre 0 et le maximum ; le changement s'applique tout de suite. Les cartes déjà mises à part le restent.",
+    "black_of_max": "sur {n} au maximum",
+    "countdown": "Compte à rebours",
+    "ended_short": "La partie est terminée",
+    "end_title": "La partie se termine",
+    "end_body": "La cinquième carte Noire a été choisie. Vous pouvez ajouter une dernière entrée à votre journal, ou laisser votre histoire telle quelle. D'un commun accord, vous pouvez continuer à jouer.",
+    "end_ok": "D'accord",
+    "setup_intro": "Mise en place : chaque personne choisit une tuile et la pose. La première tuile est l'endroit où le voyage commence. Les cartes viennent ensuite.",
+    "setup_you_done": "Votre tuile est posée.",
+    "setup_begin": "Commencer à jouer",
+    "setup_done": "La carte est prête. Le voyage commence.",
+    "setup_cards_locked": "Les cartes viennent après la mise en place : posez d'abord une tuile.",
+    "setup_one_tile": "Vous avez posé votre tuile de mise en place. En attente des autres.",
+    "discard": "Défausse",
+    "pan_left": "Faire défiler la carte vers la gauche",
+    "pan_right": "Faire défiler la carte vers la droite",
+    "pan_up": "Faire défiler la carte vers le haut",
+    "pan_down": "Faire défiler la carte vers le bas",
+    "reshuffle_keep_ask": "Les cartes que vous avez gardées restent dans votre rangée, sauf si vous choisissez de les mélanger.",
+    "reshuffle_keep_mine": "Garder les miennes",
+    "reshuffle_add_mine": "Mélanger les miennes",
+    "discard_help": "Déposez ici une carte ou une tuile pour la retirer du jeu. Cliquez pour reprendre la dernière.",
+    "discard_piece": "Un pion se trouve sur cette tuile. Déplacez-le d'abord.",
+    "reshuffle_asking": "Demande aux autres personnes d'accepter de rebattre le jeu. Si quelqu'un refuse, cela ne se fera pas.",
+    "reshuffle_cancel": "Annuler",
+    "reshuffle_wants": "{name} veut rebattre le jeu.",
+    "reshuffle_decline": "Refuser",
+    "reshuffle_declined": "{name} a refusé de rebattre le jeu.",
+    "reshuffled": "{name} a rebattu le jeu.",
+    "end_label": "La partie se termine à la carte Noire numéro",
+    "end_help": "Quand elle est choisie, le jeu annonce la fin de la partie. Le groupe peut continuer à jouer.",
+    "reconnecting": "Connexion perdue. Reconnexion…",
+    "sticky_label": "Notes autocollantes",
+    "sticky_help": "Dessinez un nouveau lieu sur une note autocollante et posez-la sur une tuile où aucun pion ne se trouve.",
+    "sticky_where": "Posez la note autocollante sur une tuile où aucun pion ne se trouve.",
+    "sticky_title": "Un nouveau lieu sur une note autocollante",
+    "create_tile_title": "Créez ce lieu",
+    "create_tile_hint": "Vous avez pris une tuile vierge. Dessinez le lieu, ou téléversez une image, avant de la poser.",
+    "place_first": "Posez d'abord ce que vous tenez.",
+    "end_sheet": "Fiche de personnage finale",
+    "read_only": "La salle est en lecture seule jusqu'au retour d'une personne chercheuse."
+  },
+  "draw": {
+    "title": "Dessiner",
+    "pen": "Crayon",
+    "eraser": "Gomme",
+    "brush_size": "Épaisseur",
+    "undo": "Annuler",
+    "upload": "Téléverser une image",
+    "clear": "Tout effacer",
+    "upload_note": "Une image téléversée est montrée aux autres une fois approuvée par la personne qui anime.",
+    "cancel": "Annuler",
+    "save": "Enregistrer",
+    "retry": "Réessayer",
+    "journal_title": "Dessinez dans votre journal",
+    "closing_title": "À quoi est-ce que je ressemble maintenant ?"
+  },
+  "review": {
+    "menu": "Images à vérifier",
+    "title": "Images à vérifier",
+    "intro": "Les images téléversées ne sont montrées aux autres qu'une fois que vous les approuvez. Rien n'est vérifié automatiquement.",
+    "empty": "Rien n'attend.",
+    "someone": "Quelqu'un",
+    "approve": "Approuver",
+    "reject": "Refuser",
+    "close": "Fermer",
+    "kind_tile": "Un lieu sur une tuile vierge",
+    "kind_sticky": "Un lieu sur une note autocollante",
+    "kind_journal": "Un dessin du journal",
+    "kind_closing": "Un portrait de la fiche finale",
+    "kind_character": "Une image de la fiche de personnage"
+  },
+  "lock": {
+    "read_only": "Aucune personne chercheuse n'est dans la salle : elle est en lecture seule pour l'instant. Vous pouvez tout lire ; la partie reprend quand une personne chercheuse revient.",
+    "pending": "Aucune personne chercheuse n'est dans la salle. Elle passe en lecture seule dans {s} secondes, jusqu'au retour d'une personne chercheuse.",
+    "back": "Une personne chercheuse est de retour : vous pouvez rejouer.",
+    "leave_title": "Quitter la salle ?",
+    "leave_body": "Vous êtes la seule personne chercheuse ici. Si vous partez, la salle passe en lecture seule pour les joueurs et joueuses une minute plus tard, jusqu'au retour d'une personne chercheuse.",
+    "leave_go": "Partir",
+    "leave_stay": "Rester"
+  }
+}

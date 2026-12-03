@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="<%= language || 'en' %>" data-theme="journeyways">
+<head>
+  <%- include('../partials/head', { title: 'Security | JOURNEYWAYS' }) %>
+  <style type="text/css" nonce="<%= locals.nonce || '' %>">
+    .legal { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    .legal main { max-width: 42rem; }
+    .legal h1 { font-size: 1.75rem; font-weight: 700; }
+    .legal h2 { font-size: 1.125rem; font-weight: 600; margin-top: 1.5rem; }
+    .legal p, .legal li { font-size: 0.9375rem; line-height: 1.6; color: rgba(255, 255, 255, 0.9); }
+    .legal ul { list-style: disc; padding-left: 1.25rem; margin-top: 0.5rem; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col legal">
+  <%- include('../partials/navbar') %>
+  <main class="flex-1 container mx-auto px-4 py-10">
+    <div class="archival-card p-10 max-w-3xl mx-auto">
+      <h1 class="jw-page-title mb-6">Security</h1>
+
+      <section class="mb-8">
+      <h2 class="text-lg font-semibold text-base-content mb-3">Infrastructure</h2>
+      <p>Our stack is <strong>entirely self-hosted within Canadian data centres</strong> to maintain absolute oversight of the JOURNEYWAYS environment (sovereign hosting). Application and database servers reside in Toronto, Canada; we do not use third-party SaaS or cloud providers for storing participant data or narrative content.</p>
+    </section>
+
+      <p class="text-base-content/60 text-sm mt-8">
+        <a href="/" class="link underline" style="color: #ffffff;">Back to home</a>
+        &nbsp;·&nbsp;
+        <a href="/privacy" class="link underline" style="color: #ffffff;">Privacy Policy</a>
+        &nbsp;·&nbsp;
+        <a href="/terms" class="link underline" style="color: #ffffff;">Terms of Service</a>
+      </p>
+    </div>
+  </main>
+  <%- include('../partials/footer') %>
+</body>
+</html>

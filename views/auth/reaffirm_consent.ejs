@@ -1,0 +1,42 @@
+<div class="card archival-card">
+  <div class="card-body p-10">
+    <h1 class="jw-page-title mb-6"><%= t('auth.reaffirm_consent_title') %></h1>
+
+    <p class="archival-text archival-text-sm mb-4">
+      <%= t('auth.reaffirm_consent_intro') %>
+    </p>
+
+    <% if (tosStale) { %>
+      <p class="archival-text archival-text-sm mb-2">
+        <%= t('auth.reaffirm_consent_tos_changed', { version: tosVersion, effective: tosEffective }) %>
+        <a href="/terms" class="archival-link" target="_blank" rel="noopener"><%= t('auth.reaffirm_consent_read_tos') %></a>.
+      </p>
+    <% } %>
+
+    <% if (privacyStale) { %>
+      <p class="archival-text archival-text-sm mb-2">
+        <%= t('auth.reaffirm_consent_privacy_changed', { version: privacyVersion, effective: privacyEffective }) %>
+        <a href="/privacy" class="archival-link" target="_blank" rel="noopener"><%= t('auth.reaffirm_consent_read_privacy') %></a>.
+      </p>
+    <% } %>
+
+    <% if (locals.error === 'required') { %>
+      <p class="archival-text archival-text-sm text-error mt-4">
+        <%= t('errors.terms_required') %>
+      </p>
+    <% } %>
+
+    <form action="/auth/reaffirm-consent" method="post" class="space-y-4 mt-6">
+      <%- include('../partials/csrf') %>
+      <label class="flex items-start gap-3 cursor-pointer">
+        <input type="checkbox" name="agree_legal" value="on" class="checkbox archival-checkbox mt-1" required>
+        <span class="archival-text archival-text-sm"><%= t('auth.reaffirm_consent_agree_label') %></span>
+      </label>
+      <button type="submit" class="btn archival-btn w-full"><%= t('auth.reaffirm_consent_submit') %></button>
+    </form>
+
+    <p class="archival-text archival-text-sm mt-4 !text-[var(--text-muted)]">
+      <a href="/auth/logout" class="archival-link"><%= t('auth.reaffirm_consent_logout_hint') %></a>
+    </p>
+  </div>
+</div>

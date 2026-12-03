@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="<%= typeof language !== 'undefined' ? language : 'en' %>" data-theme="journeyways">
+<head>
+  <%- include('../partials/head', { title: tt('admin.title', 'System Oversight') + ' | JOURNEYWAYS' }) %>
+</head>
+<body class="min-h-screen flex flex-col">
+  <%- include('../partials/navbar') %>
+  <main class="flex-1 w-full max-w-6xl mx-auto px-4 py-10 bg-[var(--bg-primary)]">
+    <article class="w-full max-w-full p-8 rounded-lg border border-[var(--border-color)] bg-[var(--bg-primary)]">
+      <nav class="tabs tabs-lifted oversight-tabs flex justify-start gap-2 mb-6" role="tablist" aria-label="<%= tt('admin.oversight_tabs', 'Oversight sections') %>">
+        <a href="dashboard" role="tab" class="tab tab-bordered text-sm font-semibold text-white/70 bg-stone-800/40 hover:text-white hover:bg-stone-700/50 transition-colors"><%= tt('admin.tab_players', 'Players') %></a>
+        <a href="rooms" role="tab" class="tab tab-bordered text-sm font-semibold text-white/70 bg-stone-800/40 hover:text-white hover:bg-stone-700/50 transition-colors"><%= tt('admin.tabs.journeys', tt('admin.tab_journeys', 'Journeys')) %></a>
+        <a href="pending-deletions" role="tab" class="tab tab-bordered text-sm font-semibold text-white/70 bg-stone-800/40 hover:text-white hover:bg-stone-700/50 transition-colors"><%= tt('admin.tab_pending_deletions', 'Pending Deletions') %></a>
+        <a href="system" role="tab" aria-current="page" class="tab tab-bordered text-sm font-semibold tab-active bg-stone-100 text-stone-900"><%= tt('admin.tabs.system', tt('admin.tab_system', 'System')) %></a>
+      </nav>
+
+      <% if (typeof flashSuccess !== 'undefined' && flashSuccess) { %>
+        <div class="alert alert-success mb-4 text-sm"><%= flashSuccess %></div>
+      <% } %>
+      <% if (typeof flashError !== 'undefined' && flashError) { %>
+        <div class="alert alert-error mb-4 text-sm"><%= flashError %></div>
+      <% } %>
+
+      <form action="system/update" method="post" class="space-y-4">
+        <%- include('../partials/csrf') %>
+        <div class="form-control">
+          <label class="label cursor-pointer justify-start gap-3 py-2 max-w-md">
+            <input type="checkbox" name="allow_registration" value="on" class="toggle toggle-primary" <%= (typeof systemSettings !== 'undefined' && (systemSettings.allow_registration === true || systemSettings.allow_registration === 1)) ? 'checked' : '' %> />
+            <span class="archival-label text-[var(--text-primary)]"><%= tt('admin.system.registration_label', tt('admin.registration_label', 'Allow Public Registration')) %></span>
+          </label>
+        </div>
+        <button type="submit" class="btn btn-sm archival-btn"><%= tt('admin.save', 'Save') %></button>
+      </form>
+    </article>
+  </main>
+  <%- include('../partials/footer') %>
+</body>
+</html>

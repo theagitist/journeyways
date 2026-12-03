@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="<%= language || 'en' %>" data-theme="journeyways">
+<head>
+  <%- include('partials/head', { title: 'JOURNEYWAYS | ' + tt('landing.tagline', 'A game about becoming') }) %>
+  <style nonce="<%= locals.nonce || '' %>">
+    /* Landing-only styling, palette and typography per /brand-spec.md §9.
+       The watercolour sits behind the whole page (a fixed layer, so it also
+       holds still on touch devices); every section reads over it. */
+    .jw-script { font-family: 'Italianno', cursive; }
+    /* isolate: keeps the z-index -1 layer above the body's own dark fill. */
+    body { isolation: isolate; }
+    .jw-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(180deg, rgba(17, 24, 39, 0.6) 0%, rgba(17, 24, 39, 0.45) 35%, rgba(17, 24, 39, 0.72) 100%),
+        url('/img/landing/hero.webp?v=s20261116') center/cover no-repeat,
+        #111827;
+    }
+    /* The hero is only as tall as its content, so the three cards below it
+       start inside the first screen and show that the page goes on. */
+    .jw-hero { padding: 2.5rem 1rem 6.5rem; }
+    .jw-wordmark {
+      font-family: 'Italianno', cursive;
+      color: #fbbf24;
+      font-size: clamp(4.5rem, 11vw, 9rem);
+      line-height: 0.9;
+      letter-spacing: 0.01em;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.7), 0 0 60px rgba(251, 191, 36, 0.35);
+    }
+    .jw-cta {
+      transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+    }
+    .jw-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(251, 191, 36, 0.25);
+    }
+    .jw-pillars { margin-top: -4rem; }
+    .jw-pillar {
+      background: #111827;
+      border: 1px solid #4b5563;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+    .jw-pillar:hover {
+      border-color: rgba(251, 191, 36, 0.35);
+      transform: translateY(-3px);
+    }
+    /* Card art, whole and on its own paper (the art is 1000 x 730). */
+    .jw-pillar-img { display: block; width: 100%; aspect-ratio: 1000 / 730; object-fit: cover; background: #fbf8f1; }
+    .jw-band {
+      background: rgba(17, 24, 39, 0.86);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .jw-divider {
+      width: 6rem;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(251, 191, 36, 0.6), transparent);
+    }
+    .jw-suit {
+      width: 1.25rem;
+      height: 1.25rem;
+      border-radius: 9999px;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+    }
+    .jw-manifesto {
+      font-style: italic;
+      color: #d1d5db;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+    }
+    .jw-tagline { text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65); }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col" style="background-color: #111827;">
+  <div class="jw-bg" aria-hidden="true"></div>
+  <%- include('partials/navbar') %>
+
+  <main class="flex-1 w-full">
+
+    <!-- Hero: wordmark + CTAs -->
+    <section class="jw-hero flex flex-col items-center text-center">
+      <h1 class="jw-wordmark mb-6">Journeyways</h1>
+      <p class="jw-tagline text-2xl md:text-3xl font-sans font-light tracking-wide mb-3" style="color: #ffffff;"><%= tt('landing.tagline', 'A game about becoming') %></p>
+      <div class="jw-divider mb-5"></div>
+      <p class="jw-manifesto max-w-xl text-base md:text-lg leading-relaxed mb-8 px-4">
+        <%= tt('landing.manifesto', 'Not only a game. An exploration of self-discovery through collaborative storytelling and meaningful choices.') %>
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a href="/auth/register" class="jw-cta btn font-sans font-bold px-12 rounded-lg flex !flex-col items-center justify-center py-5 h-auto min-h-[5rem]" style="background-color: #fbbf24; color: #111827; border: none;">
+          <span class="block text-base leading-none"><%= tt('landing.cta_start', 'Begin the Journey') %></span>
+          <span class="block text-[10px] opacity-70 mt-2 font-sans tracking-widest uppercase leading-none"><%= tt('landing.cta_start_sub', '(Register)') %></span>
+        </a>
+        <a href="/auth/login" class="jw-cta btn btn-outline font-sans font-bold px-12 rounded-lg border-2 flex !flex-col items-center justify-center py-5 h-auto min-h-[5rem]" style="border-color: #fbbf24; color: #fbbf24;">
+          <span class="block text-base leading-none"><%= tt('landing.cta_login', 'Return to Path') %></span>
+          <span class="block text-[10px] opacity-70 mt-2 font-sans tracking-widest uppercase leading-none"><%= tt('landing.cta_login_sub', '(Login)') %></span>
+        </a>
+      </div>
+      <p class="text-xs uppercase tracking-[0.25em] opacity-60 mt-6 font-sans" style="color: #ffffff;">
+        <%= tt('landing.device_note', 'Played on a computer for now. Tablets and phones will come later.') %>
+      </p>
+    </section>
+
+    <!-- Pillars: three cards led by current card art, overlapping the hero. -->
+    <% const artVer = process.env.ASSET_VER ? '?v=' + process.env.ASSET_VER : ''; // same cache-buster as the galleries %>
+    <section class="jw-pillars w-full max-w-6xl mx-auto px-4 pb-20">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+        <article class="jw-pillar rounded-xl font-sans text-center">
+          <img class="jw-pillar-img" src="/img/cards/shapeshifter.webp<%= artVer %>" alt="" width="1000" height="730" />
+          <div class="p-6">
+            <h2 class="text-xl font-bold mb-2" style="color: #fbbf24;"><%= tt('landing.pillar_narrative_title', 'No Fixed Roles') %></h2>
+            <p class="text-base-content/80 text-sm leading-relaxed"><%= tt('landing.pillar_narrative_desc', 'Discover your character through play, not predetermined archetypes.') %></p>
+          </div>
+        </article>
+        <article class="jw-pillar rounded-xl font-sans text-center">
+          <img class="jw-pillar-img" src="/img/cards/journey-together.webp<%= artVer %>" alt="" width="1000" height="730" />
+          <div class="p-6">
+            <h2 class="text-xl font-bold mb-2" style="color: #fbbf24;"><%= tt('landing.pillar_plurality_title', 'Collaborative Storytelling') %></h2>
+            <p class="text-base-content/80 text-sm leading-relaxed"><%= tt('landing.pillar_plurality_desc', 'Co-create narratives that reveal deeper truths about identity.') %></p>
+          </div>
+        </article>
+        <article class="jw-pillar rounded-xl font-sans text-center">
+          <img class="jw-pillar-img" src="/img/cards/root.webp<%= artVer %>" alt="" width="1000" height="730" />
+          <div class="p-6">
+            <h2 class="text-xl font-bold mb-2" style="color: #fbbf24;"><%= tt('landing.pillar_privacy_title', 'Continuous Growth') %></h2>
+            <p class="text-base-content/80 text-sm leading-relaxed"><%= tt('landing.pillar_privacy_desc', 'Each session builds upon the last, creating an evolving journey.') %></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Weight-of-choice band -->
+    <section class="jw-band w-full">
+      <div class="max-w-3xl mx-auto px-4 py-16 text-center">
+        <h2 class="jw-script text-5xl md:text-6xl mb-3" style="color: #fbbf24;"><%= tt('landing.weight_title', 'Every choice carries weight') %></h2>
+        <div class="jw-divider mx-auto mb-6"></div>
+        <p class="font-sans text-lg leading-relaxed" style="color: #d1d5db;">
+          <%= tt('landing.weight_body', "Your decisions don't just shape the game. They reveal aspects of yourself you might not have known existed.") %>
+        </p>
+
+        <!-- The five deck colours -->
+        <div class="flex items-center justify-center gap-4 mt-10">
+          <span class="jw-suit" style="background-color: #10b981;" title="Movement"></span>
+          <span class="jw-suit" style="background-color: #6b7280;" title="Countdown"></span>
+          <span class="jw-suit" style="background-color: #ef4444;" title="Encounter"></span>
+          <span class="jw-suit" style="background-color: #3b82f6;" title="Reflection"></span>
+          <span class="jw-suit" style="background-color: #8b5cf6;" title="Group"></span>
+        </div>
+        <p class="text-xs uppercase tracking-[0.3em] mt-4 opacity-60 font-sans" style="color: #d1d5db;">
+          <%= tt('landing.deck_caption', 'Five decks. One unfolding journey.') %>
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <%- include('partials/footer') %>
+</body>
+</html>

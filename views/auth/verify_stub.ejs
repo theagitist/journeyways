@@ -1,0 +1,44 @@
+<div class="card archival-card">
+  <div class="card-body p-10">
+    <h1 class="jw-page-title mb-6"><%= t('verify.stub_title') %></h1>
+    <p class="archival-text archival-text-sm mb-6" id="verify-stub-status"><%= t('verify.stub_status') %></p>
+
+    <form action="/auth/verify" method="post" id="verify-form" class="hidden" aria-hidden="true">
+      <%- include('../partials/csrf') %>
+      <input type="hidden" name="token" id="verify-token-input" value="">
+    </form>
+
+    <noscript>
+      <div class="alert alert-error mb-4 text-sm"><%= t('verify.stub_no_js') %></div>
+      <p class="archival-text archival-text-sm">
+        <a href="/auth/login" class="archival-link"><%= t('nav.login') %></a>
+      </p>
+    </noscript>
+  </div>
+</div>
+<script nonce="<%= typeof nonce !== 'undefined' ? nonce : '' %>">
+(function () {
+  // The verification token arrives in `location.hash` (not the URL path),
+  // so it never reaches the server's access logs. Pull it off the hash,
+  // strip the fragment from the visible URL, then submit the hidden form
+  // to POST the token in the body to /auth/verify.
+  var hash = window.location.hash || '';
+  var match = hash.match(/[#&]token=([^&]+)/);
+  if (!match) {
+    window.location.replace('/auth/login?error=missing_token');
+    return;
+  }
+  var token = decodeURIComponent(match[1]);
+  if (history && typeof history.replaceState === 'function') {
+    history.replaceState(null, '', '/auth/verify');
+  }
+  var input = document.getElementById('verify-token-input');
+  var form = document.getElementById('verify-form');
+  if (!input || !form) {
+    window.location.replace('/auth/login?error=invalid_or_expired_token');
+    return;
+  }
+  input.value = token;
+  form.submit();
+})();
+</script>

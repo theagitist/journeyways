@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="<%= language || 'en' %>" data-theme="journeyways">
+<head>
+  <%- include('partials/head', { title: (t('dashboard.title') || 'Dashboard') + ' | JOURNEYWAYS' }) %>
+  <link rel="stylesheet" href="/css/game-components.css?v=<%= typeof componentsCssBust !== 'undefined' ? componentsCssBust : (typeof appVersion !== 'undefined' ? appVersion : '0') %>" />
+</head>
+<body class="min-h-screen flex flex-col">
+  <%- include('partials/navbar') %>
+  <%# Full-bleed swing: when true, the watercolor hero.webp fills the whole page
+      (fixed, dimmed) and the tab panels + cards frost over it. Flip to false to
+      return to the bounded header band. Single toggle so it is trivial to revert. %>
+  <% const FULL_BLEED = true; %>
+  <div class="hero items-start flex-1 min-h-[calc(100vh-4rem)] <%= FULL_BLEED ? 'jw-fullbleed' : '' %>">
+    <div class="w-full max-w-6xl mx-auto px-4 py-10 flex flex-col gap-8">
+      <%# Cinematic header: a dimmed hero.webp band carrying an Italianno
+          greeting (brand-spec §9 licenses Italianno for the dashboard H1), a
+          gold divider, and the five card-suit dots (Movement, Countdown,
+          Encounter, Reflection, Group). The image is bounded to this band so the forms
+          below stay on the solid #111827 surface and remain legible. %>
+      <section class="jw-dash-hero text-center">
+        <h1 class="jw-dash-greeting"><%= tt('dashboard.greeting', 'Welcome back') %>, <%= user.username %></h1>
+        <div class="jw-divider mx-auto mt-5 mb-6"></div>
+        <div class="jw-suits" aria-hidden="true">
+          <span class="jw-suit" data-deck="Movement" style="background-color: #10b981;" title="Movement"></span>
+          <span class="jw-suit" data-deck="Countdown" style="background-color: #6b7280;" title="Countdown"></span>
+          <span class="jw-suit" data-deck="Encounter" style="background-color: #ef4444;" title="Encounter"></span>
+          <span class="jw-suit" data-deck="Reflection" style="background-color: #3b82f6;" title="Reflection"></span>
+          <span class="jw-suit" data-deck="Group" style="background-color: #8b5cf6;" title="Group"></span>
+        </div>
+        <p class="jw-dash-caption"><%= tt('dashboard.suits_caption', 'Five decks. One unfolding journey.') %></p>
+      </section>
+
+      <% if (typeof error !== 'undefined' && error) { %>
+        <div class="alert alert-error w-full">
+          <span><%= t('dashboard.error_' + error) || error %></span>
+        </div>
+      <% } %>
+
+      <%# Journeys as a tab set: Active Journeys, Join a Journey, Start a New
+          Journey. DaisyUI radio tabs (.tab/.tab-content) for the no-JavaScript
+          show/hide; each tab is a <label class="tab"> wrapping its radio with
+          real text (the input::after aria-label trick does not render reliably
+          on <input> in Chrome). Brand treatment: the tab bar and panels are
+          transparent so they sit on the page background (#111827), with a single
+          hairline rule under the row; the three tabs share equal widths
+          (flex: 1 1 0) so the active state never resizes a tab or shifts the
+          others; active is gold (#fbbf24) text over a 2px gold underline that
+          overlaps the hairline. %>
+      <style nonce="<%= typeof nonce !== 'undefined' ? nonce : '' %>">
+        .jw-journeys-tabs {
+          gap: 0;
+        }
+        .jw-journeys-tabs .tab {
+          flex: 1 1 0; min-width: 0;
+          height: auto; min-height: 0; line-height: 1.2;
+          padding: 0.85rem 0.75rem;
+          font-family: 'Inter', system-ui, -apple-system, sans-serif;
+          font-size: 0.875rem; font-weight: 600; letter-spacing: 0.01em;
+          text-align: center; white-space: nowrap;
+          color: rgba(255, 255, 255, 0.5);
+          background: transparent;
+          border: 0; border-bottom: 2px solid transparent; border-radius: 0;
+          margin-bottom: -1px; /* overlap the container hairline so the underline replaces it */
+          transition: color 0.15s ease, border-color 0.15s ease;
+        }
+        .jw-journeys-tabs .tab:hover { color: #fcd34d; }
+        .jw-journeys-tabs .tab:has(:checked) { color: #fbbf24; border-bottom-color: #fbbf24; }
+        .jw-journeys-tabs .tab:focus-within { outline: 2px solid rgba(251, 191, 36, 0.45); outline-offset: -4px; border-radius: 0.25rem; }
+        /* Frame the active panel so the tab set reads as one component; the tab
+           row's bottom hairline forms the top edge, transparent fill keeps the
+           page background (no gray box). */
+        .jw-journeys-tabs .tab-content {
+          background: transparent;
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          border-bottom-left-radius: 0.5rem;
+          border-bottom-right-radius: 0.5rem;
+        }
+        /* Cinematic header band: dimmed hero image, Italianno greeting, gold
+           divider, and the five card-suit dots. */
+        .jw-dash-hero {
+          position: relative;
+          border-radius: 0.75rem;
+          overflow: hidden;
+          padding: clamp(2.75rem, 7vw, 5rem) 1.5rem;
+          border: 1px solid rgba(255, 255, 255, 0.08);
+          background:
+            linear-gradient(180deg, rgba(17, 24, 39, 0.80) 0%, rgba(17, 24, 39, 0.52) 45%, rgba(17, 24, 39, 0.94) 100%),
+            url('/img/landing/hero.webp?v=s20261116') center / cover no-repeat;
+        }
+        .jw-dash-greeting {
+          font-family: 'Italianno', cursive;
+          color: #fbbf24;
+          font-size: clamp(2.75rem, 5vw, 4rem);
+          line-height: 1;
+          letter-spacing: 0.01em;
+          text-shadow: 0 4px 24px rgba(0, 0, 0, 0.7), 0 0 50px rgba(251, 191, 36, 0.28);
+        }
+        .jw-divider {
+          width: 6rem;
+          height: 1px;
+          background: linear-gradient(90deg, transparent, rgba(251, 191, 36, 0.6), transparent);
+        }
+        .jw-suits { display: flex; align-items: center; justify-content: center; gap: 0.9rem; }
+        .jw-suit {
+          width: 1rem; height: 1rem; border-radius: 9999px;
+          box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25), 0 1px 4px rgba(0, 0, 0, 0.4);
+        }
+        /* Easter egg: a fan of three face-up cards springs from a tapped suit
+           dot. The cards render through the shared component renderer + CSS
+           (/css/game-components.css, jw-card--compact); only the fan layout is
+           here. */
+        .jw-suit[data-deck] { cursor: pointer; transition: transform 0.12s ease; }
+        .jw-suit[data-deck]:hover { transform: scale(1.18); }
+        .jw-suit-fan {
+          position: fixed; z-index: 60; pointer-events: none;
+          transform: translate(-50%, -100%);
+        }
+        .jw-fan-card {
+          position: absolute; bottom: 0; left: 50%; width: 132px;
+          transform-origin: bottom center;
+          transform: translate(-50%, 10px) rotate(0deg) scale(0.6);
+          opacity: 0;
+          box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+          transition: transform 0.36s cubic-bezier(0.2, 0.9, 0.3, 1.2), opacity 0.24s ease;
+        }
+        .jw-suit-fan.is-open .jw-fan-card { opacity: 1; }
+        .jw-suit-fan.is-open .f0 { transform: translate(calc(-50% - 66px), -6px) rotate(-12deg) scale(1); }
+        .jw-suit-fan.is-open .f1 { transform: translate(-50%, -18px) rotate(0deg) scale(1); }
+        .jw-suit-fan.is-open .f2 { transform: translate(calc(-50% + 66px), -6px) rotate(12deg) scale(1); }
+        @media (prefers-reduced-motion: reduce) {
+          .jw-fan-card { transition: opacity 0.2s ease; }
+        }
+        .jw-dash-caption {
+          margin-top: 0.9rem;
+          font-family: 'Inter', system-ui, -apple-system, sans-serif;
+          font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.26em;
+          color: rgba(252, 211, 77, 0.85);
+          text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+        }
+        /* Active journeys as suit-accented quest cards (landing jw-pillar
+           lineage): gradient panel, gold border on hover, a soft lift. */
+        .jw-journey-card {
+          position: relative;
+          display: flex;
+          flex-direction: column;
+          background-color: #111827;
+          background-image:
+            linear-gradient(180deg, rgba(17, 24, 39, 0.86) 0%, rgba(17, 24, 39, 0.8) 55%, rgba(17, 24, 39, 0.9) 100%),
+            var(--jw-card-img, none);
+          background-size: cover;
+          background-position: center;
+          border: 1px solid #4b5563;
+          border-radius: 0.6rem;
+          padding: 1.15rem 1.25rem 1.15rem 1.5rem;
+          overflow: hidden;
+          transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+        .jw-journey-card:hover { border-color: rgba(251, 191, 36, 0.35); transform: translateY(-2px); }
+        .jw-journey-accent {
+          position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+          border-top-left-radius: 0.6rem; border-bottom-left-radius: 0.6rem;
+        }
+        /* Full-bleed swing: the watercolor fills the whole page, fixed and
+           dimmed; the header band stops re-tiling its own image and floats; the
+           tab panels and journey cards frost so the forms stay legible. */
+        .hero.jw-fullbleed {
+          background:
+            linear-gradient(180deg, rgba(17, 24, 39, 0.82) 0%, rgba(17, 24, 39, 0.9) 100%),
+            url('/img/landing/hero.webp?v=s20261116') center / cover no-repeat fixed;
+        }
+        @media (pointer: coarse) {
+          .hero.jw-fullbleed { background-attachment: scroll, scroll; }
+        }
+        .jw-fullbleed .jw-dash-hero {
+          background: linear-gradient(180deg, rgba(17, 24, 39, 0.28), rgba(17, 24, 39, 0.08));
+          border-color: rgba(255, 255, 255, 0.06);
+        }
+        .jw-fullbleed .jw-journeys-tabs .tab-content {
+          background: rgba(17, 24, 39, 0.72);
+          backdrop-filter: blur(6px);
+          -webkit-backdrop-filter: blur(6px);
+        }
+        /* Tailwind v4 preflight resets margin:0 on every element (and ::backdrop),
+           which kills the native modal's margin:auto centering and pins it to the
+           top-left. Restore centering for this dialog. */
+        #research-info-modal { margin: auto; max-height: 85vh; }
+        .jw-fullbleed .jw-journey-card {
+          background-color: rgba(17, 24, 39, 0.5);
+          background-image:
+            linear-gradient(180deg, rgba(17, 24, 39, 0.88) 0%, rgba(17, 24, 39, 0.84) 55%, rgba(17, 24, 39, 0.92) 100%),
+            var(--jw-card-img, none);
+          background-size: cover;
+          background-position: center;
+          backdrop-filter: blur(4px);
+          -webkit-backdrop-filter: blur(4px);
+        }
+      </style>
+      <div role="tablist" class="tabs jw-journeys-tabs w-full">
+        <!-- Tab 1: Active Journeys -->
+        <label role="tab" class="tab font-sans"><input type="radio" name="dash_tabs" class="sr-only" checked /><%= t('dashboard.active_title') %></label>
+        <div role="tabpanel" class="tab-content p-6 md:p-8">
+          <% if (rooms && rooms.length > 0) { %>
+            <%# Each journey takes one of the five card-suit colours as a left
+                accent, picked deterministically from its room code so a room
+                keeps the same suit across visits. %>
+            <%
+              const jwSuits = ['#10b981', '#6b7280', '#ef4444', '#3b82f6', '#8b5cf6'];
+              const jwSuitFor = function (code) {
+                let sum = 0; const str = String(code || '');
+                for (let i = 0; i < str.length; i++) { sum += str.charCodeAt(i); }
+                return jwSuits[sum % jwSuits.length];
+              };
+              // One of the original card illustrations (public/img/cards,
+              // named after the cards themselves), picked deterministically from
+              // the room code so a room always shows the same card. Dimmed
+              // heavily in CSS so it reads as a faint texture behind the text, so
+              // it uses the small (-400) variant, never the full master.
+              const JW_CARDS = ['wind', 'mirror', 'map', 'remembrance', 'shimmer', 'voice', 'left-behind', 'memory', 'reshape', 'clothing', 'steps', 'explanations', 'contradiction', 'cloud', 'expectations', 'someone-else', 'performance', 'costume', 'invisible', 'mirror-2', 'voice-2', 'box', 'shapeshifter', 'shadow', 'companion', 'echo', 'remember', 'share', 'encounter', 'commune', 'regroup'];
+              const jwCardImgFor = function (code) {
+                let sum = 0; const str = String(code || '');
+                for (let i = 0; i < str.length; i++) { sum += str.charCodeAt(i); }
+                return '/img/cards/' + JW_CARDS[sum % JW_CARDS.length] + '-400.webp'
+                  + (process.env.ASSET_VER ? '?v=' + process.env.ASSET_VER : '');
+              };
+            %>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <% rooms.forEach(function(room) { %>
+                <div class="jw-journey-card" data-room-code="<%= room.room_code %>" style="--jw-card-img: url('<%= jwCardImgFor(room.room_code) %>')">
+                  <span class="jw-journey-accent" style="background-color: <%= jwSuitFor(room.room_code) %>;" aria-hidden="true"></span>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <h3 class="font-sans font-bold text-[#ffffff] text-lg truncate"><%= room.room_name %></h3>
+                      <% if (room.purpose === 'research') { %>
+                        <button type="button" class="research-chip inline-flex items-center rounded-full border border-[#fbbf24]/50 text-[#fbbf24] text-[10px] uppercase tracking-[0.16em] px-2 py-0.5 font-sans shrink-0 cursor-pointer hover:bg-[#fbbf24]/10 transition-colors" title="<%= tt('dashboard.research_modal_title', 'What is a research room?') %>"><%= t('dashboard.research_tag') %></button>
+                      <% } %>
+                      <%# Live-updated by /js/dashboard-presence.js. Initial state
+                          is hydrated from window.DASHBOARD_DATA.initialPresence
+                          before the socket connects, so first paint matches the
+                          server's snapshot. %>
+                      <span class="online-badge-slot inline-flex"></span>
+                    </div>
+                    <p class="text-[#ffffff]/50 text-xs mt-1 uppercase tracking-wider"><%= room.room_code %><% if (room.created_at) { %> · <%= new Date(room.created_at).toLocaleDateString() %><% } %></p>
+                    <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-0.5 font-sans text-xs text-[#ffffff]/55">
+                      <%# "{active}/{total} active": active is the live presence
+                          count (updated by /js/dashboard-presence.js alongside
+                          the badge); total is the room's member count, held in
+                          data-total so the client can keep the denominator. %>
+                      <span class="active-count-slot" data-total="<%= room.member_count || 1 %>"><%= (tt('dashboard.active_count', '{count}/{total} active')).replace('{count}', room.online_count || 0).replace('{total}', room.member_count || 1) %></span>
+                      <% if (room.last_activity) { %>
+                        <span class="text-[#ffffff]/40"><%= tt('dashboard.last_active', 'Last active') %> <%= new Date(room.last_activity).toLocaleDateString() %></span>
+                      <% } %>
+                    </div>
+                    <% if (room.next_session) { %>
+                      <p class="mt-1.5 font-sans text-xs text-[#fbbf24]/90 flex items-center gap-1.5">
+                        <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#fbbf24] shrink-0"></span>
+                        <span><%= tt('dashboard.next_session', 'Next session') %>: <%= new Date(room.next_session.scheduled_at).toLocaleString() %><% if (room.next_session.title) { %> · <%= room.next_session.title %><% } %></span>
+                      </p>
+                    <% } %>
+                    <% if (room.available_at && new Date(room.available_at).getTime() > Date.now()) { %>
+                      <p class="text-[#fbbf24]/80 text-xs mt-1 font-sans"><%= (t('dashboard.available_from') || 'Opens {date}').replace('{date}', new Date(room.available_at).toLocaleString()) %></p>
+                    <% } %>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-2 mt-4">
+                    <a href="/play/<%= room.room_code %>" class="btn archival-btn btn-sm flex-1"><%= tt('dashboard.enter', 'Enter') %></a>
+                    <% if (room.created_by === user.id) { %>
+                      <a href="/rooms/<%= room.room_code %>/sessions" class="btn btn-ghost btn-sm font-sans text-[#ffffff]/60 shrink-0"><%= tt('dashboard.schedule', 'Schedule') %></a>
+                    <% } %>
+                    <% if (room.purpose === 'research' && room.room_role === 'researcher') { %>
+                      <a href="/research/<%= room.room_code %>/participants" class="btn btn-ghost btn-sm font-sans text-[#fbbf24] shrink-0"><%= tt('nav.research', 'Research') %></a>
+                    <% } %>
+                  </div>
+                </div>
+              <% }); %>
+            </div>
+          <% } else { %>
+            <div class="text-center py-10 text-[#ffffff]/55 font-sans"><%= tt('dashboard.no_active_journeys', t('dashboard.active_empty')) %></div>
+          <% } %>
+        </div>
+
+        <!-- Tab 2: Join a Journey -->
+        <label role="tab" class="tab font-sans"><input type="radio" name="dash_tabs" class="sr-only" /><%= t('dashboard.join_title') %></label>
+        <div role="tabpanel" class="tab-content p-6 md:p-8">
+          <form action="/rooms/join" method="post" class="space-y-3 max-w-md">
+            <%- include('partials/csrf') %>
+            <input type="text" name="roomCode" class="input w-full font-mono uppercase bg-base-100 border-[#ffffff]/20 text-[#ffffff] placeholder:text-[#ffffff]/40 rounded-md" placeholder="<%= t('dashboard.join_placeholder') %>" required />
+            <button type="submit" class="btn archival-btn"><%= t('dashboard.join_submit') %></button>
+          </form>
+        </div>
+
+        <!-- Tab 3: Start a New Journey -->
+        <label role="tab" class="tab font-sans"><input type="radio" name="dash_tabs" class="sr-only" /><%= t('dashboard.create_title') %></label>
+        <div role="tabpanel" class="tab-content p-6 md:p-8">
+          <form action="/play/create" method="post" class="space-y-3 max-w-md" id="form-create-room">
+            <%- include('partials/csrf') %>
+            <input type="text" name="roomName" class="input w-full font-sans bg-base-100 border-[#ffffff]/20 text-[#ffffff] placeholder:text-[#ffffff]/40 rounded-md" placeholder="<%= t('dashboard.create_placeholder') %>" required maxlength="100" />
+            <fieldset class="font-sans">
+              <legend class="text-[#ffffff]/70 text-sm mb-2"><%= t('dashboard.create_purpose_label') %></legend>
+              <label class="flex items-center gap-2 text-[#ffffff]/90 text-sm cursor-pointer">
+                <input type="radio" name="purpose" value="open_play" class="radio radio-sm" checked />
+                <span><%= t('dashboard.create_purpose_open') %></span>
+              </label>
+              <label class="flex items-center gap-2 text-[#ffffff]/90 text-sm cursor-pointer mt-1">
+                <input type="radio" name="purpose" value="research" class="radio radio-sm" />
+                <span><%= t('dashboard.create_purpose_research') %></span>
+              </label>
+              <p class="text-[#ffffff]/45 text-xs mt-2 leading-relaxed"><%= t('dashboard.create_purpose_help') %></p>
+            </fieldset>
+            <div class="font-sans">
+              <label class="text-[#ffffff]/70 text-sm block mb-1" for="create-available-at"><%= t('dashboard.create_available_label') %></label>
+              <input type="datetime-local" name="available_at" id="create-available-at" class="input w-full font-sans bg-base-100 border-[#ffffff]/20 text-[#ffffff] rounded-md" />
+              <p class="text-[#ffffff]/45 text-xs mt-2 leading-relaxed"><%= t('dashboard.create_available_help') %></p>
+            </div>
+            <div class="font-sans">
+              <label class="text-[#ffffff]/70 text-sm block mb-1" for="create-black-count"><%= tt('dashboard.create_black_label', 'Countdown (Black) cards') %></label>
+              <input type="number" name="black_count" id="create-black-count" min="0" <% if (typeof blackTotal !== 'undefined' && blackTotal) { %>max="<%= blackTotal %>" <% } %>step="1" placeholder="<%= tt('dashboard.create_black_all', 'all') %>" class="input w-full font-sans bg-base-100 border-[#ffffff]/20 text-[#ffffff] rounded-md" />
+              <p class="text-[#ffffff]/45 text-xs mt-2 leading-relaxed"><%= tt('dashboard.create_black_help', 'How many Black cards to shuffle into the piles. Leave blank for all. The game ends at the fifth one picked. You can change this later in Game Settings.') %></p>
+            </div>
+            <div class="font-sans">
+              <label class="text-[#ffffff]/70 text-sm block mb-1" for="create-countdown-end"><%= tt('dashboard.create_end_label', 'The game ends at Black card number') %></label>
+              <input type="number" name="countdown_end" id="create-countdown-end" min="1" <% if (typeof blackTotal !== 'undefined' && blackTotal) { %>max="<%= blackTotal %>" <% } %>step="1" placeholder="5" class="input w-full font-sans bg-base-100 border-[#ffffff]/20 text-[#ffffff] rounded-md" />
+              <p class="text-[#ffffff]/45 text-xs mt-2 leading-relaxed"><%= tt('dashboard.create_end_help', 'Leave blank for the fifth. The group can always agree to keep playing.') %></p>
+            </div>
+            <button type="submit" class="btn archival-btn" id="btn-create-room">
+              <%= t('dashboard.create_submit') %>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  <%# Shared explainer for the clickable RESEARCH chip on research-room cards.
+      Native <dialog>; opened by /research-chip click in the script below,
+      closed by the method="dialog" button or backdrop click (Esc also closes). %>
+  <dialog id="research-info-modal" class="rounded-lg p-0 bg-transparent backdrop:bg-black/70 w-[92%] max-w-lg">
+    <div class="bg-base-200 text-[#ffffff] border border-[#ffffff]/15 rounded-lg p-6 md:p-7">
+      <h3 class="font-sans font-bold text-lg text-[#fbbf24] mb-3"><%= tt('dashboard.research_modal_title', 'What is a research room?') %></h3>
+      <p class="font-sans text-sm text-[#ffffff]/80 leading-relaxed"><%- tt('dashboard.research_modal_body', '') %></p>
+      <form method="dialog" class="mt-5 flex justify-end">
+        <button class="btn archival-btn btn-sm max-w-[160px]"><%= tt('dashboard.research_modal_close', 'Got it') %></button>
+      </form>
+    </div>
+  </dialog>
+  <%- include('partials/footer') %>
+  <script src="/socket.io/socket.io.js"></script>
+  <%# The single component renderer must load before the inline easter-egg
+      script below runs (non-defer, so window.JWComponents is ready in time). %>
+  <script src="/js/game-components.js?v=<%= typeof componentsJsBust !== 'undefined' ? componentsJsBust : (typeof appVersion !== 'undefined' ? appVersion : '0') %>"></script>
+  <script nonce="<%= typeof nonce !== 'undefined' ? nonce : '' %>">
+    document.getElementById('form-create-room')?.addEventListener('submit', function () {
+      const btn = document.getElementById('btn-create-room');
+      if (btn && !btn.disabled) {
+        btn.disabled = true;
+        btn.classList.add('loading');
+      }
+    });
+
+    // Clickable RESEARCH chips open the shared explainer dialog.
+    const researchModal = document.getElementById('research-info-modal');
+    document.querySelectorAll('.research-chip').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        if (researchModal && typeof researchModal.showModal === 'function') researchModal.showModal();
+      });
+    });
+    // Close when the click lands on the backdrop (outside the modal box).
+    if (researchModal) {
+      researchModal.addEventListener('click', function (e) {
+        if (e.target === researchModal) researchModal.close();
+      });
+    }
+
+    // Easter egg: tapping a suit dot fans out three random face-up cards of that
+    // deck, built by THE shared component renderer (window.JWComponents) so they
+    // match the galleries, the game table and the website exactly.
+    var JW_SUITS = <%- JSON.stringify(suitDecks || {}) %>;
+    (function () {
+      if (!window.JWComponents) return;
+      var openFan = null;
+      var nodeFromHTML = window.JWComponents.nodeFromHTML;
+      function pick3(list) {
+        var pool = list.slice();
+        for (var i = pool.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var t = pool[i]; pool[i] = pool[j]; pool[j] = t;
+        }
+        var out = pool.slice(0, 3);
+        while (out.length && out.length < 3) out.push(pool[out.length % pool.length]);
+        return out;
+      }
+      function closeFan() {
+        if (!openFan) return;
+        var f = openFan; openFan = null;
+        f.classList.remove('is-open');
+        setTimeout(function () { f.remove(); }, 360);
+      }
+      document.querySelectorAll('.jw-suit[data-deck]').forEach(function (dot) {
+        dot.addEventListener('click', function (e) {
+          e.stopPropagation();
+          closeFan();
+          var deck = JW_SUITS[dot.getAttribute('data-deck')];
+          if (!deck || !deck.cards || !deck.cards.length) return;
+          var picks = pick3(deck.cards);
+          var rect = dot.getBoundingClientRect();
+          var fan = document.createElement('div');
+          fan.className = 'jw-suit-fan';
+          fan.style.left = (rect.left + rect.width / 2) + 'px';
+          fan.style.top = rect.top + 'px';
+          picks.forEach(function (c, i) {
+            var node = nodeFromHTML(window.JWComponents.cardFace({
+              color: deck.color, deckSlug: deck.slug, isText: c.isText,
+              title: c.title, content: c.content, author: c.author,
+              number: c.number, image: c.image, alt: c.alt
+            }, {}));
+            if (!node) return;
+            node.classList.add('jw-fan-card', 'f' + i);
+            fan.appendChild(node);
+          });
+          document.body.appendChild(fan);
+          openFan = fan;
+          requestAnimationFrame(function () { fan.classList.add('is-open'); });
+          setTimeout(closeFan, 3200);
+        });
+      });
+      document.addEventListener('click', closeFan);
+      window.addEventListener('scroll', closeFan, { passive: true });
+    })();
+
+    // Data bootstrap for /js/dashboard-presence.js. Initial presence is a
+    // snapshot rendered server-side and replayed on first paint; subsequent
+    // updates arrive via the socket.
+    window.DASHBOARD_DATA = {
+      currentUserId: <%- JSON.stringify(user.id) %>,
+      roomCodes: <%- JSON.stringify(rooms.map(function (r) { return r.room_code; })) %>,
+      initialPresence: <%- JSON.stringify(rooms.reduce(function (acc, r) { acc[r.room_code] = { count: r.online_count || 0, members: r.online_members || [] }; return acc; }, {})) %>,
+      i18n: {
+        online: <%- JSON.stringify(tt('dashboard.online', 'online')) %>,
+        you: <%- JSON.stringify(tt('dashboard.you', 'you')) %>,
+        active: <%- JSON.stringify(tt('dashboard.active_count', '{count} active')) %>
+      }
+    };
+  </script>
+  <script src="/js/dashboard-presence.js?v=<%= typeof dashboardJsBust !== 'undefined' ? dashboardJsBust : (typeof appVersion !== 'undefined' ? appVersion : '0') %>" nonce="<%= typeof nonce !== 'undefined' ? nonce : '' %>" defer></script>
+</body>
+</html>

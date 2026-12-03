@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="<%= typeof language !== 'undefined' ? language : 'en' %>" data-theme="journeyways">
+<head>
+  <%- include('../partials/head', { title: tt('admin.pending_deletions_title', 'Pending Deletions') + ' | JOURNEYWAYS' }) %>
+</head>
+<body class="min-h-screen flex flex-col">
+  <%- include('../partials/navbar') %>
+  <main class="flex-1 w-full max-w-6xl mx-auto px-4 py-10 bg-[var(--bg-primary)]">
+    <article class="w-full max-w-full p-8 rounded-lg border border-[var(--border-color)] bg-[var(--bg-primary)]">
+      <nav class="tabs tabs-lifted oversight-tabs flex justify-start gap-2 mb-6" role="tablist" aria-label="<%= tt('admin.oversight_tabs', 'Oversight sections') %>">
+        <a href="dashboard" role="tab" class="tab tab-bordered text-sm font-semibold text-white/70 bg-stone-800/40 hover:text-white hover:bg-stone-700/50 transition-colors"><%= tt('admin.tab_players', 'Players') %></a>
+        <a href="rooms" role="tab" class="tab tab-bordered text-sm font-semibold text-white/70 bg-stone-800/40 hover:text-white hover:bg-stone-700/50 transition-colors"><%= tt('admin.tabs.journeys', tt('admin.tab_journeys', 'Journeys')) %></a>
+        <a href="pending-deletions" role="tab" aria-current="page" class="tab tab-bordered text-sm font-semibold tab-active bg-stone-100 text-stone-900"><%= tt('admin.tab_pending_deletions', 'Pending Deletions') %></a>
+        <a href="system" role="tab" class="tab tab-bordered text-sm font-semibold text-white/70 bg-stone-800/40 hover:text-white hover:bg-stone-700/50 transition-colors"><%= tt('admin.tabs.system', tt('admin.tab_system', 'System')) %></a>
+      </nav>
+
+      <% if (typeof flashSuccess !== 'undefined' && flashSuccess) { %>
+        <div class="alert alert-success mb-4 text-sm"><%= flashSuccess %></div>
+      <% } %>
+      <% if (typeof flashError !== 'undefined' && flashError) { %>
+        <div class="alert alert-error mb-4 text-sm"><%= flashError %></div>
+      <% } %>
+
+      <% if (!pendingDeletions || pendingDeletions.length === 0) { %>
+        <p class="archival-text archival-text-sm"><%= tt('admin.pending_deletions_empty', 'No accounts are scheduled for deletion.') %></p>
+      <% } else { %>
+        <div class="overflow-x-auto">
+          <table class="table table-zebra">
+            <thead>
+              <tr>
+                <th><%= tt('admin.col_username', 'Username') %></th>
+                <th><%= tt('admin.col_email', 'Email') %></th>
+                <th><%= tt('admin.col_scheduled', 'Scheduled deletion') %></th>
+                <th><%= tt('admin.col_emails_sent', 'Reminders sent') %></th>
+                <th><%= tt('admin.col_actions', 'Actions') %></th>
+              </tr>
+            </thead>
+            <tbody>
+              <% pendingDeletions.forEach(function(row) { %>
+                <% var dateLabel = new Date(row.pending_delete_at).toLocaleDateString(language === 'fr' ? 'fr-FR' : language === 'es' ? 'es-ES' : 'en-US', { dateStyle: 'long' }); %>
+                <% var overdue = new Date(row.pending_delete_at) <= new Date(); %>
+                <tr>
+                  <td><%= row.username %></td>
+                  <td><%= row.email %></td>
+                  <td>
+                    <%= dateLabel %>
+                    <% if (overdue) { %>
+                      <span class="badge badge-error badge-sm ml-2"><%= tt('admin.pending_overdue', 'overdue') %></span>
+                    <% } %>
+                  </td>
+                  <td>
+                    <% if (row.deletion_warning_sent_at) { %>
+                      <%= tt('admin.pending_warning_sent', 'Final warning') %>
+                    <% } else if (row.deletion_midway_sent_at) { %>
+                      <%= tt('admin.pending_midway_sent', 'Midway') %>
+                    <% } else { %>
+                      <%= tt('admin.pending_initial_only', 'Initial only') %>
+                    <% } %>
+                  </td>
+                  <td class="space-x-2 whitespace-nowrap">
+                    <form action="pending-deletions/<%= row.id %>/cancel" method="post" class="inline">
+                      <%- include('../partials/csrf') %>
+                      <button type="submit" class="btn btn-sm btn-success"><%= tt('admin.pending_cancel_btn', 'Cancel') %></button>
+                    </form>
+                    <form action="pending-deletions/<%= row.id %>/delete-now" method="post" class="inline" onsubmit="return confirm('<%= tt('admin.pending_delete_now_confirm', 'Permanently delete this account immediately? This cannot be undone.').replace(/'/g, "\\u0027") %>');">
+                      <%- include('../partials/csrf') %>
+                      <button type="submit" class="btn btn-sm btn-error"><%= tt('admin.pending_delete_now_btn', 'Delete now') %></button>
+                    </form>
+                  </td>
+                </tr>
+              <% }); %>
+            </tbody>
+          </table>
+        </div>
+      <% } %>
+    </article>
+  </main>
+  <%- include('../partials/footer') %>
+</body>
+</html>

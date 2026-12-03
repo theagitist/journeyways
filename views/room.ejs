@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="<%= language || 'en' %>" data-theme="journeyways">
+<head>
+  <%- include('partials/head', { title: (room && room.room_name) ? `${room.room_name} | JOURNEYWAYS` : 'JOURNEYWAYS' }) %>
+  <meta name="csrf-token" content="<%= typeof csrfToken !== 'undefined' ? csrfToken : '' %>">
+  <link rel="stylesheet" href="/css/lightbox.css?v=<%= typeof cssBust !== 'undefined' ? cssBust : (typeof appVersion !== 'undefined' ? appVersion : '0') %>" />
+  <link rel="stylesheet" href="/css/game-components.css?v=<%= typeof componentsCssBust !== 'undefined' ? componentsCssBust : (typeof appVersion !== 'undefined' ? appVersion : '0') %>" />
+  <link rel="stylesheet" href="/css/game-table.css?v=<%= typeof tableCssBust !== 'undefined' ? tableCssBust : (typeof appVersion !== 'undefined' ? appVersion : '0') %>" />
+  <style nonce="<%= locals.nonce || '' %>">
+    /* Room view: atmospheric transitions */
+    .room-drawer .drawer-content {
+      background: linear-gradient(rgba(17, 24, 39, 0.92), rgba(17, 24, 39, 0.96));
+    }
+    .lobby-overlay {
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+    #canvas-container {
+      min-height: 60vh;
+      background: rgba(17, 24, 39, 0.6);
+      border-radius: 0.5rem;
+      transition: opacity 0.4s ease;
+    }
+    .phase-journey #canvas-container { opacity: 1; }
+    .phase-lobby #canvas-container { opacity: 0.3; pointer-events: none; }
+    #sketchpad-canvas { display: block; margin: 0; padding: 0; }
+    .sketchpad-wrapper .canvas-container {
+      margin: 0 auto;
+      overflow: hidden;
+      padding: 0 !important;
+    }
+    .sketchpad-wrapper .canvas-container canvas {
+      display: block;
+      margin: 0;
+      padding: 0;
+      border: none;
+    }
+    .journal-status { transition: opacity 0.25s ease; }
+    .sketchpad-toolbar .range { --range-shdw: 201 162 39; }
+    #origins-page, #journal-log-page { transition: opacity 0.3s ease; }
+    #journal-sidebar { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    /* Play view has no navbar at all. Site-wide nav lives in a hamburger
+       inside the journal header (see #room-menu-button). */
+    #autosave-status {
+      min-width: 3rem;
+      transition: opacity 0.5s ease-in-out;
+    }
+    #autosave-status.autosave-neutral { color: rgba(255, 255, 255, 0.6); }
+    #autosave-status.autosave-saving { color: rgba(251, 191, 36, 0.9); }
+    #autosave-status.autosave-saved { color: #10b981; }
+    #autosave-status.autosave-error { color: #ef4444; }
+    .origins-question .label-text { font-weight: 600; color: rgba(255, 255, 255, 0.8); }
+    /* Long questions wrap instead of running past the panel's edge. */
+    .origins-question .label { white-space: normal; }
+    .sketchpad-swatch.sketchpad-active { box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.6); }
+    .sketchpad-wrapper {
+      /* Cream paper for the journal canvas (brand-spec §9 exception). */
+      background-color: #f4f1ea;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      border-radius: 0.375rem;
+      padding: 0;
+      overflow: hidden;
+    }
+    #journal-sidebar { transition: width 0.3s ease; }
+    #journal-sidebar.sidebar-resizing { transition: none; }
+    /* The journal panel floats over the left of the table (see "Journal panel"
+       in /css/game-table.css). The maximize button only widens it. */
+    #journal-resize-handle {
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 6px;
+      background: transparent;
+      cursor: col-resize;
+      z-index: 10;
+    }
+    #journal-resize-handle:hover { background: rgba(251, 191, 36, 0.2); }
+    .sketchpad-canvas-container {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+    }
+  </style>
+</head>
+<body class="min-h-screen">
+  <% if (!room) { %>
+    <%- include('partials/navbar') %>
+    <main class="flex-1 min-h-[calc(100vh-4rem)] flex items-center justify-center p-4">
+      <div class="bg-base-200/80 p-6 rounded-lg border border-base-content/10 shadow-lg text-center max-w-md">
+        <p class="text-base-content/80"><%= t('room.notFound') %></p>
+      </div>
+    </main>
+    <%- include('partials/footer') %>
+  <% } else {
+    // var, not const: the bottom bar, outside this block, reads these too.
+    var phase = (room.current_state && room.current_state.phase) ? room.current_state.phase : 'LOBBY';
+    // A game already under way (cards or tiles on the table) opens with the
+    // journal closed, like the chat; room-client.js reopens it if the player
+    // had it open last time.
+    const tablePlaced = (room.current_state && room.current_state.table && room.current_state.table.placed) || [];
+    var journalStartsHidden = phase === 'JOURNEY' && tablePlaced.length > 0;
+    var isCreator = user && room.created_by === user.id;
+    // Organizers (creator, researcher of a research room, or admin) get the
+    // Game Settings submenu and may change the black-card count / reshuffle.
+    var isOrganizer = isCreator
+      || (typeof viewerIsResearcher !== 'undefined' && viewerIsResearcher)
+      || (user && user.role === 'admin');
+    let charData = {};
+    if (journal && journal.character_data) {
+      try {
+        charData = typeof journal.character_data === 'string' ? JSON.parse(journal.character_data) : journal.character_data;
+      } catch (_) {}
+    }
+    // The piece picture is served by /play/:roomCode/piece/:userId; keep the
+    // (large) data URL out of the page.
+    if (charData && charData.piece) {
+      charData = Object.assign({}, charData);
+      delete charData.piece;
+    }
+  %>
+  <div class="drawer lg:drawer-open room-drawer min-h-screen<%= journalStartsHidden ? ' journal-drawer-hidden' : '' %>" data-phase="<%= phase %>">
+    <input id="room-drawer" type="checkbox" class="drawer-toggle" />
+    <div class="drawer-content flex flex-col min-h-screen">
+      <main class="relative flex-1 flex flex-col <%= phase === 'JOURNEY' ? 'phase-journey' : 'phase-lobby' %>">
+        <% if (phase === 'LOBBY') { %>
+          <div class="lobby-overlay flex-1 flex items-center justify-center p-4" id="lobby-overlay">
+            <div class="bg-base-200/90 backdrop-blur-sm p-8 rounded-xl border border-base-content/10 shadow-2xl text-center max-w-lg transition-all duration-400">
+              <h2 class="text-3xl font-bold text-primary mb-2 tracking-tight"><%= t('room.lobby_title') %></h2>
+              <h1 class="text-2xl font-semibold text-base-content/90 mb-1"><%= room.room_name %></h1>
+              <p class="text-base-content/70 text-sm tracking-wide uppercase mb-2 font-mono"><%= room.room_code %></p>
+              <% if (room.purpose === 'research') { %>
+                <p class="mb-4">
+                  <span class="inline-flex items-center rounded-full border border-primary/50 text-primary text-[11px] uppercase tracking-[0.18em] px-3 py-1"><%= t('room.research_badge') %></span>
+                </p>
+              <% } %>
+              <div id="lobby-roster" class="mb-6 hidden">
+                <p id="lobby-roster-count" class="text-base-content/60 text-xs uppercase tracking-wider mb-2"></p>
+                <ul id="lobby-roster-list" class="flex flex-wrap justify-center gap-2"></ul>
+              </div>
+              <p class="text-base-content/80 mb-6 text-sm leading-relaxed"><%= t('room.lobby_welcome') %></p>
+              <% if (isCreator) { %>
+                <button type="button" class="btn btn-primary" id="btn-start-journey" aria-label="<%= t('room.start_journey') %>">
+                  <%= t('room.start_journey') %>
+                </button>
+              <% } %>
+            </div>
+          </div>
+        <% } %>
+        <div id="canvas-container" class="flex-1 m-4 rounded-lg overflow-hidden <%= phase === 'JOURNEY' ? 'block' : 'hidden' %>" style="<%= phase === 'JOURNEY' ? '' : 'display: none;' %>">
+          <% if (phase === 'JOURNEY') { %>
+            <!-- Fabric.js canvas will be mounted here -->
+          <% } %>
+        </div>
+        <%# Text chat and log: a translucent panel that floats over the right of the
+            table (the board keeps its size), opened from the bottom bar. Filled by
+            /js/room-chat.js with the chat messages and, between them, the log of
+            game actions that game-table.js hands over. Every room's chat is saved
+            with the room; the note under the title says so, and in a research
+            room that it is part of the study. %>
+        <aside id="room-chat" class="jw-chat is-closed" aria-label="<%= tt('chat.title', 'Chat') %>">
+          <header class="jw-chat-head">
+            <h2 class="jw-chat-title"><%= tt('chat.title', 'Chat') %></h2>
+            <button type="button" id="chat-close" class="jw-chat-close" aria-label="<%= tt('chat.close', 'Close chat') %>" title="<%= tt('chat.close', 'Close chat') %>">&times;</button>
+          </header>
+          <p class="jw-chat-note"><%= room.purpose === 'research'
+            ? tt('chat.saved_note', 'In this research room, the chat and the log of game actions are saved for the study.')
+            : tt('chat.kept_note', 'The chat and the log of game actions are saved with this room. You can delete your own messages.') %></p>
+          <label class="jw-chat-filter"><input type="checkbox" id="chat-show-log" checked /> <span><%= tt('chat.show_actions', 'Show game actions') %></span></label>
+          <button type="button" id="chat-earlier" class="jw-chat-earlier" hidden><%= tt('chat.earlier', 'Show earlier messages') %></button>
+          <p id="chat-empty" class="jw-chat-empty"><%= tt('chat.empty', 'No messages yet.') %></p>
+          <ol id="chat-list" class="jw-chat-list" aria-live="polite"></ol>
+          <form id="chat-form" class="jw-chat-form" autocomplete="off">
+            <input id="chat-input" class="jw-chat-input" type="text" maxlength="500" placeholder="<%= tt('chat.placeholder', 'Write a message') %>" aria-label="<%= tt('chat.placeholder', 'Write a message') %>" />
+            <button type="submit" class="btn btn-primary btn-sm"><%= tt('chat.send', 'Send') %></button>
+          </form>
+        </aside>
+      </main>
+      <%# No visible footer in the play view: the canvas wants every pixel
+          and the user has already seen the privacy / license / status
+          links on the landing, login, register, and dashboard pages.
+          We still need partials/foot for the session heartbeat script. %>
+      <%- include('partials/foot') %>
+    </div>
+    <div class="drawer-side relative journal-cover"><%# starts wide (maximized); the panel button restores 350px %>
+      <label for="room-drawer" aria-label="<%= t('room.open_journal') %>" class="drawer-overlay"></label>
+      <div id="journal-resize-handle" aria-label="Resize sidebar"></div>
+      <aside id="journal-sidebar" class="min-h-full bg-archival-bg flex flex-col" style="width: max(350px, 40vw);">
+        <div class="flex items-center justify-between gap-2 p-2 border-b border-base-content/10 shrink-0">
+          <div class="flex items-center gap-2 min-w-0 flex-1">
+            <h3 class="archival-title text-sm mb-0 uppercase tracking-wider px-2 shrink-0 text-archival-gold"><%= t('room.private_journal') %></h3>
+            <span id="autosave-status" class="text-xs font-sans autosave-neutral" aria-live="polite"></span>
+          </div>
+          <div class="flex gap-1 items-center shrink-0">
+            <button type="button" class="btn btn-ghost btn-xs" id="toggle-expand" aria-label="<%= t('room.sidebar_maximize') %>" title="<%= t('room.sidebar_maximize') %>">
+              <svg id="toggle-expand-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" /></svg>
+            </button>
+            <button type="button" id="sidebar-hide" class="jw-chat-close" aria-label="<%= t('room.sidebar_hide') %>" title="<%= t('room.sidebar_hide') %>">&times;</button>
+          </div>
+        </div>
+        <div class="archival-card max-w-full flex-1 overflow-hidden flex flex-col relative min-h-0">
+          <div class="card-body p-4 overflow-y-auto flex-1 min-h-0">
+            <div id="origins-page" class="<%= (charData && (charData.journal_state === 'journal' || charData.journal_state === 'JOURNEYING')) ? 'hidden' : '' %>">
+              <form id="character-origins-form" class="space-y-6">
+                <h4 class="text-base font-bold text-base-content"><%= t('room.character_origins') %></h4>
+                <div class="form-control origins-question">
+                  <label class="label py-1"><span class="label-text text-base-content/80 text-sm font-semibold"><%= t('room.origins_where_from') %></span></label>
+                  <textarea name="where_from" class="textarea textarea-bordered bg-archival-bg/50 border-archival-border text-archival-paper text-sm min-h-[4rem] leading-relaxed focus:border-primary/50 focus:ring-2 focus:ring-primary/20 origins-input" placeholder="<%= t('room.origins_where_from_placeholder') %>"><%= (charData && charData.where_from) ? charData.where_from : '' %></textarea>
+                </div>
+                <div class="form-control origins-question">
+                  <label class="label py-1"><span class="label-text text-base-content/80 text-sm font-semibold"><%= t('room.origins_where_now') %></span></label>
+                  <textarea name="where_now" class="textarea textarea-bordered bg-archival-bg/50 border-archival-border text-archival-paper text-sm min-h-[4rem] leading-relaxed focus:border-primary/50 focus:ring-2 focus:ring-primary/20 origins-input" placeholder="<%= t('room.origins_where_now_placeholder') %>"><%= (charData && charData.where_now) ? charData.where_now : '' %></textarea>
+                </div>
+                <div class="form-control origins-question">
+                  <label class="label py-1"><span class="label-text text-base-content/80 text-sm font-semibold"><%= t('room.origins_what_who') %></span></label>
+                  <textarea name="what_who" class="textarea textarea-bordered bg-archival-bg/50 border-archival-border text-archival-paper text-sm min-h-[4rem] leading-relaxed focus:border-primary/50 focus:ring-2 focus:ring-primary/20 origins-input" placeholder="<%= t('room.origins_what_who_placeholder') %>"><%= (charData && charData.what_who) ? charData.what_who : '' %></textarea>
+                </div>
+                <div class="form-control origins-question">
+                  <label class="label py-1"><span class="label-text text-base-content/80 text-sm font-semibold"><%= t('room.origins_why') %></span></label>
+                  <textarea name="why" class="textarea textarea-bordered bg-archival-bg/50 border-archival-border text-archival-paper text-sm min-h-[4rem] leading-relaxed focus:border-primary/50 focus:ring-2 focus:ring-primary/20 origins-input" placeholder="<%= t('room.origins_why_placeholder') %>"><%= (charData && charData.why) ? charData.why : '' %></textarea>
+                </div>
+                <div class="form-control">
+                  <label class="label py-1"><span class="label-text text-base-content/80 text-sm font-semibold"><%= t('room.origins_sketchpad') %></span></label>
+                  <div class="sketchpad-toolbar flex flex-wrap items-center gap-2 mb-2">
+                    <div class="join join-horizontal">
+                      <button type="button" class="btn join-item btn-sm btn-outline btn-primary" id="sketchpad-pen" aria-label="<%= t('room.origins_pen') %>"><%= t('room.origins_pen') %></button>
+                      <button type="button" class="btn join-item btn-sm btn-outline" id="sketchpad-eraser" aria-label="<%= t('room.origins_eraser') %>"><%= t('room.origins_eraser') %></button>
+                    </div>
+                    <div class="flex items-center gap-1">
+                      <span class="sketchpad-swatch w-5 h-5 rounded-full border-2 border-base-content/20 cursor-pointer transition-all hover:scale-110" data-color="#2D2D2D" style="background-color:#2D2D2D" aria-label="Ink"></span>
+                      <span class="sketchpad-swatch w-5 h-5 rounded-full border-2 border-base-content/20 cursor-pointer transition-all hover:scale-110" data-color="#7A6F5D" style="background-color:#7A6F5D" aria-label="Stone"></span>
+                      <span class="sketchpad-swatch w-5 h-5 rounded-full border-2 border-base-content/20 cursor-pointer transition-all hover:scale-110" data-color="#4E5E4A" style="background-color:#4E5E4A" aria-label="Moss"></span>
+                      <span class="sketchpad-swatch w-5 h-5 rounded-full border-2 border-base-content/20 cursor-pointer transition-all hover:scale-110" data-color="#8C4B3E" style="background-color:#8C4B3E" aria-label="Terracotta"></span>
+                      <span class="sketchpad-swatch sketchpad-active w-5 h-5 rounded-full border-2 border-base-content/20 cursor-pointer transition-all hover:scale-110" data-color="#A69076" style="background-color:#A69076" aria-label="Sand"></span>
+                    </div>
+                    <div class="flex items-center gap-1 min-w-0">
+                      <input type="range" id="sketchpad-brush-size" min="1" max="24" value="2" class="range range-primary w-20 h-2" aria-label="<%= t('room.origins_brush_size') %>" />
+                    </div>
+                    <button type="button" class="btn btn-sm btn-ghost" id="sketchpad-undo" aria-label="<%= t('room.origins_undo') %>" title="<%= t('room.origins_undo') %>">
+                      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6" /></svg>
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline" id="sketchpad-upload"><%= tt('room.origins_upload', 'Upload a picture') %></button>
+                    <input type="file" id="sketchpad-upload-input" accept="image/*" class="hidden" />
+                    <button type="button" class="btn btn-sm btn-ghost text-error/80" id="sketchpad-clear" aria-label="<%= t('room.origins_clear') %>" title="<%= t('room.origins_clear') %>">
+                      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                    </button>
+                  </div>
+                  <div class="sketchpad-canvas-container">
+                    <div class="sketchpad-wrapper p-0 overflow-hidden">
+                      <canvas id="sketchpad-canvas" width="300" height="300"></canvas>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-control origins-question">
+                  <label class="label py-1"><span class="label-text text-base-content/80 text-sm font-semibold"><%= t('room.origins_my_name') %></span></label>
+                  <input type="text" name="my_name" id="origins-my-name" class="input input-bordered input-sm bg-archival-bg/50 border-archival-border text-archival-paper focus:border-primary/50 focus:ring-2 focus:ring-primary/20 origins-input" placeholder="<%= t('room.origins_my_name_placeholder') %>" value="<%= (charData && charData.my_name) ? charData.my_name : '' %>" />
+                  <div id="name-validation-alert" class="alert alert-error text-error text-xs mt-1 hidden py-1 px-2"><%= t('room.validation_name_required') %></div>
+                </div>
+                <div class="form-control origins-question">
+                  <label class="label py-1"><span class="label-text text-base-content/80 text-sm font-semibold"><%= t('room.origins_goal') %></span></label>
+                  <textarea name="goal" class="textarea textarea-bordered bg-archival-bg/50 border-archival-border text-archival-paper text-sm min-h-[4rem] leading-relaxed focus:border-primary/50 focus:ring-2 focus:ring-primary/20 origins-input" placeholder="<%= t('room.origins_goal_placeholder') %>"><%= (charData && charData.goal) ? charData.goal : '' %></textarea>
+                </div>
+              </form>
+              <div class="mt-6 pt-4 border-t border-base-content/10 space-y-2">
+                <button type="button" class="btn btn-outline btn-block btn-sm" id="export-identity-btn"><%= t('room.export_identity') %></button>
+                <button type="button" class="btn btn-primary btn-block font-semibold text-base" id="origins-done-btn"><%= t('room.origins_done') %></button>
+              </div>
+            </div>
+            <div id="journal-log-page" class="<%= (charData && (charData.journal_state === 'journal' || charData.journal_state === 'JOURNEYING')) ? '' : 'hidden' %>">
+              <div class="flex items-baseline justify-between gap-3 mb-4">
+                <h2 id="journal-summary-name" class="text-xl font-bold text-primary truncate min-w-0"><%= (charData && charData.my_name) ? charData.my_name : '' %></h2>
+                <button type="button" id="back-to-origins-btn" class="btn btn-ghost btn-xs shrink-0" title="<%= tt('room.edit', 'Edit') %>"><%= tt('room.edit', 'Edit') %></button>
+              </div>
+              <div id="journal-sketch-frame" class="rounded-lg border border-base-content/10 overflow-hidden bg-base-100 hidden">
+                <img id="journal-sketch-img" alt="" class="block w-full h-auto" />
+              </div>
+              <%# Journal entries: the player's own, oldest first; read, add, edit, delete
+                  (filled and saved by /js/room-journal.js, stored in journals.story_entries). %>
+              <h3 class="archival-title text-xs uppercase tracking-wider text-archival-gold mt-6 mb-2"><%= tt('room.journal_entries_title', 'Entries') %></h3>
+              <p id="journal-entries-empty" class="text-sm text-base-content/50 italic hidden"><%= tt('room.journal_entries_empty', 'No entries yet. Write the first one below.') %></p>
+              <ol id="journal-entries-list" class="space-y-4"></ol>
+              <form id="journal-entry-form" class="mt-5 space-y-2">
+                <%# Wider than the entries (out to the panel's edges) and tall; no prompt text. %>
+                <textarea id="journal-entry-text" maxlength="20000" class="textarea textarea-bordered block w-[calc(100%+1.5rem)] -mx-3 bg-archival-bg/50 border-archival-border text-archival-paper text-base min-h-[18rem] leading-relaxed resize-y focus:border-primary/50 focus:ring-2 focus:ring-primary/20" aria-label="<%= tt('room.journal_add_entry', 'Add entry') %>"></textarea>
+                <div id="journal-entry-drawing" class="jw-entry-drawing hidden">
+                  <img alt="" />
+                  <button type="button" class="jw-chat-close" id="journal-entry-drawing-remove" aria-label="<%= tt('room.journal_remove_drawing', 'Remove the drawing') %>" title="<%= tt('room.journal_remove_drawing', 'Remove the drawing') %>">&times;</button>
+                </div>
+                <div class="flex gap-2">
+                  <button type="button" id="journal-entry-draw" class="btn btn-outline btn-sm"><%= tt('room.journal_draw', 'Draw') %></button>
+                  <button type="submit" class="btn btn-primary btn-sm flex-1 font-semibold"><%= tt('room.journal_add_entry', 'Add entry') %></button>
+                </div>
+              </form>
+              <%# The closing character sheet: the Player Booklet's second sheet, shown
+                  once the game has ended (or once filled in). Saved by
+                  /js/room-journal.js to journals.reflection_data. %>
+              <section id="closing-sheet" class="mt-8 pt-5 border-t border-base-content/10 hidden" aria-labelledby="closing-title">
+                <h3 id="closing-title" class="archival-title text-xs uppercase tracking-wider text-archival-gold mb-1"><%= tt('room.closing_title', 'Closing character sheet') %></h3>
+                <p class="text-sm text-base-content/70 mb-4"><%= tt('room.closing_intro', 'The game has ended. See how your character developed: what changed, and what stayed the same.') %></p>
+                <form id="closing-form" class="space-y-4">
+                  <% [['where_now','textarea'],['who_now','textarea'],['what_changed','textarea'],['look_now','drawing'],['my_name','input'],['story_title','input'],['one_word','input'],['one_question','textarea'],['revisit','textarea']].forEach(function (q) { %>
+                    <div class="flex flex-col gap-1">
+                      <label class="label py-1" for="closing-<%= q[0] %>"><span class="label-text text-base-content/80 text-sm font-semibold"><%= t('room.closing_' + q[0]) %></span></label>
+                      <% if (q[1] === 'drawing') { %>
+                        <div class="jw-closing-portrait">
+                          <img id="closing-portrait-img" alt="" class="hidden" />
+                          <button type="button" id="closing-<%= q[0] %>" class="btn btn-outline btn-sm"><%= tt('room.journal_draw', 'Draw') %></button>
+                        </div>
+                      <% } else if (q[1] === 'input') { %>
+                        <input type="text" id="closing-<%= q[0] %>" name="<%= q[0] %>" maxlength="5000" class="input input-bordered input-sm w-full bg-archival-bg/50 border-archival-border text-archival-paper" />
+                      <% } else { %>
+                        <textarea id="closing-<%= q[0] %>" name="<%= q[0] %>" maxlength="5000" class="textarea textarea-bordered w-full bg-archival-bg/50 border-archival-border text-archival-paper text-sm min-h-[4rem] leading-relaxed"></textarea>
+                      <% } %>
+                    </div>
+                  <% }); %>
+                </form>
+              </section>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+  <script src="/js/vendor/fabric.min.js"></script>
+  <script src="/js/vendor/jspdf.umd.min.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script nonce="<%= typeof nonce !== 'undefined' ? nonce : '' %>">
+    // Data + i18n bootstrap for /js/room-client.js. Kept inline because these
+    // values come from EJS render context.
+    window.ROOM_DATA = {
+      roomCode: <%- JSON.stringify(room && room.room_code) %>,
+      charData: <%- JSON.stringify((typeof charData !== 'undefined') ? charData : null) %>,
+      journalEntries: <%- JSON.stringify((journal && Array.isArray(journal.story_entries)) ? journal.story_entries : []) %>,
+      closing: <%- JSON.stringify((journal && journal.reflection_data) || null) %>,
+      isReviewer: <%- JSON.stringify(!!(user && room && (room.created_by === user.id || user.role === 'admin' || (journal && journal.room_role === 'researcher')))) %>,
+      i18n: {
+        journal_saving: <%- JSON.stringify(t('room.journal_saving')) %>,
+        journal_saved: <%- JSON.stringify(t('room.journal_saved')) %>,
+        journal_save_failed: <%- JSON.stringify(t('room.journal_save_failed')) %>,
+        sidebar_restore: <%- JSON.stringify(t('room.sidebar_restore')) %>,
+        sidebar_maximize: <%- JSON.stringify(t('room.sidebar_maximize')) %>,
+        validation_name_required: <%- JSON.stringify(t('room.validation_name_required') || 'Please enter your name.') %>,
+        character_origins: <%- JSON.stringify(t('room.character_origins') || '') %>,
+        origins_my_name: <%- JSON.stringify(t('room.origins_my_name') || '') %>,
+        origins_where_from: <%- JSON.stringify(t('room.origins_where_from') || '') %>,
+        origins_where_now: <%- JSON.stringify(t('room.origins_where_now') || '') %>,
+        origins_what_who: <%- JSON.stringify(t('room.origins_what_who') || '') %>,
+        origins_why: <%- JSON.stringify(t('room.origins_why') || '') %>,
+        origins_goal: <%- JSON.stringify(t('room.origins_goal') || '') %>,
+        origins_sketchpad: <%- JSON.stringify(t('room.origins_sketchpad') || '') %>,
+        device_phone_continue: <%- JSON.stringify(t('room.device_phone_continue')) %>,
+        travellers_waiting_one: <%- JSON.stringify(t('room.travellers_waiting_one')) %>,
+        travellers_waiting_other: <%- JSON.stringify(t('room.travellers_waiting_other')) %>,
+        you: <%- JSON.stringify(tt('dashboard.you', 'you')) %>,
+        no_one_else: <%- JSON.stringify(tt('room.no_one_else', 'No one else here yet')) %>,
+        tag_creator: <%- JSON.stringify(tt('room.tag_creator', 'Creator')) %>,
+        tag_researcher: <%- JSON.stringify(tt('room.tag_researcher', 'Researcher')) %>,
+        tag_admin: <%- JSON.stringify(tt('room.tag_admin', 'Admin')) %>,
+        tag_grant: <%- JSON.stringify(tt('room.tag_grant', 'Make researcher')) %>,
+        tag_revoke: <%- JSON.stringify(tt('room.tag_revoke', 'Remove researcher tag')) %>,
+        activity: <%- JSON.stringify(t('activity', { returnObjects: true })) %>,
+        table: <%- JSON.stringify(t('table', { returnObjects: true })) %>,
+        chat: <%- JSON.stringify(t('chat', { returnObjects: true })) %>,
+        journal_edit: <%- JSON.stringify(tt('room.journal_edit', 'Edit')) %>,
+        journal_save: <%- JSON.stringify(tt('room.journal_save', 'Save')) %>,
+        journal_cancel: <%- JSON.stringify(tt('room.journal_cancel', 'Cancel')) %>,
+        journal_delete: <%- JSON.stringify(tt('room.journal_delete', 'Delete')) %>,
+        journal_delete_confirm: <%- JSON.stringify(tt('room.journal_delete_confirm', 'Delete this entry?')) %>,
+        journal_edited: <%- JSON.stringify(tt('room.journal_edited', 'edited')) %>,
+        draw: <%- JSON.stringify(t('draw', { returnObjects: true })) %>,
+        review: <%- JSON.stringify(t('review', { returnObjects: true })) %>,
+        lock: <%- JSON.stringify(t('lock', { returnObjects: true })) %>
+      },
+      isResearchRoom: <%- JSON.stringify(!!(room && room.purpose === 'research')) %>,
+      currentUserId: <%- JSON.stringify(typeof user !== 'undefined' && user ? user.id : null) %>,
+      isOrganizer: <%- JSON.stringify(!!isOrganizer) %>
+    };
+  </script>
+  <script src="/js/room-client.js?v=<%= typeof jsBust !== 'undefined' ? jsBust : (typeof appVersion !== 'undefined' ? appVersion : '0') %>" nonce="<%= typeof nonce !== 'undefined' ? nonce : '' %>" defer></script>
+  <script src="/js/lightbox.js?v=<%= typeof jsBust !== 'undefined' ? jsBust : (typeof appVersion !== 'undefined' ? appVersion : '0') %>" nonce="<%= typeof nonce !== 'undefined' ? nonce : '' %>" defer></script>
+  <script src="/js/game-components.js?v=<%= typeof componentsJsBust !== 'undefined' ? componentsJsBust : (typeof appVersion !== 'undefined' ? appVersion : '0') %>" nonce="<%= typeof nonce !== 'undefined' ? nonce : '' %>" defer></script>
+  <script src="/js/game-table.js?v=<%= typeof tableJsBust !== 'undefined' ? tableJsBust : (typeof appVersion !== 'undefined' ? appVersion : '0') %>" nonce="<%= typeof nonce !== 'undefined' ? nonce : '' %>" defer></script>
+  <script src="/js/draw-pad.js?v=<%= typeof appVersion !== 'undefined' ? appVersion : '0' %>" nonce="<%= typeof nonce !== 'undefined' ? nonce : '' %>" defer></script>
+  <script src="/js/room-review.js?v=<%= typeof appVersion !== 'undefined' ? appVersion : '0' %>" nonce="<%= typeof nonce !== 'undefined' ? nonce : '' %>" defer></script>
+  <script src="/js/room-journal.js?v=<%= typeof appVersion !== 'undefined' ? appVersion : '0' %>" nonce="<%= typeof nonce !== 'undefined' ? nonce : '' %>" defer></script>
+  <script src="/js/room-chat.js?v=<%= typeof chatJsBust !== 'undefined' ? chatJsBust : (typeof appVersion !== 'undefined' ? appVersion : '0') %>" nonce="<%= typeof nonce !== 'undefined' ? nonce : '' %>" defer></script>
+  <script src="/js/room-lock.js?v=<%= typeof lockJsBust !== 'undefined' ? lockJsBust : (typeof appVersion !== 'undefined' ? appVersion : '0') %>" nonce="<%= typeof nonce !== 'undefined' ? nonce : '' %>" defer></script>
+  <dialog id="sketchpad-clear-modal" class="modal">
+    <div class="modal-box">
+      <h3 class="font-bold text-lg"><%= t('room.origins_clear_confirm_title') %></h3>
+      <p class="py-4 text-base-content/80"><%= t('room.origins_clear_confirm_message') %></p>
+      <div class="modal-action">
+        <button type="button" class="btn btn-ghost" id="sketchpad-clear-cancel"><%= t('room.origins_clear_cancel') %></button>
+        <button type="button" class="btn btn-error" id="sketchpad-clear-confirm"><%= t('room.origins_clear_confirm') %></button>
+      </div>
+    </div>
+    <form method="dialog" class="modal-backdrop">
+      <button type="submit" class="sr-only">close</button>
+    </form>
+  </dialog>
+  <div id="journal-toast" class="toast toast-top toast-end hidden"></div>
+  <%# One-time-per-session phone-size advisory. The dialog is opened by
+      room-client.js when matchMedia '(max-width: 767px)' matches and
+      sessionStorage has not recorded a previous dismissal. Server-rendered
+      strings keep the i18n consistent with the rest of the page. %>
+  <% if (room && room.purpose === 'research') { %>
+  <%# Shown by room-lock.js when the last researcher in a research room is about
+      to leave: leaving makes the room read-only for the players. %>
+  <dialog id="researcher-leave-modal" class="modal">
+    <div class="modal-box max-w-sm text-center">
+      <h3 class="font-bold text-lg text-primary mb-3"><%= t('lock.leave_title') %></h3>
+      <p class="text-sm text-base-content/80 leading-relaxed mb-6"><%= t('lock.leave_body') %></p>
+      <div class="flex gap-3">
+        <button type="button" class="btn flex-1" id="researcher-leave-go"><%= t('lock.leave_go') %></button>
+        <button type="button" class="btn btn-primary flex-1" id="researcher-leave-stay"><%= t('lock.leave_stay') %></button>
+      </div>
+    </div>
+  </dialog>
+  <% } %>
+  <dialog id="phone-warning-modal" class="modal">
+    <div class="modal-box max-w-sm text-center">
+      <h3 class="font-bold text-lg text-primary mb-3"><%= t('room.device_phone_title') %></h3>
+      <p class="text-sm text-base-content/80 leading-relaxed mb-6"><%= t('room.device_phone_body') %></p>
+      <button type="button" class="btn btn-primary w-full" id="phone-warning-continue"><%= t('room.device_phone_continue') %></button>
+    </div>
+    <form method="dialog" class="modal-backdrop"><button type="submit" class="sr-only">close</button></form>
+  </dialog>
+  <% if (isOrganizer) { %>
+  <dialog id="black-count-modal" class="modal">
+    <div class="modal-box max-w-sm">
+      <h3 class="font-bold text-lg text-primary mb-2"><%= tt('nav.edit_black_count', 'Edit Black Card Count') %></h3>
+      <p class="text-sm text-base-content/70 mb-4"><%= tt('table.black_help', 'Black cards still in the piles. Set anywhere from 0 to the maximum; the change takes effect now.') %></p>
+      <div class="flex items-center gap-3">
+        <input type="number" id="black-count-input" class="input input-bordered w-28" min="0" step="1" value="0" aria-label="<%= tt('nav.edit_black_count', 'Edit Black Card Count') %>" />
+        <span class="text-sm text-base-content/60" id="black-count-max"></span>
+      </div>
+      <label class="block text-sm text-base-content/70 mt-5 mb-2" for="countdown-end-input"><%= tt('table.end_label', 'The game ends at Black card number') %></label>
+      <div class="flex items-center gap-3">
+        <input type="number" id="countdown-end-input" class="input input-bordered w-28" min="1" step="1" value="5" />
+        <span class="text-sm text-base-content/60" id="countdown-end-max"></span>
+      </div>
+      <p class="text-xs text-base-content/50 mt-2"><%= tt('table.end_help', 'When it is picked, the game says it has ended. The group can still keep playing.') %></p>
+      <div class="modal-action">
+        <button type="button" class="btn btn-ghost" id="black-count-cancel"><%= tt('common.cancel', 'Cancel') %></button>
+        <button type="button" class="btn btn-primary" id="black-count-save"><%= tt('common.save', 'Save') %></button>
+      </div>
+    </div>
+    <form method="dialog" class="modal-backdrop"><button type="submit" class="sr-only">close</button></form>
+  </dialog>
+  <% } %>
+  <% } %>
+  <%# Bottom bar: one full-width line fixed across the bottom of the window (at
+      body level so it spans the whole viewport). It is the room's one control
+      strip: the Journal button at the left, then what is happening now or the
+      latest game action (filled by /js/game-table.js), then the Chat button
+      with its unread count. The menu and who is in the room are behind the
+      avatar at the top right (#room-menu). Nothing but the
+      game sits on the table. Each button raises its panel out of the bar on its
+      own side; a click on the rest of the bar opens or closes the chat
+      and log (/js/room-chat.js). %>
+  <% if (room) { %>
+  <div id="room-activity-log" class="jw-activity">
+    <div class="jw-bar-tools">
+      <button type="button" id="journal-toggle" class="jw-bar-btn" aria-controls="journal-sidebar" aria-expanded="<%= journalStartsHidden ? 'false' : 'true' %>" aria-label="<%= t('room.open_journal') %>" title="<%= t('room.open_journal') %>">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.3C10.5 5.2 8.3 4.7 5 4.7v13c3.3 0 5.5.5 7 1.6m0-13c1.5-1.1 3.7-1.6 7-1.6v13c-3.3 0-5.5.5-7 1.6m0-13v13" /></svg>
+        <span class="jw-bar-label"><%= t('room.private_journal') %></span>
+      </button>
+    </div>
+    <div id="room-activity-lines" class="jw-activity-main"></div>
+    <button type="button" id="chat-toggle" class="jw-bar-btn" aria-controls="room-chat" aria-expanded="false" aria-label="<%= tt('chat.open', 'Open chat') %>" title="<%= tt('chat.open', 'Open chat') %>">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h8M8 14h5m-9 6 1.3-3.9A8 8 0 1 1 8.6 19.4L4 20Z" /></svg>
+      <span class="jw-bar-label"><%= tt('chat.title', 'Chat') %></span>
+      <span id="chat-unread" class="jw-chat-unread" hidden></span>
+    </button>
+  </div>
+  <%# The room menu: the player's avatar, top right of the window. It opens the
+      list of who is in the room (filled by room-client.js) and the menu. %>
+  <div id="room-menu" class="dropdown dropdown-end jw-room-menu">
+    <div tabindex="0" role="button" id="room-menu-button" class="jw-avatar-btn" aria-label="<%= tt('nav.menu', 'Menu') %>" title="<%= tt('nav.menu', 'Menu') %>">
+      <img src="<%= (typeof user !== 'undefined' && user && user.pfpUrl) || '' %>" alt="" />
+    </div>
+    <span id="review-dot" class="jw-review-dot hidden" aria-hidden="true"></span>
+    <div tabindex="0" class="dropdown-content rounded-lg bg-base-200 border border-base-content/10 shadow-lg mt-2 w-72 p-2 text-sm">
+      <div id="presence-bar" class="hidden">
+        <p class="px-3 pt-1 pb-1 text-[10px] uppercase tracking-[0.15em] text-archival-gold/80"><%= tt('room.presence_bar', 'Travellers in this room') %> (<span id="presence-count" class="tabular-nums"></span>)</p>
+        <ul id="presence-list" class="flex flex-col gap-0.5 px-1 pb-1"></ul>
+        <div class="border-t border-base-content/10 my-1"></div>
+      </div>
+      <ul class="menu p-0 w-full">
+        <% if (user && room && (room.created_by === user.id || user.role === 'admin' || (journal && journal.room_role === 'researcher'))) { %>
+          <li id="review-menu-item"><a role="button" id="review-open"><%= tt('review.menu', 'Pictures to review') %> <span id="review-count" class="badge badge-sm badge-warning hidden"></span></a></li>
+        <% } %>
+        <li><a href="/"><%= tt('nav.home', 'Home') %></a></li>
+        <% if (typeof user !== 'undefined' && user) { %>
+          <li><a href="<%= localUrl('/profile') %>">
+            <img src="<%= user.pfpUrl %>" alt="" class="w-4 h-4 rounded-full object-cover inline-block mr-1" onerror="this.style.display='none'" />
+            <%= tt('nav.profile', 'My Profile') %>
+          </a></li>
+        <% } %>
+        <% if (user && user.role === 'admin') { %>
+          <li><a href="<%= localUrl('/admin/dashboard') %>"><%= tt('nav.oversight', 'Oversight') %></a></li>
+        <% } %>
+        <% if (typeof viewerIsResearcher !== 'undefined' && viewerIsResearcher) { %>
+          <li><a href="<%= localUrl('/research/' + room.room_code + '/participants') %>" class="text-archival-gold"><%= tt('nav.research', 'Research') %></a></li>
+        <% } %>
+        <% if (isCreator || (user && user.role === 'admin')) { %>
+          <li><a href="<%= localUrl('/rooms/' + room.room_code + '/invitations') %>"><%= tt('nav.invite', 'Invite') %></a></li>
+        <% } %>
+        <% if (isOrganizer && phase === 'JOURNEY') { %>
+          <li>
+            <details>
+              <summary class="text-archival-gold"><%= tt('nav.game_settings', 'Game Settings') %></summary>
+              <ul>
+                <li><a id="gs-black-count" role="button"><%= tt('nav.edit_black_count', 'Edit Black Card Count') %></a></li>
+                <li><a id="gs-reshuffle" role="button"><%= tt('nav.reshuffle', 'Reshuffle') %></a></li>
+              </ul>
+            </details>
+          </li>
+        <% } %>
+        <li>
+          <details>
+            <summary><%= tt('nav.language', 'Language') %></summary>
+            <ul>
+              <li><a href="/change-language/en"><%= tt('nav.langEn', 'English') %></a></li>
+              <li><a href="/change-language/fr"><%= tt('nav.langFr', 'Français') %></a></li>
+              <li><a href="/change-language/es"><%= tt('nav.langEs', 'Español') %></a></li>
+            </ul>
+          </details>
+        </li>
+        <% if (typeof user !== 'undefined' && user) { %>
+          <li class="border-t border-base-content/10 mt-1 pt-1"><a href="<%= localUrl('/auth/dashboard') %>" class="text-archival-gold"><%= tt('nav.exit_room', 'Exit Room') %></a></li>
+        <% } %>
+      </ul>
+    </div>
+  </div>
+  <% } %>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<% if (topNote) { %>
+<p class="text-muted" style="color: rgba(255, 255, 255, 0.6); font-size: 13px; line-height: 1.5; margin: 0 0 20px;">
+  <%= topNote %>
+</p>
+<% } %>
+<% sections.forEach(function (s, i) { %>
+<% if (i > 0) { %>
+<hr style="border: none; border-top: 1px solid rgba(255,255,255,0.1); margin: 28px 0;" />
+<% } %>
+<p class="accent" style="color: #fbbf24; font-size: 13px; text-transform: uppercase; letter-spacing: 0.12em; margin: 0 0 8px;"><%= s.lang.toUpperCase() %></p>
+<p class="text-primary" style="color: #ffffff; font-family: 'Inter', system-ui, sans-serif; font-size: 18px; font-weight: 700; line-height: 1.4; margin: 0 0 12px;"><%= s.heading %></p>
+<p class="text-primary" style="color: #ffffff; font-family: 'Inter', system-ui, sans-serif; font-size: 16px; line-height: 1.6; margin: 0 0 16px;"><%= s.body %></p>
+<p style="margin: 20px 0;">
+  <a href="<%= s.acceptUrl %>" class="btn" style="display: inline-block; padding: 12px 24px; background-color: #fbbf24; color: #111827; text-decoration: none; font-weight: 700; border-radius: 6px; font-size: 16px;"><%= s.joinLabel %></a>
+</p>
+<% if (s.registerNote) { %>
+<p class="text-muted" style="color: rgba(255, 255, 255, 0.7); font-size: 14px; line-height: 1.5; margin: 12px 0 0;">
+  <%= s.registerNote %> <a href="<%= s.registerUrl %>" style="color: #fbbf24;"><%= s.registerLabel %></a>
+</p>
+<% } %>
+<% }); %>

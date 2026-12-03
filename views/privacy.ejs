@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="<%= language || 'en' %>" data-theme="journeyways">
+<head>
+  <%- include('partials/head', { title: 'Privacy | JOURNEYWAYS' }) %>
+</head>
+<body class="min-h-screen flex flex-col">
+  <%- include('partials/navbar') %>
+  <main class="flex-1 container max-w-2xl mx-auto px-4 py-10">
+    <h1 class="jw-page-title mb-6">Privacy</h1>
+
+    <section class="mb-8">
+      <h2 class="text-lg font-semibold text-base-content mb-3">Data stored</h2>
+      <ul class="list-disc list-inside text-base-content/80 text-sm space-y-1">
+        <li><strong>Email</strong>: for authentication and account recovery.</li>
+        <li><strong>Journal entries</strong>: for the game; stored only in association with your account.</li>
+      </ul>
+    </section>
+
+    <section class="mb-8">
+      <h2 class="text-lg font-semibold text-base-content mb-3">Cookies</h2>
+      <p class="text-base-content/80 text-sm">We use only <strong>session</strong> and <strong>CSRF</strong> cookies. No third-party or advertising cookies.</p>
+    </section>
+
+    <section class="mb-8">
+      <h2 class="text-lg font-semibold text-base-content mb-3">Deletion policy</h2>
+      <p class="text-base-content/80 text-sm">The <strong>Inactivity Reaper</strong> automatically purges accounts that have been inactive for more than 6 months and have no journal entries, so your data is not retained indefinitely.</p>
+    </section>
+
+    <p class="text-base-content/60 text-xs">
+      <a href="/" class="link link-primary">Back to home</a>
+    </p>
+  </main>
+  <%- include('partials/footer') %>
+</body>
+</html>

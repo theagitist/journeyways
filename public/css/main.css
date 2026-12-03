@@ -1,0 +1,217 @@
+/**
+ * JOURNEYWAYS Design System
+ * Theme-aware foundation and component classes.
+ */
+
+/* Theme variables: journeyways */
+:root[data-theme="journeyways"] {
+  --bg-primary: #111827;
+  --card-bg: #1f2937;
+  --text-primary: #ffffff;
+  --text-muted: rgba(255, 255, 255, 0.7);
+  --accent: #fbbf24;
+  --border-color: rgba(255, 255, 255, 0.1);
+  --system-red: #b91c1c;
+
+  .table :where(th, td, tr, tbody) {
+    color: var(--text-primary) !important;
+  }
+
+  .table thead th {
+    color: var(--accent) !important;
+  }
+
+  .table .text-muted,
+  .table .archival-text-sm {
+    color: var(--text-muted) !important;
+  }
+}
+
+/* Archival card .card-body (card layout from Tailwind build in tailwind.css) */
+.archival-card .card-body {
+  padding: 2.5rem;
+}
+
+/* Archival input: dark field with focus ring */
+.archival-input {
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: rgba(0, 0, 0, 0.2) !important;
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.archival-input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.6;
+}
+
+.archival-input:focus {
+  outline: none;
+  border-color: var(--text-muted);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.15);
+}
+
+/* Archival body/muted text */
+.archival-text {
+  font-family: 'Inter', system-ui, sans-serif;
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.archival-text-sm {
+  font-size: 0.875rem;
+}
+
+/* Archival link (accent color) */
+.archival-link {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.archival-link:hover {
+  opacity: 0.9;
+}
+
+/* Theme background utility */
+.bg-primary {
+  background-color: var(--bg-primary);
+}
+
+/* Page title in the brand script. Sized comfortably above the Italianno
+   legibility floor (~2.5rem per brand-spec §3). Use on page-level H1s
+   where a narrative/atmospheric tone fits; keep functional/technical
+   pages (status, diagnostic, room) in Inter. Pair with Tailwind margin
+   utilities like `mb-6` at the call site. */
+:root[data-theme="journeyways"] .jw-page-title {
+  font-family: 'Italianno', cursive;
+  font-weight: 400;
+  font-size: clamp(2.75rem, 5vw, 4rem);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: var(--accent);
+}
+
+/* Archival label (for form labels) */
+.archival-label {
+  font-family: 'Inter', system-ui, sans-serif;
+  color: var(--text-primary);
+}
+
+/* Inline link as button (error pages; .archival-btn from Tailwind build) */
+a.archival-btn {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+}
+
+/* Checkbox accent (e.g. agree_legal) */
+.archival-checkbox {
+  accent-color: var(--accent);
+}
+
+/* High-contrast checkboxes and toggles on the gray-900 base.
+   Default state: white (matches the body/text colour family; yellow is reserved
+   for chrome). Add .checkbox-success/.toggle-success or .checkbox-error/
+   .toggle-error to a control for green/red semantics. */
+:root[data-theme="journeyways"] .checkbox {
+  border: 2px solid #ffffff;
+  background-color: rgba(0, 0, 0, 0.25);
+  --chkbg: rgba(0, 0, 0, 0.25);
+  --chkfg: #111827;
+}
+:root[data-theme="journeyways"] .checkbox:checked,
+:root[data-theme="journeyways"] .checkbox.checkbox-primary:checked {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  --chkbg: #ffffff;
+  --chkfg: #111827;
+}
+:root[data-theme="journeyways"] .checkbox.checkbox-success:checked {
+  background-color: #10b981;
+  border-color: #10b981;
+  --chkbg: #10b981;
+}
+:root[data-theme="journeyways"] .checkbox.checkbox-error:checked {
+  background-color: #ef4444;
+  border-color: #ef4444;
+  --chkbg: #ef4444;
+}
+
+:root[data-theme="journeyways"] .toggle {
+  background-color: #374151;
+  border: 2px solid #ffffff;
+  color: #ffffff;
+  --tglbg: #374151;
+}
+:root[data-theme="journeyways"] .toggle:checked,
+:root[data-theme="journeyways"] .toggle.toggle-primary:checked {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: #111827;
+  --tglbg: #ffffff;
+}
+:root[data-theme="journeyways"] .toggle.toggle-success:checked {
+  background-color: #10b981;
+  border-color: #10b981;
+  --tglbg: #10b981;
+}
+:root[data-theme="journeyways"] .toggle.toggle-error:checked {
+  background-color: #ef4444;
+  border-color: #ef4444;
+  --tglbg: #ef4444;
+}
+
+/* Legal consent box (register form) */
+.archival-legal-box {
+  border: 1px solid var(--border-color);
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 0.375rem;
+}
+
+/* Form validation shake (login, register) */
+@keyframes register-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  40% { transform: translateX(4px); }
+  60% { transform: translateX(-2px); }
+  80% { transform: translateX(2px); }
+}
+
+.register-input-shake {
+  animation: register-shake 0.4s ease-in-out;
+}
+
+/* System (semantic) color utilities */
+.border-system-red {
+  border-color: var(--system-red) !important;
+}
+.text-system-red {
+  color: var(--system-red) !important;
+}
+
+/* Oversight dashboard tabs: container, Journal aesthetic (tab colors via Tailwind in view) */
+.oversight-tabs {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+  padding: 1rem 2rem;
+}
+.oversight-tabs .tab {
+  border-color: var(--border-color);
+}
+.oversight-tabs .tab.tab-active {
+  border-bottom-color: var(--card-bg);
+}
+
+/* Admin 'YOU' tag: vivid red, theme-independent */
+.admin-self-tag {
+  background-color: #b91c1c !important;
+  color: #ffffff !important;
+  font-weight: 900;
+  padding: 2px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  font-size: 11px;
+}

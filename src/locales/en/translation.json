@@ -1,0 +1,1336 @@
+{
+  "cards": {
+    "encounter_01": {
+      "title": "Wind",
+      "content": "A gust of wind scatters your thoughts. Do you gather them back? How? How are they different now?"
+    },
+    "encounter_02": {
+      "title": "Mirror",
+      "content": "As you walk by, you hear a mirror crack. What kind of mirror? What reflection remains? Is it even a reflection?"
+    },
+    "encounter_03": {
+      "title": "Map",
+      "content": "You receive a map with no directions. What do you do?"
+    },
+    "encounter_04": {
+      "title": "Remembrance",
+      "content": "You forget your name but remember something you forgot. What is it? Do you get a new name?"
+    },
+    "encounter_05": {
+      "title": "Shimmer",
+      "content": "You see something shimmering. Where is it? Do you look for it? Do you walk by? What is it?"
+    },
+    "encounter_06": {
+      "title": "Voice",
+      "content": "Your voice changes in this place. How does it change? How does it sound? Does it change back?"
+    },
+    "encounter_07": {
+      "title": "Left behind",
+      "content": "You leave something behind. What is it? Where do you leave it? Why?"
+    },
+    "encounter_08": {
+      "title": "Memory",
+      "content": "A memory grows wild in this place. What does it become?"
+    },
+    "encounter_09": {
+      "title": "Reshape",
+      "content": "This place reshapes your outline. How?"
+    },
+    "encounter_10": {
+      "title": "Clothing",
+      "content": "You find a piece of clothing. What is it? Do you take it or leave it? Do you wear it?"
+    },
+    "encounter_11": {
+      "title": "Steps",
+      "content": "The ground responds to your steps. How?"
+    },
+    "encounter_12": {
+      "title": "Explanations",
+      "content": "You no longer have to explain yourself. What changes?"
+    },
+    "encounter_13": {
+      "title": "Contradiction",
+      "content": "You step into a contradiction. What is it? How do you react to it?"
+    },
+    "encounter_14": {
+      "title": "Cloud",
+      "content": "You turn into a shifting cloud. How does it feel? What changes? What stays the same?"
+    },
+    "encounter_15": {
+      "title": "Expectations",
+      "content": "You become a version of yourself others expect. What changes? What stays the same? Do you stay in that shape?"
+    },
+    "encounter_16": {
+      "title": "Someone else",
+      "content": "You are mistaken for someone else. Who? How do you react? Are you still you, or that someone else?"
+    },
+    "encounter_17": {
+      "title": "Performance",
+      "content": "Your identity becomes a performance. What changes? What stays the same? How is it a performance? Does it change back?"
+    },
+    "encounter_18": {
+      "title": "Costume",
+      "content": "You find a costume. What is it? Do you wear it? Do you keep it or leave it?"
+    },
+    "encounter_19": {
+      "title": "Invisible",
+      "content": "You become invisible for a short moment. What do you do? What happens? When do you become visible again? Why?"
+    },
+    "encounter_20": {
+      "title": "Hidden reflection",
+      "content": "You find a mirror that reflects what others don’t see. What do you see in yourself?"
+    },
+    "encounter_21": {
+      "title": "Humming",
+      "content": "You hear a voice humming a song. Do you know it? How does it sound? What kind of voice? What does it make you feel?"
+    },
+    "encounter_22": {
+      "title": "Box",
+      "content": "You find a box labeled “Not yet”. Do you open it? What’s inside? Do you take it or leave it?"
+    },
+    "encounter_23": {
+      "title": "Shapeshifter",
+      "content": "You meet a shapeshifter. What do they show you?"
+    },
+    "encounter_24": {
+      "title": "Shadow",
+      "content": "You meet the shadow of another player. What do you trade with them?"
+    },
+    "encounter_25": {
+      "title": "Companion",
+      "content": "An animal walks beside you. What animal is it? What do they know about you? Why are they walking with you?"
+    },
+    "encounter_26": {
+      "title": "Echo",
+      "content": "You speak with an echo of yourself. What does it say?"
+    },
+    "encounter_27": {
+      "title": "Hand",
+      "content": "A hand reaches for yours. Do you take it? Whose is it? Do you let go?"
+    },
+    "encounter_28": {
+      "title": "Child",
+      "content": "You meet yourself as a child. What do they ask? What do you tell them? What do they already know?"
+    },
+    "encounter_29": {
+      "title": "Farewell",
+      "content": "You say goodbye to a version of yourself. Who were they? What do you keep? What do you release?"
+    },
+    "encounter_30": {
+      "title": "Music",
+      "content": "The air fills with music and everyone is moving. Do you join? How does your body move?"
+    },
+    "encounter_31": {
+      "title": "Carried question",
+      "content": "A question may stay with you. If you keep this card, you can answer it the next time you pick a Blue card."
+    },
+    "encounter_32": {
+      "title": "Slow truth",
+      "content": "You might pick a Blue card and keep it beside you, unread. When the next Black card is picked, you can read it then and write what it means now."
+    },
+    "encounter_33": {
+      "title": "Unfinished",
+      "content": "You can write your entry but leave it open, with no ending. If you keep this card, finish it when the next Black card is picked."
+    },
+    "encounter_34": {
+      "title": "Lured",
+      "content": "Something at the edge of the world is calling you. You might draw it: on a sticky note, make a new tile for what you imagine lies out there, and place it at the map’s edge. You can head towards it next turn."
+    },
+    "movement_01": {
+      "title": "New ground",
+      "content": "Pick a new map tile. Place it. Go to it."
+    },
+    "movement_02": {
+      "title": "Share",
+      "content": "Go to a tile where another player is."
+    },
+    "movement_03": {
+      "title": "Drawn back",
+      "content": "You can move back to a tile that still means something to you. If you do, say why you returned."
+    },
+    "movement_04": {
+      "title": "Root",
+      "content": "You can stay where you are this turn, if you like. Name what keeps you here."
+    },
+    "movement_05": {
+      "title": "Brink",
+      "content": "You can move to a tile on the outer edge of the map, where open grid lies beyond. Why this edge, and not the others?"
+    },
+    "movement_06": {
+      "title": "Homecoming",
+      "content": "Go back to the first tile. Who else is here?"
+    },
+    "movement_07": {
+      "title": "Part ways",
+      "content": "You can move at least one tile away from every other player."
+    },
+    "movement_08": {
+      "title": "Leap",
+      "content": "You can move two tiles in a straight line, in one go."
+    },
+    "movement_09": {
+      "title": "Momentum",
+      "content": "Keep this card. For your next two turns, you move in the same direction."
+    },
+    "movement_10": {
+      "title": "Wander",
+      "content": "Keep this card. Until your next Black card, you can avoid tiles you have already visited."
+    },
+    "movement_11": {
+      "title": "Pull",
+      "content": "Choose any tile and keep this card. Each turn, you can move one extra tile towards it. When you arrive, say what drew you there."
+    },
+    "movement_12": {
+      "title": "Quickening",
+      "content": "Keep this card for the rest of the game. Each turn, you can move one extra tile for every Black card that has been set apart."
+    },
+    "reflection_01": {
+      "title": "",
+      "content": "No one has imagined us. We want to live like trees, sycamores blazing through the sulfuric air, dappled with scars, still exuberantly budding, our animal passion rooted in the city."
+    },
+    "reflection_02": {
+      "title": "",
+      "content": "If I wait for someone else to validate my existence, it will mean that I’m shortchanging myself."
+    },
+    "reflection_03": {
+      "title": "",
+      "content": "I am proud that I found the courage to deal the initial blow to the hydra of public contempt."
+    },
+    "reflection_04": {
+      "title": "",
+      "content": "There will not be a magic day when we wake up and it’s now okay to express ourselves publicly. We make that day by doing things publicly until it’s simply the way things are."
+    },
+    "reflection_05": {
+      "title": "",
+      "content": "When I was in the military, they gave me a medal for killing two men and a discharge for loving one."
+    },
+    "reflection_06": {
+      "title": "",
+      "content": "I want to make sure that any young person or anyone really who is looking up to me, who sees a glimpse of who I am as a person, that they see no shame, that they see pride, and that I’m truly unabashed about the person that I am."
+    },
+    "reflection_07": {
+      "title": "",
+      "content": "I could not in good faith move forward with denying any part of my identity to conform to a system and structure that does not hold space for people like me."
+    },
+    "reflection_08": {
+      "title": "",
+      "content": "Tell your stories, tell our stories, never ever let someone else take your voice and tell that story in their words and their revision. There is not yet a place for us at the table of power."
+    },
+    "reflection_09": {
+      "title": "",
+      "content": "Without a visual identity we have no community, no support network, no movement. Making ourselves visible is a political act, making ourselves visible is a continual process."
+    },
+    "reflection_10": {
+      "title": "",
+      "content": "The power of visibility can never be underestimated."
+    },
+    "reflection_11": {
+      "title": "",
+      "content": "What I liked about the rainbow is that it fits all of us. It’s all the colors. It represents all the genders. It represents all the races. It’s the rainbow of humanity."
+    },
+    "reflection_12": {
+      "title": "",
+      "content": "Openness may not completely disarm prejudice, but it’s a good start."
+    },
+    "reflection_13": {
+      "title": "",
+      "content": "When I refuse to make myself smaller to accommodate the demands for respectability, […] I’m freedom dreaming. I am expanding the power of my unruliness and refusal to conform to violent and oppressive normativity."
+    },
+    "reflection_14": {
+      "title": "",
+      "content": "Every day that we choose to love ourselves and each other is a radical act of war against the people who would rather see us dead than happy."
+    },
+    "reflection_15": {
+      "title": "",
+      "content": "The more I hold myself close and fully embrace who I am, the more I dream, the more my heart grows and the more I thrive."
+    },
+    "reflection_16": {
+      "title": "",
+      "content": "I want people to fall in love with themselves and to be really proud and full of joy for the space they take up. If someone else appreciates the space you take up, then that’s icing on the cake."
+    },
+    "reflection_17": {
+      "title": "",
+      "content": "Too late, too late, your love gave me life. Here am I the creature you made through your loving; by your passion you created the thing that I am. Who are you to deny me the right to love? But for you I need never have known existence."
+    },
+    "reflection_18": {
+      "title": "",
+      "content": "Dance until your bones clatter. What a prize you are. What a lucky sack of stars."
+    },
+    "reflection_19": {
+      "title": "",
+      "content": "What I know most about their hate is that it can’t beat the love out of me."
+    },
+    "reflection_20": {
+      "title": "",
+      "content": "My heart knows who I am and who I’ll turn out to be!"
+    },
+    "reflection_21": {
+      "title": "",
+      "content": "You have to go the way your blood beats. If you don’t live the only life you have, you won’t live some other life, you won’t live any life at all."
+    },
+    "reflection_22": {
+      "title": "",
+      "content": "Ah love is bitter and sweet, but which is more sweet, the sweetness or the bitterness? None has spoken it."
+    },
+    "reflection_23": {
+      "title": "",
+      "content": "My existence holds a special place in this world. There is only one me."
+    },
+    "reflection_24": {
+      "title": "",
+      "content": "I love it. I feel happier and more content with what I am and who I am, and less… what’s the word? Covetous. The older I get, the more I embrace who I am."
+    },
+    "reflection_25": {
+      "title": "",
+      "content": "Even if you’re not ready to live at your full volume, turn it up halfway and get there."
+    },
+    "reflection_26": {
+      "title": "",
+      "content": "There can be no love without justice."
+    },
+    "reflection_27": {
+      "title": "",
+      "content": "Above all else, it is about leaving a mark that I existed: I was here. I was hungry. I was defeated. I was happy. I was sad. I was in love. I was afraid. I was hopeful."
+    },
+    "countdown_01": {
+      "title": "",
+      "content": "Petals fall, and new buds bloom."
+    },
+    "countdown_02": {
+      "title": "",
+      "content": "A heartbeat skips into the silence beyond."
+    },
+    "countdown_03": {
+      "title": "",
+      "content": "Stars burn out as others rise."
+    },
+    "countdown_04": {
+      "title": "",
+      "content": "Footsteps vanish in the sand."
+    },
+    "countdown_05": {
+      "title": "",
+      "content": "Change rides on the back of time."
+    },
+    "countdown_06": {
+      "title": "",
+      "content": "Each breath brings a new moment."
+    },
+    "countdown_07": {
+      "title": "",
+      "content": "The journey goes on."
+    },
+    "countdown_08": {
+      "title": "",
+      "content": "The echo fades but never dies."
+    },
+    "countdown_09": {
+      "title": "",
+      "content": "The now is merely a bridge to what’s next."
+    },
+    "countdown_10": {
+      "title": "",
+      "content": "We are always arriving, never arrived."
+    },
+    "countdown_11": {
+      "title": "",
+      "content": "The wheel turns, whether we see it or not."
+    },
+    "countdown_12": {
+      "title": "",
+      "content": "The stars blink, and the world is different."
+    },
+    "group_01": {
+      "title": "Side by side",
+      "content": "You can move to the tile of the nearest player. If you do, each of you shares one key part of your stories. How do they relate?"
+    },
+    "group_02": {
+      "title": "Commune",
+      "content": "Everyone shares one key element of their story. Each player reflects on what the others’ mean to their own. How are they different? How are they similar?"
+    },
+    "group_03": {
+      "title": "Regroup",
+      "content": "Pick a new map tile. Everyone goes there. Pick a Red card. Together, write what happens."
+    },
+    "group_04": {
+      "title": "Witness",
+      "content": "You might choose a player to tell one moment from their journey. The other players listen, then offer one word each."
+    },
+    "group_05": {
+      "title": "Shelter",
+      "content": "You might name something you fear. If you do, the other players offer, one at a time, something that helps."
+    },
+    "group_06": {
+      "title": "Translate",
+      "content": "You can ask a player to tell you one moment from their journey, then tell it back as you understood it. How are the two tellings different? How are they the same?"
+    },
+    "group_07": {
+      "title": "Carry",
+      "content": "You might name something you are moving towards. Pick a player to say it back in their own words."
+    },
+    "group_08": {
+      "title": "Ask",
+      "content": "The player across from you may ask you one question about your story. You can answer, or decline and say why."
+    },
+    "group_09": {
+      "title": "Fork",
+      "content": "You might name one way your journey differs from that of the player beside you. Neither of you needs to change course."
+    },
+    "group_10": {
+      "title": "Offer",
+      "content": "You can offer one part of your story to another player’s journey. Do they want to keep it? If they do, it is theirs now too."
+    },
+    "group_11": {
+      "title": "Trade a turning point",
+      "content": "With the player to your left, you might swap one turning point from your stories. How does the borrowed one change yours?"
+    },
+    "group_12": {
+      "title": "Journey together",
+      "content": "Choose a player. If they agree, for your next two turns you might move as one: each turn you agree on a single tile and move there together."
+    },
+    "group_13": {
+      "title": "Reunion",
+      "content": "You can pick a new tile and go there. Any player who wishes may join you, and say why they came."
+    },
+    "group_14": {
+      "title": "Crossing",
+      "content": "If another player is on a tile next to yours, you might pause together and name what your two journeys share. If no one is next to you, the two nearest players can."
+    },
+    "group_15": {
+      "title": "Shared encounter",
+      "content": "As a group, you might pick one Red card. Each player can write their own entry to it, then read one line aloud."
+    },
+    "group_16": {
+      "title": "Gathering dusk",
+      "content": "Keep this card. When the next Black card is picked, everyone might pause, and each player names one thing that has changed."
+    }
+  },
+  "nav": {
+    "home": "Home",
+    "status": "Status",
+    "login": "Login",
+    "register": "Register",
+    "logout": "Exit Journey",
+    "language": "Language",
+    "langEn": "English",
+    "langFr": "Français",
+    "langEs": "Español",
+    "oversight": "Oversight",
+    "profile": "My Profile",
+    "back_to_dashboard": "Back to dashboard",
+    "dashboard": "Dashboard",
+    "exit_room": "Exit Room",
+    "research": "Research",
+    "back_to_room": "Back to room",
+    "invite": "Invite",
+    "menu": "Menu",
+    "game_settings": "Game Settings",
+    "edit_black_count": "Edit Black Card Count",
+    "reshuffle": "Reshuffle"
+  },
+  "profile": {
+    "title": "My Profile",
+    "avatar": "Profile picture",
+    "avatar_upload": "Upload or change",
+    "identity": "Identity",
+    "username": "Username",
+    "email": "Email",
+    "email_readonly": "Email cannot be changed here. Contact support if needed.",
+    "preferences": "Preferences",
+    "high_contrast": "High contrast",
+    "language": "Language",
+    "save": "Save changes",
+    "updated": "Profile updated.",
+    "error_username_required": "Username is required.",
+    "error_username_too_long": "Username is too long.",
+    "error_username_taken": "Username is already in use.",
+    "error_generic": "Update failed. Please try again.",
+    "upload_btn": "Upload image",
+    "upload_success": "Profile picture updated.",
+    "upload_error": "Please select an image (PNG, JPEG, or WebP, max 2MB).",
+    "upload_error_size": "File too large (max 2MB).",
+    "danger_zone": "Danger zone",
+    "danger_zone_help": "Permanently delete your account and all associated journals. A 30-day grace window applies; you can cancel during that window.",
+    "danger_zone_delete": "Delete my account",
+    "danger_zone_pending": "Your account is scheduled for deletion.",
+    "danger_zone_pending_help": "Sign out and sign in again to cancel, or click below.",
+    "danger_zone_review": "Review scheduled deletion"
+  },
+  "errors": {
+    "404_title": "You have wandered off the map",
+    "404_message": "This path does not exist in our current records.",
+    "500_title": "Structural Failure",
+    "500_message": "The journal has encountered a structural failure. We are investigating.",
+    "back_home": "Return to the Front Porch",
+    "return_to_dashboard": "Return to the Dashboard",
+    "return_home": "Return home",
+    "not_found": "Not found.",
+    "not_authenticated": "Not authenticated.",
+    "forbidden": "Forbidden.",
+    "session_required": "Session required.",
+    "csrf_invalid": "Invalid CSRF token.",
+    "terms_required": "You must agree to the Terms of Service and Privacy Policy to continue.",
+    "username_required": "Username is required.",
+    "username_length": "Username must be {{min}} to {{max}} characters.",
+    "email_required": "Email is required.",
+    "email_invalid": "Invalid email format.",
+    "password_required": "Password is required.",
+    "password_weak": "Password does not meet the required security standards.",
+    "duplicate_account": "Email or username already in use.",
+    "email_password_required": "Email and password are required.",
+    "invalid_credentials": "Invalid email or password.",
+    "account_unverified": "Account not verified. Check your email for the verification link.",
+    "turnstile_required": "Verification required. Please complete the challenge and try again.",
+    "turnstile_failed": "Verification failed. Please try again.",
+    "turnstile_unavailable": "Verification could not be completed. Please try again.",
+    "room_required": "Room code and authentication required.",
+    "room_not_found": "Room not found.",
+    "account_pending_deletion": "Account is pending deletion. Cancel the scheduled deletion to continue.",
+    "delete_password_wrong": "The password didn't match.",
+    "delete_confirmation_wrong": "Confirmation didn't match your username.",
+    "delete_blocked_owned_rooms": "You can't delete your account while you own rooms that other players have journaled in. Delete those rooms first."
+  },
+  "landing": {
+    "tagline": "A game about becoming",
+    "manifesto": "Not only a game. An exploration of self-discovery through collaborative storytelling and meaningful choices.",
+    "cta_start": "Begin the Journey",
+    "cta_start_sub": "(Register)",
+    "cta_login": "Return to Path",
+    "cta_login_sub": "(Login)",
+    "pillar_narrative_title": "No Fixed Roles",
+    "pillar_narrative_desc": "Discover your character through play, not predetermined archetypes.",
+    "pillar_plurality_title": "Collaborative Storytelling",
+    "pillar_plurality_desc": "Co-create narratives that reveal deeper truths about identity.",
+    "pillar_privacy_title": "Continuous Growth",
+    "pillar_privacy_desc": "Each session builds upon the last, creating an evolving journey.",
+    "weight_title": "Every choice carries weight",
+    "weight_body": "Your decisions don't just shape the game. They reveal aspects of yourself you might not have known existed.",
+    "deck_caption": "Five decks. One unfolding journey.",
+    "device_note": "Played on a computer for now. Tablets and phones will come later."
+  },
+  "login": {
+    "title": "Sign in",
+    "email": "Email",
+    "password": "Password",
+    "password_placeholder": "Your password",
+    "submit": "Sign in",
+    "errorInvalid": "Invalid email or password.",
+    "errorVerified": "Account not verified. Check your email.",
+    "noAccount": "Don't have an account?",
+    "verified": "Account verified. You can now sign in.",
+    "registered": "Registration complete. Check your email to verify your account before signing in.",
+    "resendVerification": "Resend Verification Email",
+    "resendVerificationHelp": "Enter your email to receive a new verification link.",
+    "resendSubmit": "Send verification email",
+    "resendSuccess": "If an account exists for that email, a new verification link has been sent."
+  },
+  "auth": {
+    "forgot_password": "Forgot password?",
+    "forgot_password_help": "Enter your email and we'll send you a link to reset your password.",
+    "forgot_password_submit": "Send reset link",
+    "forgot_password_sent": "If an account exists for that email, a reset link has been sent.",
+    "reset_password": "Set a new password",
+    "reset_password_help": "Choose a new password for your account. The link is valid for one hour.",
+    "reset_password_new": "New password",
+    "reset_password_confirm": "Confirm new password",
+    "reset_password_hint": "10+ characters, with uppercase, lowercase, digit, and symbol.",
+    "reset_password_submit": "Reset password",
+    "reset_password_success": "Password updated. You can now sign in with your new password.",
+    "reset_password_mismatch": "The two passwords don't match.",
+    "reset_password_weak": "Password doesn't meet the required security standards.",
+    "registration_disabled": "Registration is currently closed.",
+    "delete_account_title": "Delete my account",
+    "delete_account_warning": "This will permanently remove your account from JOURNEYWAYS. There's a 30-day grace window: you can change your mind any time before then by signing in or by clicking the link in any of the reminder emails we send you.",
+    "delete_account_what_journals": "Your private journal entries in every room you've visited.",
+    "delete_account_what_rooms": "Any rooms you created (rooms with other players' journals will block this action; you'll need to delete those rooms yourself first).",
+    "delete_account_what_avatar": "Your profile picture and account record.",
+    "delete_account_grace_period": "After you submit, deletion is scheduled 30 days out. You'll receive four emails: one now, one halfway through, a final warning three days before, and a confirmation when it's done.",
+    "delete_account_blocking_title": "You can't delete your account yet.",
+    "delete_account_blocking_help": "You created the rooms below and other players have written journal entries in them. Cascading delete would silently destroy their work, so the action is blocked. Visit each room and delete it (or remove the other players) before retrying.",
+    "delete_account_password_label": "Re-enter your password",
+    "delete_account_confirmation_label": "Type your username ({{username}}) to confirm",
+    "delete_account_confirmation_hint": "This typed confirmation makes sure deletion is intentional. Match is case-insensitive.",
+    "delete_account_submit": "Schedule deletion",
+    "delete_account_already_scheduled": "Your account is already scheduled for deletion. Sign out and sign in again to review or cancel the scheduled deletion.",
+    "delete_account_scheduled_title": "Account deletion scheduled",
+    "delete_account_scheduled_body": "Your account will be permanently deleted 30 days from now, unless you cancel. You've been signed out.",
+    "delete_account_scheduled_email_note": "We'll send you four emails over the next 30 days: a confirmation now, a midway reminder, a final warning, and a notice when deletion completes. Each reminder includes a one-click link to cancel.",
+    "pending_deletion_title": "Account scheduled for deletion",
+    "pending_deletion_intro": "Hi {{username}}. This account is currently scheduled to be permanently deleted.",
+    "pending_deletion_scheduled_label": "Scheduled deletion:",
+    "pending_deletion_help": "If you've changed your mind, cancel the deletion below and you'll be signed in normally. Otherwise, you can sign out and let the scheduled deletion proceed.",
+    "pending_deletion_cancel_button": "Cancel deletion and sign in",
+    "pending_deletion_proceed_note": "If you don't cancel, the account will be deleted on the date above and the data cannot be recovered.",
+    "cancel_deletion_title": "Cancelling account deletion",
+    "cancel_deletion_status": "One moment while we cancel the scheduled deletion.",
+    "cancel_deletion_no_js": "JavaScript is required to cancel via this link. Enable JavaScript and reopen the email link, or sign in to cancel from the pending-deletion page.",
+    "reaffirm_consent_title": "Updated policies",
+    "reaffirm_consent_intro": "Our policies have been updated since you last accepted them. Please review the current versions and accept to continue.",
+    "reaffirm_consent_tos_changed": "Terms of Service updated to version {{version}} (effective {{effective}}).",
+    "reaffirm_consent_privacy_changed": "Privacy Policy updated to version {{version}} (effective {{effective}}).",
+    "reaffirm_consent_read_tos": "Review the Terms of Service",
+    "reaffirm_consent_read_privacy": "Review the Privacy Policy",
+    "reaffirm_consent_agree_label": "I agree to the current Terms of Service and Privacy Policy.",
+    "reaffirm_consent_submit": "Accept and continue",
+    "reaffirm_consent_logout_hint": "Or sign out."
+  },
+  "verify": {
+    "stub_title": "Verifying your account",
+    "stub_status": "One moment while we confirm your verification link.",
+    "stub_no_js": "JavaScript is required to complete verification. Enable JavaScript and reopen the link from your email."
+  },
+  "register": {
+    "title": "Create account",
+    "createResearcherProfile": "Create Player Profile",
+    "name": "Name",
+    "name_placeholder": "Your display name",
+    "username": "Username",
+    "username_placeholder": "Choose a display name",
+    "email": "Email",
+    "password": "Password",
+    "password_placeholder": "At least 10 characters",
+    "passwordRequirements": "Requirements: Minimum 10 characters, including one uppercase letter, one number, and one symbol.",
+    "confirmPassword": "Confirm Password",
+    "confirmPassword_placeholder": "Re-enter your password",
+    "submit": "Create Player Profile",
+    "errorGeneric": "Registration failed. Please try again.",
+    "errorDuplicate": "Email or username already in use.",
+    "errorVerification": "Security verification failed. Please try again.",
+    "errorPasswordMismatch": "Passwords do not match.",
+    "errorPasswordPolicy": "Password does not meet the required security standards.",
+    "haveAccount": "Already have an account?"
+  },
+  "sessions": {
+    "title": "Schedule sessions",
+    "intro": "Plan upcoming play times for this journey. Everyone in the room sees the next one on their dashboard.",
+    "time_label": "Date and time",
+    "label_label": "Label (optional)",
+    "label_placeholder": "e.g. Chapter two",
+    "schedule": "Schedule session",
+    "upcoming_title": "Upcoming sessions",
+    "none": "No sessions scheduled yet.",
+    "remove": "Remove",
+    "scheduled": "Session scheduled.",
+    "removed": "Session removed.",
+    "time_invalid": "Please pick a valid date and time.",
+    "time_past": "Pick a time in the future."
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "welcome": "Welcome",
+    "greeting": "Welcome back",
+    "suits_caption": "Five decks. One unfolding journey.",
+    "next_session": "Next session",
+    "last_active": "Last active",
+    "active_count": "{count}/{total} active",
+    "schedule": "Schedule",
+    "create_title": "Start a New Journey",
+    "create_placeholder": "Room name",
+    "create_submit": "Create",
+    "join_title": "Join a Journey",
+    "join_placeholder": "Room code (e.g. JWAY-X8Z2)",
+    "join_submit": "Join",
+    "active_title": "Active Journeys",
+    "active_empty": "No journeys yet. Create or join one above.",
+    "no_active_journeys": "No active journeys yet.",
+    "online": "online",
+    "you": "you",
+    "enter": "Enter",
+    "error_room_name_required": "Room name is required.",
+    "error_room_name_too_long": "Room name is too long.",
+    "error_room_code_required": "Room code is required.",
+    "error_room_not_found": "Room not found.",
+    "create_purpose_label": "Room type",
+    "create_purpose_open": "Open play",
+    "create_purpose_research": "Research",
+    "create_purpose_help": "Open play rooms stay private to the people in them. Research rooms contribute the content created in them, always anonymised, to the project's research. You choose this once, when the room is created; it cannot be changed afterwards.",
+    "research_tag": "Research",
+    "research_modal_title": "What is a research room?",
+    "research_modal_body": "Journeys in a <strong class='text-[#fbbf24] font-semibold'>research</strong> room help the JOURNEYWAYS study. The room's researchers can read what you create here (your character, your story, and your reflections) and any demographic answers you choose to share. Your contributions feed the research in anonymised form. A room's purpose is chosen once, when it is created, and cannot change. You decide what to share, and you can always see who the researchers are.",
+    "research_modal_close": "Got it",
+    "create_available_label": "Open from (optional)",
+    "create_available_help": "Leave blank to open the room right away. Players cannot join before this time (server time).",
+    "available_from": "Opens {date}",
+    "error_room_not_available": "This room is not open yet.",
+    "error_invite_invalid": "That invitation link is not valid.",
+    "error_invite_other_account": "That invitation is for a different email address. Sign in with the invited account.",
+    "create_black_label": "Countdown (Black) cards",
+    "create_black_all": "all",
+    "create_black_help": "How many Black cards to shuffle into the piles. Leave blank for all. You can change this later in Game Settings.",
+    "create_end_label": "The game ends at Black card number",
+    "create_end_help": "Leave blank for the fifth. The group can always agree to keep playing."
+  },
+  "room": {
+    "hasJournal": "You have a journal for this room.",
+    "noJournal": "No journal yet.",
+    "notFound": "Room not found.",
+    "lobby_welcome": "Welcome to the room. Gather your companions and prepare for the journey ahead.",
+    "lobby_title": "Lobby",
+    "private_journal": "My Journal",
+    "character_name": "Character Name",
+    "character_name_placeholder": "Who are you?",
+    "origins": "Origins",
+    "origins_placeholder": "The beginning of your story...",
+    "character_origins": "Character Sheet",
+    "origins_my_name": "What's my name?",
+    "origins_my_name_placeholder": "Your name or character name",
+    "origins_where_from": "Where do I come from?",
+    "origins_where_from_placeholder": "Origins, roots, homeland...",
+    "origins_where_now": "Where am I now?",
+    "origins_where_now_placeholder": "Current place, situation, state...",
+    "origins_what_who": "What/who am I?",
+    "origins_what_who_placeholder": "Identity, role, essence...",
+    "origins_why": "Why?",
+    "origins_why_placeholder": "Your reasons, motivations...",
+    "origins_goal": "What's my goal, what am I here to do, what's my nature?",
+    "origins_goal_placeholder": "Purpose, mission, calling...",
+    "origins_sketchpad": "What do I look like?",
+    "origins_pen": "Pen",
+    "origins_eraser": "Eraser",
+    "origins_undo": "Undo",
+    "origins_clear": "Clear",
+    "origins_clear_confirm_title": "Clear sketchpad?",
+    "origins_clear_confirm_message": "This will wipe the canvas. This cannot be undone.",
+    "origins_clear_confirm": "Clear",
+    "origins_clear_cancel": "Cancel",
+    "origins_brush_size": "Brush size",
+    "character_motivation": "Motivation",
+    "character_motivation_placeholder": "What brings you on this journey?",
+    "save_to_booklet": "Save to Booklet",
+    "commit_to_booklet": "Commit to Booklet",
+    "origins_done": "Done",
+    "journal_entries_empty": "No entries yet. Write the first one below.",
+    "journal_add_entry": "Add entry",
+    "journal_edit": "Edit",
+    "journal_save": "Save",
+    "journal_cancel": "Cancel",
+    "journal_delete": "Delete",
+    "journal_delete_confirm": "Delete this entry? This cannot be undone.",
+    "journal_edited": "edited",
+    "journal_entries_title": "Entries",
+    "journal_saving": "Saving...",
+    "journal_saved": "Saved",
+    "journal_save_failed": "Not synced",
+    "journal_page_title": "The Journey Begins",
+    "journal_summary_label": "Your starting point",
+    "journal_entries_placeholder": "Narrative cards will appear here as you progress.",
+    "back_to_origins": "Edit Character Sheet",
+    "edit": "Edit",
+    "device_phone_title": "Best on a computer for now",
+    "device_phone_body": "Journeyways is played on a computer for now, with a mouse or a trackpad; tablets and phones will come later. You can continue on this device, but moving pieces and drawing may not work.",
+    "device_phone_continue": "Continue anyway",
+    "travellers_waiting_one": "1 traveller waiting",
+    "travellers_waiting_other": "{count} travellers waiting",
+    "presence_bar": "Travellers in this room",
+    "no_one_else": "No one else here yet",
+    "toast_saved": "Your identity has been recorded.",
+    "start_journey": "Start Journey",
+    "open_journal": "Open journal",
+    "sidebar_hide": "Hide",
+    "sidebar_maximize": "Maximize",
+    "sidebar_restore": "Restore",
+    "export_identity": "Export Identity",
+    "validation_name_required": "Please enter your name before continuing.",
+    "research_badge": "Research room",
+    "research_consent_title": "This is a research room",
+    "research_consent_body": "Before you join, please read the consent form below. To take part, tick the boxes and type your name at the end. If you would rather not take part, join or create an open play room instead.",
+    "research_consent_learn_more": "Read our Privacy Policy",
+    "research_consent_agree": "Sign and join the room",
+    "research_consent_cancel": "Cancel",
+    "research_trust_title": "Know who you are joining",
+    "research_trust_body": "A researcher in this room can read what you create here, including any demographic details you share. Join only if you know and trust this room's researchers. If you do not, do not join.",
+    "research_trust_researchers": "Researchers in this room",
+    "demographics_heading": "A few optional questions",
+    "demographics_intro": "These help the research. You can skip any of them.",
+    "demographics_choose": "Choose one",
+    "tag_creator": "Creator",
+    "tag_researcher": "Researcher",
+    "tag_admin": "Admin",
+    "tag_grant": "Make researcher",
+    "tag_revoke": "Remove researcher tag",
+    "research_consent_english": "The study runs in English, so the consent form is in English.",
+    "research_consent_error": "To take part, tick the four required boxes and type your name.",
+    "research_consent_print": "Print or save a copy",
+    "origins_upload": "Upload a picture",
+    "closing_title": "Closing character sheet",
+    "closing_intro": "The game has ended. See how your character developed: what changed, and what stayed the same.",
+    "closing_where_now": "Where am I now?",
+    "closing_who_now": "What/who am I now?",
+    "closing_what_changed": "What changed?",
+    "closing_look_now": "What do I look like now?",
+    "closing_my_name": "What's my name?",
+    "closing_story_title": "What's my story title?",
+    "closing_one_word": "What is one word that stays with me?",
+    "closing_one_question": "What is one question that stays with me?",
+    "closing_revisit": "What is one place in the map I would like to revisit?",
+    "journal_draw": "Draw",
+    "journal_remove_drawing": "Remove the drawing"
+  },
+  "demographics": {
+    "prefer_not": "Prefer not to say",
+    "age_range": {
+      "label": "Age range",
+      "19_24": "19 to 24",
+      "25_34": "25 to 34",
+      "35_44": "35 to 44",
+      "45_54": "45 to 54",
+      "55_64": "55 to 64",
+      "65_plus": "65 or older"
+    },
+    "gender_identity": {
+      "label": "Gender identity",
+      "help": "Describe your gender in your own words (optional)."
+    },
+    "country_region": {
+      "label": "Country or region"
+    }
+  },
+  "research": {
+    "journal": "Journal",
+    "participants_title": "Research participants",
+    "read_journal": "Read journal",
+    "no_participants": "No one has joined yet.",
+    "demographics_config_title": "Demographic questions",
+    "demographics_config_intro": "Choose which standard questions to ask, and add your own. Every question is optional for participants. Open play rooms never ask these.",
+    "catalog_questions": "Standard questions",
+    "custom_questions": "Your own questions",
+    "custom_label": "Question",
+    "custom_help": "Help text (optional)",
+    "save": "Save",
+    "max_custom_reached": "You can add up to {max} custom questions.",
+    "participant_journal_title": "Participant journal",
+    "demographic_answers": "Demographic answers",
+    "no_demographics": "No demographic answers.",
+    "no_entries": "No journal entries yet.",
+    "has_sketch": "Includes a sketch.",
+    "turn": "Turn",
+    "reflections": "Reflections",
+    "success_granted": "Researcher tag added.",
+    "success_revoked": "Researcher tag removed.",
+    "success_saved": "Demographic questions saved.",
+    "demographics_locked": "Participants have already answered these questions, so they can no longer be changed. This protects the consent each participant gave.",
+    "consent_heading": "Consent form",
+    "consent_signed_as": "Signed as",
+    "consent_signed_on": "Signed on",
+    "consent_version": "form version",
+    "consent_photo": "Agrees to be photographed",
+    "consent_summary": "Wants the summary of findings",
+    "consent_yes": "Yes",
+    "consent_no": "No",
+    "consent_unanswered": "Not answered",
+    "consent_none": "No signed form on record. This person joined before online signing existed, or is a researcher of the room."
+  },
+  "invitations": {
+    "title": "Invite people",
+    "intro": "Invite people by email. If they already have an account, they get a link to join. If not, they are invited to create one; once they verify, open play rooms open automatically. Research rooms always ask for consent first.",
+    "email_label": "Email address",
+    "send": "Send invitation",
+    "existing_title": "Invitations sent",
+    "status_pending": "Pending",
+    "status_joined": "Joined",
+    "none": "No invitations yet.",
+    "email_invalid": "Enter a valid email address.",
+    "sent": "Invitation sent."
+  },
+  "admin": {
+    "title": "System Oversight",
+    "heading": "Central Researcher Register",
+    "player_register": "Central Player Register",
+    "jugadore": "Player",
+    "access_level": "Access Level",
+    "registration_date": "Registration Date",
+    "change_role": "Change Role",
+    "status": "Status",
+    "nunca": "Never",
+    "role_user": "Player",
+    "role_admin": "Admin",
+    "self_tag": "You",
+    "account_protection": "Account protection active",
+    "error_delete_self": "You cannot delete your own account.",
+    "error_send_email": "Could not send verification email.",
+    "delete": "Delete",
+    "confirm_delete": "Are you sure you want to delete {{username}}? This action is irreversible.",
+    "delete_player": "Delete",
+    "verificade": "Verified",
+    "pendiente": "Pending",
+    "no_players": "No player records found.",
+    "investigador": "Researcher (Username/Email)",
+    "nivel_acceso": "Access Level (Role)",
+    "ultima_conexion": "Last Login",
+    "acciones": "Actions",
+    "manage": "Manage",
+    "verified": "Verified",
+    "unverified": "Unverified",
+    "never": "Never",
+    "empty": "No researchers registered yet.",
+    "resend_verification": "Resend",
+    "resend_verify": "Send Verification",
+    "verify_sent": "Verification email sent successfully.",
+    "resend_success": "Verification email sent.",
+    "resend_error_already_verified": "That account is already verified.",
+    "resend_error_failed": "Could not send verification email.",
+    "purge_unverified": "Purge Unverified",
+    "purge_confirm": "Are you sure you want to delete all unverified users?",
+    "purge_success": "{{count}} unverified user(s) removed.",
+    "manage_rooms": "Manage Spaces",
+    "rooms_heading": "Journey Oversight",
+    "rooms_title": "Journey Oversight",
+    "tabs": {
+      "journeys": "Journeys",
+      "system": "System"
+    },
+    "tab_system": "System",
+    "system": {
+      "registration_label": "Allow Public Registration"
+    },
+    "save": "Save",
+    "system_settings_updated": "System settings updated.",
+    "back_players": "Player Register",
+    "rooms_espacio": "Space",
+    "rooms_autore": "Author",
+    "rooms_participantes": "Participants",
+    "rooms_actividad": "Activity",
+    "rooms_creacion": "Created",
+    "rooms_privacidad": "Privacy",
+    "rooms_public": "Public",
+    "rooms_private": "Private",
+    "rooms_active": "Active",
+    "rooms_recent": "Recent",
+    "rooms_stale": "Stale",
+    "oversight_tabs": "Oversight sections",
+    "tab_players": "Players",
+    "tab_spaces": "Spaces",
+    "tab_journeys": "Journeys",
+    "author": "Author",
+    "participants": "Participants",
+    "last_active": "Last active",
+    "rooms_view": "View Details",
+    "rooms_archive": "Archive",
+    "rooms_empty": "No spaces registered.",
+    "rooms_archive_confirm": "Archive this room? Journals and state will be removed. This cannot be undone.",
+    "room_archived": "Room archived.",
+    "room_not_found": "Room not found.",
+    "room_delete_forbidden": "You may not delete this room.",
+    "rooms_delete": "Delete",
+    "tab_pending_deletions": "Pending Deletions",
+    "pending_deletions_title": "Pending Account Deletions",
+    "pending_deletions_empty": "No accounts are scheduled for deletion.",
+    "col_username": "Username",
+    "col_email": "Email",
+    "col_scheduled": "Scheduled deletion",
+    "col_emails_sent": "Reminders sent",
+    "col_actions": "Actions",
+    "pending_overdue": "overdue",
+    "pending_initial_only": "Initial only",
+    "pending_midway_sent": "Midway",
+    "pending_warning_sent": "Final warning",
+    "pending_cancel_btn": "Cancel",
+    "pending_delete_now_btn": "Delete now",
+    "pending_delete_now_confirm": "Permanently delete this account immediately? This cannot be undone.",
+    "pending_invalid_id": "Invalid user id.",
+    "pending_cancelled_success": "Deletion cancelled.",
+    "pending_not_found": "Account not found or not pending deletion.",
+    "pending_deleted_success": "Account deleted."
+  },
+  "email": {
+    "greeting": "Hello,",
+    "verify_subject": "Verify your researcher profile",
+    "verify_body": "Welcome to Journeyways. To get started, please verify your email.",
+    "verify_text": "Welcome to JOURNEYWAYS. To complete your registration, please verify your account by visiting this link:\n\n{{link}}\n\nThis link expires in 24 hours. If you did not create an account, you can safely ignore this message.",
+    "verify_html": "<p>Welcome to JOURNEYWAYS.</p><p>To complete your registration, please verify your account by clicking the link below:</p><p><a href=\"{{link}}\">{{link}}</a></p><p>This link expires in 24 hours. If you did not create an account, you can safely ignore this message.</p>",
+    "verify_button": "Verify email",
+    "recovery_subject": "Recover your JOURNEYWAYS password",
+    "recovery_text": "You requested a password reset. Use the link below to set a new password:\n\n{{link}}\n\nThis link expires in 1 hour. If you did not request this, you can safely ignore this message.",
+    "recovery_html": "<p>You requested a password reset.</p><p>Click the link below to set a new password:</p><p><a href=\"{{link}}\">{{link}}</a></p><p>This link expires in 1 hour. If you did not request this, you can safely ignore this message.</p>",
+    "reset_subject": "Account recovery: Journeyways",
+    "reset_body": "You requested a password reset. Click the button below to continue.",
+    "reset_text": "Someone requested a password reset for this account. If that was you, use the link below to choose a new password:\n\n{{link}}\n\nThis link expires in 1 hour. If you did not request this, you can safely ignore this message.",
+    "reset_html": "<p>Someone requested a password reset for this account. If that was you, use the link below to choose a new password.</p><p><a href=\"{{link}}\">{{link}}</a></p><p>This link expires in 1 hour. If you did not request this, you can safely ignore this message.</p>",
+    "reset_button": "Reset password",
+    "footer_info": "This is an automated message related to your participation in the UBC research project.",
+    "room_invite_subject": "You are invited to the room \"{{room}}\" on JOURNEYWAYS",
+    "room_invite_heading": "You are invited",
+    "room_invite_body_existing": "{{inviter}} invited you to join the room \"{{room}}\" on JOURNEYWAYS.",
+    "room_invite_body_new": "{{inviter}} invited you to join the room \"{{room}}\" on JOURNEYWAYS. Create an account with this email address to get access.",
+    "room_invite_join": "Join the room",
+    "room_invite_register": "Create your account",
+    "room_invite_register_note": "Do not have an account yet?",
+    "room_invite_multilang_note": "In English below.",
+    "reset_greeting": "Someone requested a password reset for this account. If that was you, use the button below to choose a new password.",
+    "reset_expiry": "This link expires in 1 hour. If you did not request this, you can safely ignore this message.",
+    "verify_greeting": "Welcome to JOURNEYWAYS. To complete your registration, please verify your account by clicking the link below.",
+    "verify_expiry": "This link expires in 24 hours. If you did not create an account, you can safely ignore this message.",
+    "deletion_cancel_button": "Cancel deletion",
+    "deletion_initiated_subject": "Your JOURNEYWAYS account is scheduled for deletion",
+    "deletion_initiated_text": "You requested deletion of your JOURNEYWAYS account. Your data will be permanently removed on {{date}}, unless you cancel.\n\nIf this wasn't you, or you've changed your mind, cancel here:\n{{link}}\n\nYou'll receive two more reminders before deletion is final.",
+    "deletion_initiated_greeting": "You requested deletion of your JOURNEYWAYS account. Your data will be removed permanently on the date below.",
+    "deletion_initiated_scheduled": "Scheduled deletion:",
+    "deletion_initiated_change_mind": "Changed your mind, or this wasn't you? You can cancel any time before that date.",
+    "deletion_initiated_followup": "You will receive two more reminders before the deletion is final, plus a confirmation when it completes.",
+    "deletion_midway_subject": "Reminder: your JOURNEYWAYS account is scheduled for deletion",
+    "deletion_midway_text": "Halfway reminder: your JOURNEYWAYS account is scheduled to be deleted on {{date}}. You can still cancel:\n{{link}}",
+    "deletion_midway_greeting": "A reminder: your JOURNEYWAYS account is scheduled for deletion. You are halfway through the 30-day grace window.",
+    "deletion_midway_change_mind": "You can still cancel and keep your account. The link below works without signing in.",
+    "deletion_midway_no_action": "If you do nothing, your account will be permanently deleted on the scheduled date.",
+    "deletion_warning_subject": "Final notice: your JOURNEYWAYS account will be deleted in 3 days",
+    "deletion_warning_text": "Final warning: your JOURNEYWAYS account will be deleted on {{date}} (in three days). After that this cannot be undone. To cancel:\n{{link}}",
+    "deletion_warning_greeting": "Final warning: your JOURNEYWAYS account is scheduled to be permanently deleted in three days.",
+    "deletion_warning_irreversible": "After the scheduled date, this cannot be undone: your account, your journals, and any rooms you created will be removed and cannot be restored.",
+    "deletion_warning_last_chance": "This is your last automated reminder before deletion. The cancel link is valid until the scheduled date.",
+    "deletion_completed_subject": "Your JOURNEYWAYS account has been deleted",
+    "deletion_completed_text": "Your JOURNEYWAYS account has been permanently deleted, as you requested. This is the final automated message; you will not receive further emails about this account.",
+    "deletion_completed_greeting": "Your JOURNEYWAYS account has been permanently deleted, as you requested.",
+    "deletion_completed_what_was_removed": "Your account record, your journal entries, and any rooms you created have been removed from our database. This was the final automated message from this address; you will not receive further emails about this account.",
+    "deletion_completed_thanks": "Thank you for being part of JOURNEYWAYS. If you ever want to come back, you are welcome to register again.",
+    "deletion_completed_misuse_note": "If you did not request this deletion, your account credentials may have been compromised. Consider securing the email account this message was sent to."
+  },
+  "status": {
+    "pageTitle": "System Status",
+    "description": "Heartbeat behavioural checks for database, storage, Socket.io, and SSL. No sensitive data is shown.",
+    "lastChecked": "Last checked:",
+    "localTime": "(your local time)",
+    "refresh": "Refresh",
+    "dependencies": "Dependencies",
+    "appVersion": "App version:",
+    "environment": "Environment:",
+    "errorMessage": "One or more behavioural checks failed. Try refreshing.",
+    "backToHome": "Back to home",
+    "database": "Database",
+    "logDirectory": "Log directory",
+    "uploadDirectory": "Upload directory",
+    "socketio": "Socket.io",
+    "sslCertificate": "SSL certificate",
+    "operational": "Operational",
+    "degraded": "Degraded",
+    "outage": "Outage"
+  },
+  "tiles": {
+    "the_clearing": "The Clearing",
+    "abandoned_playground": "Abandoned Playground",
+    "buried_names_field": "Buried Names Field",
+    "childhood_house": "Childhood House",
+    "mirror_lake": "Mirror Lake",
+    "misty_trail": "Misty Trail",
+    "mountain_peak": "Mountain Peak",
+    "night_way": "Night Way",
+    "singing_cave": "Singing Cave",
+    "star_bridge": "Star Bridge",
+    "study_room": "Study Room",
+    "tree_hollow": "Tree Hollow",
+    "volcanic_ground": "Volcanic Ground",
+    "campsite": "Campsite",
+    "firefly_forest": "Firefly Forest",
+    "northern_lights": "Northern Lights",
+    "childhood_room": "Childhood Room",
+    "dry_land": "Dry Land",
+    "mushroom_hut": "Mushroom Hut",
+    "watchtower": "Watchtower",
+    "ferris_wheel": "Ferris Wheel",
+    "bridge": "Bridge",
+    "dunes": "Dunes",
+    "church": "Church",
+    "park": "Park",
+    "fountain": "Fountain",
+    "skyline": "Skyline",
+    "island": "Island",
+    "crossroads": "Crossroads",
+    "platform": "The Platform",
+    "ferry_dock": "Ferry Dock",
+    "dancefloor": "The Dancefloor",
+    "old_library": "Old Library",
+    "night_market": "Night Market",
+    "dressing_room": "Dressing Room",
+    "hall_of_mirrors": "Hall of Mirrors",
+    "shedding_grounds": "Shedding Grounds",
+    "overgrown_garden": "Overgrown Garden",
+    "blanket_fort": "Blanket Fort",
+    "lantern_festival": "Lantern Festival",
+    "hall_of_doors": "Hall of Doors",
+    "home_village": "Home Village",
+    "great_boulder": "Great Boulder",
+    "wheel_of_chance": "Wheel of Chance",
+    "wayfinding_star": "Wayfinding Star",
+    "tulip_field": "Tulip Field",
+    "the_cosmos": "The Cosmos",
+    "blank": "Blank"
+  },
+  "activity": {
+    "title": "Activity",
+    "empty": "Nothing yet",
+    "line": "{name} {pred}",
+    "noun_card": "a card",
+    "noun_tile": "a tile",
+    "noun_blank_tile": "a blank tile",
+    "did_pick": "picked {noun}",
+    "did_place": "placed {noun}",
+    "did_move": "moved {noun}",
+    "did_return": "put {noun} back",
+    "did_discard": "discarded {noun}",
+    "did_take_back": "took {noun} back from the discard space",
+    "did_draw_blank": "drew on a blank tile",
+    "did_draw_placed": "drew on a placed tile",
+    "did_reshuffle": "reshuffled the deck",
+    "did_reshuffle_declined": "declined a reshuffle",
+    "did_black_count": "set the countdown to {n}",
+    "did_journal": "wrote in their journal",
+    "did_join": "joined the room",
+    "did_leave": "left the room",
+    "did_chat": "sent a message",
+    "did_ban": "banned a player",
+    "doing_ponder": "is pondering {noun}",
+    "doing_place": "is placing {noun}",
+    "doing_draw_blank": "is drawing on a blank tile",
+    "doing_move": "is moving {noun}",
+    "doing_write": "is writing in their journal",
+    "ago_now": "just now",
+    "ago_s": "{n}s ago",
+    "ago_m": "{n}m ago",
+    "ago_h": "{n}h ago",
+    "did_set_apart": "set a Black card apart",
+    "did_end": "picked the fifth Black card: the game ends",
+    "did_move_piece": "moved their piece",
+    "did_setup_done": "ended the setup",
+    "did_countdown_end": "set the game to end at Black card {n}"
+  },
+  "card_types": {
+    "encounter": "Encounter",
+    "movement": "Movement",
+    "reflection": "Reflection",
+    "countdown": "Countdown",
+    "group": "Group"
+  },
+  "card_art": {
+    "ask": "A large question mark painted in black and colour.",
+    "box": "A wooden crate tied with a blue and pink ribbon, paint dripping beneath it.",
+    "brink": "A cliff edge above a drop of blue mist, small houses at its top.",
+    "carried-question": "A sky lantern with a question mark glowing inside.",
+    "carry": "A paper boat floating on a pool of colour.",
+    "child": "A young dark tree with a few pink buds.",
+    "clothing": "A long coat hanging on a hanger, splashed with blue and gold.",
+    "cloud": "A billowing cloud in blue, pink and gold.",
+    "commune": "A circle of standing stones on a green plain.",
+    "companion": "A path winding between trees in blue and pink.",
+    "contradiction": "Arrows pointing outward in every direction from a wheel.",
+    "costume": "A colourful cloak with a fan-shaped collar.",
+    "crossing": "Two brushstroke paths crossing in an X.",
+    "drawn-back": "A path winding back across the land towards a line of trees.",
+    "echo": "Arcs of pink, teal and gold spreading out from one point, like a sound.",
+    "encounter": "Two tree trunks twisting into one, under a canopy of colourful blossoms.",
+    "expectations": "An ornate empty picture frame.",
+    "explanations": "A birdcage with its door open.",
+    "farewell": "A small sailboat drifting out on a blue sea, ships on the horizon.",
+    "fork": "A dirt road splitting into two paths across a field.",
+    "gathering-dusk": "A sun setting over a flat horizon under clouds of teal and pink.",
+    "hand": "Two flowering branches reaching towards each other.",
+    "homecoming": "A small house with a red door and a lit window, framed by pale trees.",
+    "invisible": "A pale white tree with pink blossoms, almost fading into the page.",
+    "journey-together": "Two small sailboats side by side on still water.",
+    "leap": "Two tall rocks on either side of a narrow stream.",
+    "left-behind": "A suitcase left beside a winding path.",
+    "lured": "A bright sun above a cliff edge that drops into mist.",
+    "map": "A tangle of black branches dotted with blue, pink and gold flowers.",
+    "memory": "A low stone wall lined with pots of red flowers and small keepsakes.",
+    "mirror": "A shattered mirror, its shards flying outward in blue and orange.",
+    "mirror-2": "A tall ornate mirror with soft colour pooling in the glass.",
+    "momentum": "A flight of small shapes and ribbons of colour sweeping in one direction.",
+    "music": "Musical notes riding swirling ribbons of colour.",
+    "offer": "An open gift box bursting with yellow light.",
+    "part-ways": "Two roads parting from a single point.",
+    "performance": "An empty stage with red curtains and a spotlight.",
+    "pull": "A compass needle pointing up and to the right, trailing colour.",
+    "quickening": "Streaks of ink and colour rushing from left to right.",
+    "regroup": "Small boats gathered together on a calm bay.",
+    "remember": "A winding road with a small table beside it, leading towards a distant city skyline.",
+    "remembrance": "A small lamppost tied with a grey ribbon.",
+    "reshape": "A loose ink outline coiling and changing shape.",
+    "reunion": "A cluster of glowing lanterns hanging from a branch.",
+    "root": "A tree in bloom with deep roots spreading below it.",
+    "shadow": "A long black shadow stretching across the page.",
+    "shapeshifter": "A twisting form of ink and colour, changing shape as it moves.",
+    "share": "Two streams curving down from the hills and meeting in one river.",
+    "shared-encounter": "A campfire burning in a ring of stones, smoke rising into a blue wash.",
+    "shelter": "An open umbrella sheltering a small flame.",
+    "shimmer": "A ring of thorny branches glowing pink and teal.",
+    "slow-truth": "A sealed envelope with a gold wax seal.",
+    "someone-else": "Two round paper lanterns hanging side by side.",
+    "steps": "Ripples spreading in puddles, each with a small glow at its centre.",
+    "trade": "Two old keys crossed over each other.",
+    "translate": "Two cups hanging from strings, like a string telephone.",
+    "unfinished": "An open book with paint dripping from its pages.",
+    "voice": "Circles rippling outward on water.",
+    "voice-2": "A small bird singing on a branch.",
+    "wander": "A river winding between rolling golden and blue hills.",
+    "wind": "Sweeping ink lines of wind carrying small flowers and dots of colour.",
+    "witness": "A glowing lantern hanging in a dark cloud of ink."
+  },
+  "tile_art": {
+    "abandoned-playground": "Empty swings, a slide and a seesaw, with drips of teal and orange paint.",
+    "blanket-fort": "A blanket fort with cushions and books inside.",
+    "bridge": "An old stone bridge arching over a calm river.",
+    "buried-names-field": "A grassy field scattered with weathered stones, small flowers drawn along its edge.",
+    "campsite": "An orange tent beside a campfire among pine trees.",
+    "childhood-house": "A small cottage with a smoking chimney, splashed with pink, blue and yellow.",
+    "childhood-room": "A small wooden bed with a teddy bear, toy blocks and a ball on the floor.",
+    "church": "A small stone chapel with a bell tower.",
+    "crossroads": "Paths crossing in a park lined with trees.",
+    "dancefloor": "An empty dance floor with speakers and beams of light.",
+    "dressing-room": "A dressing table with a mirror beside a rack of hanging clothes.",
+    "dry-land": "Cracked dry earth stretching to distant hills.",
+    "dunes": "Soft sand dunes under a pale sky.",
+    "ferris-wheel": "A Ferris wheel with colourful cabins.",
+    "ferry-dock": "A wooden dock with a small rowing boat on calm water.",
+    "firefly-forest": "A dark forest of tall trunks lit by drifting fireflies.",
+    "fountain": "A tiered stone fountain in a round basin.",
+    "great-boulder": "A huge boulder resting in shallow water.",
+    "hall-of-doors": "A long corridor of open doors.",
+    "hall-of-mirrors": "A long hall lined with ornate mirrors reflecting into the distance.",
+    "home-village": "A cluster of small houses among tall flowers.",
+    "island": "A small island with a palm tree in turquoise water.",
+    "lantern-festival": "Glowing paper lanterns rising into a night sky.",
+    "mirror-lake": "A still lake under clouds of blue, pink and gold, a lone tree mirrored in the water.",
+    "misty-trail": "A path through rows of bare trees, fading into mist.",
+    "mountain-peak": "A snowy peak against a blue wash, above golden slopes dotted with pink.",
+    "mushroom-hut": "A little house inside a large spotted mushroom.",
+    "night-market": "Rows of market stalls under strings of glowing lanterns.",
+    "night-way": "A winding dirt path past bare trees, under a night sky of stars and soft colour.",
+    "northern-lights": "Ribbons of green, pink and gold light over a mountain lake and pines.",
+    "old-library": "Tall bookshelves full of books, with a few books open on the floor.",
+    "overgrown-garden": "A stone path under a row of vine-covered arches, with wild roses and tall grass.",
+    "park": "A park bench between trees in blossom.",
+    "platform": "A train platform under a glass canopy, tracks running into the distance.",
+    "shedding-grounds": "Feathers drifting loose among splashes of colour.",
+    "singing-cave": "A rounded cave mouth in mossy stone, glowing pink and blue inside.",
+    "skyline": "A city skyline in silhouette against pink and teal clouds.",
+    "star-bridge": "A stone arch bridge strung with lamps, crossing a deep blue-green night flecked with pink and gold.",
+    "study-room": "A desk with an open book, a pink armchair and tall bookshelves beside a bright window.",
+    "the-clearing": "Ink-and-watercolour paths converging on a warm amber burst.",
+    "the-cosmos": "Galaxies, planets and a crescent moon on a black sky.",
+    "tree-hollow": "A gnarled old tree with a hollow in its trunk, a small light glowing inside.",
+    "tulip-field": "Rows of pink and red tulips stretching to the horizon.",
+    "volcanic-ground": "A dark volcano split by glowing orange lava, with steam rising into pale blue.",
+    "watchtower": "A tall stone tower on a rocky rise.",
+    "wayfinding-star": "A compass rose with a crescent moon, above a small island.",
+    "wheel-of-chance": "A spinning wheel of colours beside a die."
+  },
+  "card_colours": {
+    "encounter": "Red",
+    "movement": "Green",
+    "reflection": "Blue",
+    "countdown": "Black",
+    "group": "Purple"
+  },
+  "card_colours_plural": {
+    "encounter": "Red",
+    "movement": "Green",
+    "reflection": "Blue",
+    "countdown": "Black",
+    "group": "Purple"
+  },
+  "common": {
+    "cancel": "Cancel",
+    "save": "Save"
+  },
+  "chat": {
+    "show_actions": "Show game actions",
+    "earlier": "Show earlier messages",
+    "title": "Chat",
+    "open": "Open chat",
+    "close": "Close chat",
+    "placeholder": "Write a message",
+    "send": "Send",
+    "saved_note": "In this research room, the chat and the log of game actions are saved for the study.",
+    "kept_note": "The chat and the log of game actions are saved with this room. You can delete your own messages.",
+    "empty": "No messages yet.",
+    "delete": "Delete message",
+    "someone": "Someone"
+  },
+  "table": {
+    "you": "You",
+    "someone": "Someone",
+    "card_pile": "Card pile, face down",
+    "tile_pile": "Tile pile, face down",
+    "blank_tiles": "Blank tiles",
+    "blank_label": "blank",
+    "piece_label": "{name}: playing piece",
+    "black_help": "Black cards still in the piles. Set anywhere from 0 to the maximum; the change takes effect now. Cards already set apart stay apart.",
+    "black_of_max": "of {n} max",
+    "countdown": "Countdown",
+    "ended_short": "The game has ended",
+    "end_title": "The game ends",
+    "end_body": "The fifth Black card has been picked. You can add a last entry to your journal, or leave your story as it is. If everyone agrees, you can keep playing.",
+    "end_ok": "OK",
+    "setup_intro": "Setup: each player picks one tile and places it. The first tile is where the journey begins. Cards come after.",
+    "setup_you_done": "Your tile is placed.",
+    "setup_begin": "Begin play",
+    "setup_done": "The map is ready. The journey begins.",
+    "setup_cards_locked": "Cards come after setup: place a tile first.",
+    "setup_one_tile": "You have placed your setup tile. Waiting for the others.",
+    "discard": "Discard",
+    "pan_left": "Scroll the map left",
+    "pan_right": "Scroll the map right",
+    "pan_up": "Scroll the map up",
+    "pan_down": "Scroll the map down",
+    "reshuffle_keep_ask": "The cards you kept stay in your row unless you shuffle them in.",
+    "reshuffle_keep_mine": "Keep mine",
+    "reshuffle_add_mine": "Shuffle mine in",
+    "discard_help": "Drop a card or tile here to take it out of the game. Click to take the last one back.",
+    "discard_piece": "A piece is standing on this tile. Move it first.",
+    "reshuffle_asking": "Asking the other travellers to consent to a reshuffle. If anyone declines, it will not happen.",
+    "reshuffle_cancel": "Cancel",
+    "reshuffle_wants": "{name} wants to reshuffle the deck.",
+    "reshuffle_decline": "Decline",
+    "reshuffle_declined": "{name} declined the reshuffle.",
+    "reshuffled": "{name} reshuffled the deck.",
+    "end_label": "The game ends at Black card number",
+    "end_help": "When it is picked, the game says it has ended. The group can still keep playing.",
+    "reconnecting": "Connection lost. Reconnecting…",
+    "sticky_label": "Sticky notes",
+    "sticky_help": "Draw a new place on a sticky note and lay it over a tile where no piece stands.",
+    "sticky_where": "Lay the sticky note over a tile where no piece stands.",
+    "sticky_title": "A new place on a sticky note",
+    "create_tile_title": "Create this place",
+    "create_tile_hint": "You picked a blank tile. Draw the place, or upload a picture of it, before you place it.",
+    "place_first": "Place what you hold first.",
+    "end_sheet": "Closing character sheet",
+    "read_only": "The room is read-only until a researcher comes back."
+  },
+  "draw": {
+    "title": "Draw",
+    "pen": "Pen",
+    "eraser": "Eraser",
+    "brush_size": "Brush size",
+    "undo": "Undo",
+    "upload": "Upload a picture",
+    "clear": "Clear",
+    "upload_note": "An uploaded picture is shown to the others once the facilitator approves it.",
+    "cancel": "Cancel",
+    "save": "Save",
+    "retry": "Try again",
+    "journal_title": "Draw in your journal",
+    "closing_title": "What do I look like now?"
+  },
+  "review": {
+    "menu": "Pictures to review",
+    "title": "Pictures to review",
+    "intro": "Uploaded pictures are shown to the others only once you approve them. Nothing is checked automatically.",
+    "empty": "Nothing is waiting.",
+    "someone": "Someone",
+    "approve": "Approve",
+    "reject": "Turn down",
+    "close": "Close",
+    "kind_tile": "A place on a blank tile",
+    "kind_sticky": "A place on a sticky note",
+    "kind_journal": "A journal drawing",
+    "kind_closing": "A portrait on the closing sheet",
+    "kind_character": "A picture on the character sheet"
+  },
+  "lock": {
+    "read_only": "No researcher is in the room, so it is read-only for now. You can read everything; play resumes when a researcher comes back.",
+    "pending": "No researcher is in the room. It becomes read-only in {s} seconds, until a researcher comes back.",
+    "back": "A researcher is back: you can play again.",
+    "leave_title": "Leave the room?",
+    "leave_body": "You are the only researcher here. If you leave, the room becomes read-only for the players one minute later, until a researcher comes back.",
+    "leave_go": "Leave",
+    "leave_stay": "Stay"
+  }
+}

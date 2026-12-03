@@ -1,0 +1,15 @@
+<p class="text-primary" style="color: #ffffff; font-family: 'Inter', system-ui, sans-serif; font-size: 16px; line-height: 1.6; margin: 0 0 16px;">
+  <%= tt('email.deletion_initiated_greeting', 'You requested deletion of your JOURNEYWAYS account. Your data will be removed permanently on the date below.') %>
+</p>
+<p class="text-primary accent" style="color: #fbbf24; font-family: 'Inter', system-ui, sans-serif; font-size: 18px; font-weight: 700; margin: 16px 0;">
+  <%= tt('email.deletion_initiated_scheduled', 'Scheduled deletion:') %> <%= scheduledDate %>
+</p>
+<p class="text-primary" style="color: #ffffff; font-family: 'Inter', system-ui, sans-serif; font-size: 16px; line-height: 1.6; margin: 16px 0;">
+  <%= tt('email.deletion_initiated_change_mind', 'Changed your mind, or this wasn\'t you? You can cancel any time before that date.') %>
+</p>
+<p style="margin: 24px 0;">
+  <a href="<%= cancelLink %>" class="btn" style="display: inline-block; padding: 12px 24px; background-color: #fbbf24; color: #111827; text-decoration: none; font-weight: 700; border-radius: 6px; font-size: 16px;"><%= tt('email.deletion_cancel_button', 'Cancel deletion') %></a>
+</p>
+<p class="text-muted" style="color: rgba(255, 255, 255, 0.7); font-size: 14px; line-height: 1.5; margin: 16px 0 0;">
+  <%= tt('email.deletion_initiated_followup', 'You will receive two more reminders before the deletion is final, plus a confirmation when it completes.') %>
+</p>

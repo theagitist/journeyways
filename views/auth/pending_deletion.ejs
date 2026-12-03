@@ -1,0 +1,31 @@
+<div class="card archival-card">
+  <div class="card-body p-10">
+    <h1 class="jw-page-title mb-6"><%= t('auth.pending_deletion_title') %></h1>
+
+    <p class="archival-text archival-text-sm mb-4">
+      <%= t('auth.pending_deletion_intro', { username: username }) %>
+    </p>
+
+    <p class="archival-text archival-text-sm mb-6">
+      <strong><%= t('auth.pending_deletion_scheduled_label') %></strong>
+      <span><%= new Date(pendingDeleteAt).toLocaleDateString(language === 'fr' ? 'fr-FR' : language === 'es' ? 'es-ES' : 'en-US', { dateStyle: 'long' }) %></span>
+    </p>
+
+    <p class="archival-text archival-text-sm mb-6">
+      <%= t('auth.pending_deletion_help') %>
+    </p>
+
+    <form action="/auth/cancel-deletion" method="post" id="cancel-deletion-form" class="space-y-4">
+      <%- include('../partials/csrf') %>
+      <button type="submit" class="btn archival-btn w-full"><%= t('auth.pending_deletion_cancel_button') %></button>
+    </form>
+
+    <p class="archival-text archival-text-sm mt-4 !text-[var(--text-muted)]">
+      <%= t('auth.pending_deletion_proceed_note') %>
+    </p>
+
+    <p class="archival-text archival-text-sm mt-4">
+      <a href="/auth/logout" class="archival-link"><%= t('nav.logout') %></a>
+    </p>
+  </div>
+</div>

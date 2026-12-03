@@ -1,0 +1,479 @@
+<% if (typeof turnstileSiteKey !== 'undefined' && turnstileSiteKey) { %>
+<script nonce="<%= typeof nonce !== 'undefined' ? nonce : '' %>">
+window.onTurnstileLoad = function () {
+  var siteKey = <%- JSON.stringify(turnstileSiteKey || '') %>;
+  var container = document.getElementById('turnstile-container');
+  if (!window.turnstile || !siteKey || !container || !document.body.contains(container)) {
+    return;
+  }
+  turnstile.render(container, {
+    sitekey: siteKey,
+    theme: 'dark',
+    appearance: 'always',
+    callback: function (token) {
+      if (window.onTurnstileSuccess) window.onTurnstileSuccess(token);
+    },
+    'expired-callback': function () {
+      if (window.onTurnstileExpired) window.onTurnstileExpired();
+    }
+  });
+  if (window._registerUpdateSubmitState) window._registerUpdateSubmitState();
+};
+if (window.turnstile) {
+  window.onTurnstileLoad();
+}
+</script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad" nonce="<%= typeof nonce !== 'undefined' ? nonce : '' %>" async defer></script>
+<% } %>
+<style nonce="<%= typeof nonce !== 'undefined' ? nonce : '' %>">
+  /* Password requirements: fade-in */
+  #password-requirements.register-requirements-list {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  #password-requirements.register-requirements-list.register-requirements-visible {
+    opacity: 1;
+  }
+</style>
+<div class="card archival-card w-full max-w-2xl mx-auto shadow-xl">
+  <div class="card-body p-10 items-stretch">
+    <h1 class="jw-page-title text-left mb-6"><%= t('register.createResearcherProfile') %></h1>
+
+    <% if (typeof registrationDisabled !== 'undefined' && registrationDisabled) { %>
+      <div class="alert alert-warning mb-4 text-sm"><%= tt('auth.registration_disabled', 'Public registration is currently closed. Please contact an administrator.') %></div>
+      <p class="archival-text archival-text-sm mt-4">
+        <%= t('register.haveAccount') %> <a href="/auth/login" class="archival-link"><%= t('nav.login') %></a>
+      </p>
+    <% } else { %>
+    <% if (typeof error !== 'undefined' && error === 'registration_disabled') { %>
+      <div class="alert alert-warning mb-4 text-sm"><%= tt('auth.registration_disabled', 'Registration is currently closed.') %></div>
+    <% } else if (typeof error !== 'undefined' && error === 'duplicate') { %>
+      <div class="alert alert-error mb-4 text-sm"><%= t('register.errorDuplicate') %></div>
+    <% } else if (typeof error !== 'undefined' && error === 'verification') { %>
+      <div class="alert alert-error mb-4 text-sm"><%= t('register.errorVerification') %></div>
+    <% } else if (typeof error !== 'undefined' && error === 'password_mismatch') { %>
+      <div class="alert alert-error mb-4 text-sm"><%= t('register.errorPasswordMismatch') %></div>
+    <% } else if (typeof error !== 'undefined' && error === 'password_policy') { %>
+      <div class="alert alert-error mb-4 text-sm"><%= t('register.errorPasswordPolicy') %></div>
+    <% } else if (typeof error !== 'undefined' && error === 'consent') { %>
+      <div class="alert alert-error mb-4 text-sm">You must agree to the Terms of Service and Privacy Policy to continue.</div>
+    <% } else if (typeof error !== 'undefined' && error) { %>
+      <div class="alert alert-error mb-4 text-sm"><%= t('register.errorGeneric') %></div>
+    <% } %>
+
+    <form action="/auth/register" method="post" id="register-form" class="space-y-4 w-full">
+      <%- include('../partials/csrf') %>
+      <div class="form-control flex flex-col items-start">
+        <label class="label" for="username"><span class="label-text archival-label"><%= t('register.name') %></span></label>
+        <input type="text" id="username" name="username" required autocomplete="name" minlength="2" maxlength="50" class="input archival-input w-full" placeholder="<%= t('register.name_placeholder') %>" />
+        <p id="username-status" class="text-xs mt-1 min-h-[1rem]"></p>
+      </div>
+      <div class="form-control flex flex-col items-start">
+        <label class="label" for="email"><span class="label-text archival-label"><%= t('register.email') %></span></label>
+        <input type="email" id="email" name="email" required autocomplete="email" class="input archival-input w-full" placeholder="you@example.com" />
+        <p id="email-status" class="text-xs mt-1 min-h-[1rem]"></p>
+      </div>
+      <div class="form-control flex flex-col items-start">
+        <label class="label" for="password"><span class="label-text archival-label"><%= t('register.password') %></span></label>
+        <div class="relative">
+          <input type="password" id="password" name="password" required autocomplete="new-password" minlength="10" pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[\W_]).{10,}" class="input archival-input w-full pr-10" placeholder="<%= t('register.password_placeholder') %>" />
+          <button type="button" class="absolute inset-y-0 right-0 pr-3 flex items-center gap-1 text-base-content/50 hover:opacity-80 transition-opacity toggle-password" aria-label="Show password" title="Show password">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+            <span class="toggle-password-label text-xs sr-only">Show</span>
+          </button>
+        </div>
+        <ul id="password-requirements" class="register-requirements-list text-xs space-y-1 mt-2" hidden>
+          <li id="req-length" class="text-base-content/50">○ 10+ characters</li>
+          <li id="req-upper" class="text-base-content/50">○ One uppercase letter</li>
+          <li id="req-lower" class="text-base-content/50">○ One lowercase letter</li>
+          <li id="req-number" class="text-base-content/50">○ One digit</li>
+          <li id="req-special" class="text-base-content/50">○ One symbol</li>
+        </ul>
+      </div>
+      <div class="form-control flex flex-col items-start">
+        <label class="label" for="confirm_password"><span class="label-text archival-label"><%= t('register.confirmPassword') %></span></label>
+        <div class="relative">
+          <input type="password" id="confirm_password" name="confirm_password" required autocomplete="new-password" minlength="10" pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[\W_]).{10,}" class="input archival-input w-full pr-10" placeholder="<%= t('register.confirmPassword_placeholder') %>" />
+          <button type="button" class="absolute inset-y-0 right-0 pr-3 flex items-center gap-1 text-base-content/50 hover:opacity-80 transition-opacity toggle-password" aria-label="Show password" title="Show password">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+            <span class="toggle-password-label text-xs sr-only">Show</span>
+          </button>
+        </div>
+        <p id="password-mismatch" class="text-error text-xs mt-1 hidden"><%= t('register.errorPasswordMismatch') %></p>
+      </div>
+      <% if (typeof turnstileSiteKey !== 'undefined' && turnstileSiteKey) { %>
+      <div class="form-control flex flex-col items-start">
+        <div id="turnstile-container" class="my-4 cf-turnstile" data-appearance="always"></div>
+      </div>
+      <% } %>
+      <div class="form-control flex flex-col items-start p-4 mb-4 archival-legal-box">
+        <label class="label cursor-pointer justify-start gap-3 items-start">
+          <input type="checkbox" name="agree_legal" id="agree_legal" required class="checkbox checkbox-sm mt-0.5 shrink-0 archival-checkbox" />
+          <span class="label-text archival-text archival-text-sm">
+  I agree to the
+  <a href="/terms" target="_blank" rel="noopener" class="archival-link font-bold">Terms of Service</a>
+  and
+  <a href="/privacy" target="_blank" rel="noopener" class="archival-link font-bold">Privacy Policy</a>.
+</span>
+        </label>
+      </div>
+      <button type="submit" id="register-submit" class="btn archival-btn" disabled><%= t('register.submit') %></button>
+    </form>
+
+    <p class="archival-text archival-text-sm mt-4">
+      <%= t('register.haveAccount') %> <a href="/auth/login" class="archival-link"><%= t('nav.login') %></a>
+    </p>
+    <% } %>
+  </div>
+</div>
+
+<% if (typeof turnstileSiteKey !== 'undefined' && turnstileSiteKey) { %>
+<script nonce="<%= typeof nonce !== 'undefined' ? nonce : '' %>">console.log('Turnstile Site Key Loaded:', '<%= turnstileSiteKey %>');</script>
+<% } %>
+<script nonce="<%= typeof nonce !== 'undefined' ? nonce : '' %>">
+(function () {
+  var form = document.getElementById('register-form');
+  var password = document.getElementById('password');
+  var confirmPassword = document.getElementById('confirm_password');
+  var mismatchEl = document.getElementById('password-mismatch');
+  var submitBtn = document.getElementById('register-submit');
+  var usernameInput = document.getElementById('username');
+  var emailInput = document.getElementById('email');
+  var usernameStatus = document.getElementById('username-status');
+  var emailStatus = document.getElementById('email-status');
+
+  var usernameTaken = false;
+  var emailTaken = false;
+  var emailFormatInvalid = false;
+  var passwordRequirementsMet = false;
+
+  var emailFormatRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  function validatePassword(value) {
+    var v = value || '';
+    var reqLength = document.getElementById('req-length');
+    var reqUpper = document.getElementById('req-upper');
+    var reqLower = document.getElementById('req-lower');
+    var reqNumber = document.getElementById('req-number');
+    var reqSpecial = document.getElementById('req-special');
+    var lengthOk = v.length >= 10;
+    var upperOk = /[A-Z]/.test(v);
+    var lowerOk = /[a-z]/.test(v);
+    var numberOk = /\d/.test(v);
+    var specialOk = /[\W_]/.test(v);
+    var metClass = 'text-success line-through';
+    var unmetClass = 'text-base-content/50';
+    if (reqLength) {
+      reqLength.textContent = (lengthOk ? '● ' : '○ ') + '10+ characters';
+      reqLength.className = lengthOk ? metClass : unmetClass;
+    }
+    if (reqUpper) {
+      reqUpper.textContent = (upperOk ? '● ' : '○ ') + 'One uppercase letter';
+      reqUpper.className = upperOk ? metClass : unmetClass;
+    }
+    if (reqLower) {
+      reqLower.textContent = (lowerOk ? '● ' : '○ ') + 'One lowercase letter';
+      reqLower.className = lowerOk ? metClass : unmetClass;
+    }
+    if (reqNumber) {
+      reqNumber.textContent = (numberOk ? '● ' : '○ ') + 'One digit';
+      reqNumber.className = numberOk ? metClass : unmetClass;
+    }
+    if (reqSpecial) {
+      reqSpecial.textContent = (specialOk ? '● ' : '○ ') + 'One symbol';
+      reqSpecial.className = specialOk ? metClass : unmetClass;
+    }
+    passwordRequirementsMet = lengthOk && upperOk && lowerOk && numberOk && specialOk;
+    updateSubmitState();
+  }
+
+  function debounce(fn, ms) {
+    var t;
+    return function () {
+      var args = arguments;
+      clearTimeout(t);
+      t = setTimeout(function () { fn.apply(null, args); }, ms);
+    };
+  }
+
+  function checkAvailability(field, value, statusEl) {
+    if (!statusEl) return;
+    if (field === 'email' && emailFormatInvalid) return;
+    value = (value || '').trim();
+    var minLen = field === 'username' ? 2 : 5;
+    if (value.length < minLen) {
+      if (field === 'username' || !emailFormatInvalid) {
+        statusEl.textContent = '';
+        statusEl.className = 'text-xs mt-1 min-h-[1rem]';
+      }
+      if (field === 'username') usernameTaken = false;
+      else emailTaken = false;
+      updateSubmitState();
+      return;
+    }
+    var url = '/auth/check-availability?field=' + encodeURIComponent(field) + '&value=' + encodeURIComponent(value);
+    fetch(url)
+      .then(function (res) { return res.json(); })
+      .then(function (data) {
+        if (data.available) {
+          if (field === 'username' || !emailFormatInvalid) {
+            statusEl.textContent = 'Available.';
+            statusEl.className = 'text-xs mt-1 min-h-[1rem] text-success';
+          }
+          if (field === 'username') usernameTaken = false;
+          else emailTaken = false;
+        } else {
+          statusEl.textContent = field === 'username' ? 'This name is already in use.' : 'This email is already in use.';
+          statusEl.className = 'text-xs mt-1 min-h-[1rem] text-error';
+          if (field === 'username') usernameTaken = true;
+          else emailTaken = true;
+          if (field === 'username' && usernameInput) addShakeToInputError(usernameInput);
+          else if (field === 'email' && emailInput) addShakeToInputError(emailInput);
+        }
+        updateSubmitState();
+      })
+      .catch(function () {
+        statusEl.textContent = '';
+        statusEl.className = 'text-xs mt-1 min-h-[1rem]';
+        if (field === 'username') usernameTaken = false;
+        else emailTaken = false;
+        updateSubmitState();
+      });
+  }
+
+  var agreeLegal = document.getElementById('agree_legal');
+
+  function updateSubmitState() {
+    if (!submitBtn) return;
+    var consentOk = agreeLegal ? agreeLegal.checked : true;
+    var turnstileContainer = document.getElementById('turnstile-container');
+    var turnstileOk = !turnstileContainer || window.turnstileReady;
+    var blockSubmit = !consentOk || !turnstileOk || usernameTaken || emailTaken || emailFormatInvalid || !passwordRequirementsMet;
+    if (blockSubmit) {
+      submitBtn.setAttribute('disabled', '');
+    } else {
+      submitBtn.removeAttribute('disabled');
+    }
+  }
+
+  var debouncedCheckUsername = debounce(function () {
+    checkAvailability('username', usernameInput && usernameInput.value, usernameStatus);
+  }, 400);
+  var debouncedCheckEmail = debounce(function () {
+    checkAvailability('email', emailInput && emailInput.value, emailStatus);
+  }, 400);
+
+  function clearStatus(statusEl, field) {
+    if (!statusEl) return;
+    statusEl.textContent = '';
+    statusEl.className = 'text-xs mt-1 min-h-[1rem]';
+    if (field === 'username') usernameTaken = false;
+    else emailTaken = false;
+    updateSubmitState();
+  }
+
+  function onUsernameInput() {
+    var raw = usernameInput && usernameInput.value;
+    var v = (raw || '').trim();
+    if (v === '') {
+      clearStatus(usernameStatus, 'username');
+      return;
+    }
+    debouncedCheckUsername();
+  }
+  function onEmailInput() {
+    var raw = emailInput && emailInput.value;
+    var v = (raw || '').trim();
+    emailFormatInvalid = false;
+    if (v === '') {
+      clearStatus(emailStatus, 'email');
+      return;
+    }
+    debouncedCheckEmail();
+  }
+
+  if (usernameInput) {
+    usernameInput.addEventListener('input', onUsernameInput);
+    usernameInput.addEventListener('blur', function () {
+      var v = (usernameInput.value || '').trim();
+      if (v !== usernameInput.value) {
+        usernameInput.value = v;
+        if (v === '') clearStatus(usernameStatus, 'username');
+        else debouncedCheckUsername();
+      }
+    });
+  }
+  if (emailInput) {
+    emailInput.addEventListener('input', onEmailInput);
+    emailInput.addEventListener('blur', function () {
+      var raw = (emailInput.value || '').trim().toLowerCase();
+      if (raw !== emailInput.value) emailInput.value = raw;
+      if (raw.length > 0 && !emailFormatRegex.test(raw)) {
+        emailFormatInvalid = true;
+        if (emailStatus) {
+          emailStatus.textContent = 'Please enter a valid email address.';
+          emailStatus.className = 'text-xs mt-1 min-h-[1rem] text-error';
+        }
+        addShakeToInputError(emailInput);
+        updateSubmitState();
+        return;
+      }
+      if (raw === '') {
+        emailFormatInvalid = false;
+        clearStatus(emailStatus, 'email');
+        return;
+      }
+      emailFormatInvalid = false;
+      debouncedCheckEmail();
+    });
+  }
+
+  function checkMatch() {
+    if (!confirmPassword.value) return true;
+    var match = password.value === confirmPassword.value;
+    if (mismatchEl) {
+      mismatchEl.classList.toggle('hidden', match);
+      confirmPassword.classList.toggle('input-error', !match);
+    }
+    return match;
+  }
+
+  if (confirmPassword) {
+    confirmPassword.addEventListener('input', checkMatch);
+    confirmPassword.addEventListener('blur', checkMatch);
+  }
+  var requirementsList = document.getElementById('password-requirements');
+  if (password) {
+    password.addEventListener('focus', function () {
+      if (requirementsList) {
+        requirementsList.removeAttribute('hidden');
+        requestAnimationFrame(function () { requirementsList.classList.add('register-requirements-visible'); });
+      }
+    });
+    password.addEventListener('blur', function () {
+      if (requirementsList && passwordRequirementsMet) {
+        requirementsList.classList.remove('register-requirements-visible');
+        requirementsList.setAttribute('hidden', '');
+      }
+      if (password.value.length >= 1 && !passwordRequirementsMet) addShakeToInputError(password);
+    });
+    password.addEventListener('input', function () {
+      validatePassword(password.value);
+      checkMatch();
+    });
+    validatePassword(password.value);
+  }
+
+  if (agreeLegal) agreeLegal.addEventListener('change', updateSubmitState);
+
+  (function () {
+    var toggles = document.querySelectorAll('.toggle-password');
+    for (var i = 0; i < toggles.length; i++) {
+      (function (btn) {
+        btn.addEventListener('click', function () {
+          var container = btn.closest('.relative');
+          var input = container ? container.querySelector('input') : null;
+          if (!input) return;
+          var isPassword = input.type === 'password';
+          input.type = isPassword ? 'text' : 'password';
+          btn.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+          btn.setAttribute('title', isPassword ? 'Hide password' : 'Show password');
+          var labelSpan = btn.querySelector('.toggle-password-label');
+          if (labelSpan) labelSpan.textContent = isPassword ? 'Hide' : 'Show';
+        });
+      })(toggles[i]);
+    }
+  })();
+
+  window.onTurnstileSuccess = function () {
+    window.turnstileReady = true;
+    updateSubmitState();
+  };
+  window.onTurnstileExpired = function () {
+    window.turnstileReady = false;
+    if (submitBtn) submitBtn.setAttribute('disabled', '');
+  };
+
+  var hasErrorInUrl = /[?&]error=/.test(window.location.search || '');
+
+  function addShakeToInputError(el) {
+    if (!el) return;
+    el.classList.add('input-error', 'register-input-shake');
+    el.addEventListener('animationend', function once() {
+      el.classList.remove('register-input-shake');
+      el.removeEventListener('animationend', once);
+    }, { once: true });
+  }
+
+  if (form) {
+    form.addEventListener('input', function () {
+      if (hasErrorInUrl && submitBtn) {
+        hasErrorInUrl = false;
+        submitBtn.innerHTML = "<%= t('register.submit') %>";
+        submitBtn.disabled = false;
+        submitBtn.removeAttribute('disabled');
+        updateSubmitState();
+      }
+    });
+    form.addEventListener('submit', function (e) {
+      if (!checkMatch()) {
+        e.preventDefault();
+        if (mismatchEl) mismatchEl.classList.remove('hidden');
+        if (confirmPassword) addShakeToInputError(confirmPassword);
+        updateSubmitState();
+        return;
+      }
+      if (submitBtn && submitBtn.hasAttribute('disabled')) {
+        e.preventDefault();
+        var turnstileContainer = document.getElementById('turnstile-container');
+        if (agreeLegal && !agreeLegal.checked) {
+          addShakeToInputError(agreeLegal.parentElement);
+          return;
+        }
+        if (turnstileContainer && !window.turnstileReady) {
+          addShakeToInputError(turnstileContainer);
+          return;
+        }
+        if (usernameTaken && usernameInput) {
+          addShakeToInputError(usernameInput);
+          return;
+        }
+        if (emailTaken && emailInput) {
+          addShakeToInputError(emailInput);
+          return;
+        }
+        if (emailFormatInvalid && emailInput) {
+          addShakeToInputError(emailInput);
+          return;
+        }
+        if (!passwordRequirementsMet && password) {
+          addShakeToInputError(password);
+          return;
+        }
+        return;
+      }
+      var bar = document.getElementById('top-progress');
+      if (bar) bar.classList.add('active');
+      console.log('Form submitting...');
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span class="loading loading-spinner loading-sm"></span> Preparing Profile...';
+        window._registerSubmitTimeout = window.setTimeout(function () {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = "<%= t('register.submit') %>";
+          if (window._registerUpdateSubmitState) window._registerUpdateSubmitState();
+        }, 30000);
+      }
+    });
+  }
+
+  if (confirmPassword) {
+    confirmPassword.addEventListener('blur', function () {
+      if (!checkMatch() && confirmPassword) addShakeToInputError(confirmPassword);
+    });
+  }
+
+  updateSubmitState();
+  window._registerUpdateSubmitState = updateSubmitState;
+})();
+</script>

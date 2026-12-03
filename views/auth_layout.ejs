@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="<%= language || 'en' %>" data-theme="journeyways">
+<head>
+  <%- include('partials/head', { title: (typeof pageTitle !== 'undefined' ? pageTitle : 'JOURNEYWAYS') }) %>
+  <style type="text/css" nonce="<%= locals.nonce || '' %>">
+    .auth-layout { font-family: 'Inter', system-ui, sans-serif; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-primary">
+  <div id="top-progress" class="top-progress" role="progressbar" aria-hidden="true"><div class="top-progress-bar"></div></div>
+  <%- include('partials/navbar') %>
+  <main class="auth-layout flex-1 flex flex-col items-center justify-center min-h-[70vh] w-full py-10 px-4 bg-primary">
+    <div class="max-w-md w-full">
+      <%- include(partial) %>
+    </div>
+  </main>
+  <%- include('partials/footer') %>
+</body>
+</html>
