@@ -31,7 +31,7 @@
   "dependencies": {
     "@tailwindcss/postcss": "^4.2.2",
     "argon2": "^0.44.0",
-    "commander": "^14.0.3",
+    "commander": "^15.1.0",
     "connect-flash": "^0.1.1",
     "connect-pg-simple": "^10.0.0",
     "cookie": "^0.7.2",
